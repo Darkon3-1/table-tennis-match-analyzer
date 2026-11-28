@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Camera set-up · Match Analyzer{% endblock %}
+{% block body %}
+<section class="card">
+  <h1>Where to put the camera</h1>
+  <p>The analysis can only judge what the camera shows. A good set-up roughly doubles what can be judged and makes
+  most findings "medium" or "high" confidence instead of "possible".</p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 520 370" role="img" aria-labelledby="dg-t dg-d"><title id="dg-t">Camera positions, top view</title>
+      <desc id="dg-d">1 best: racket-arm side, level with your end line. 2 good: diagonally behind on the same side.
+      3 behind and 4 facing you: limited. 5 free-arm side: poor, hides your forehand. Left-handed players mirror this.</desc>
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fillfg"/></marker></defs>
+      <!-- floor area -->
+      <rect x="10" y="4" width="500" height="362" rx="8" class="floor"/>
+      <!-- table: player's end at the bottom -->
+      <rect x="185" y="60" width="150" height="190" rx="3" class="table"/>
+      <line x1="185" y1="155" x2="335" y2="155" class="net"/>
+      <text x="260" y="152" class="lbl small onblue" text-anchor="middle">net</text>
+      <circle cx="260" cy="44" r="9" class="player" opacity=".55"/>
+      <text x="243" y="48" class="lbl small" text-anchor="end">opponent</text>
+      <!-- player (right-handed) behind their end line, facing up -->
+      <circle cx="260" cy="275" r="13" class="player"/>
+      <line x1="272" y1="272" x2="290" y2="262" class="racket"/>
+      <text x="260" y="305" class="lbl small" text-anchor="middle">you (right-handed: racket arm on the right)</text>
+      <!-- best: racket-arm side, level with the end line -->
+      <g class="cam best"><rect x="430" y="255" width="26" height="18" rx="3"/><text x="443" y="245" class="lbl" text-anchor="middle">1 best</text></g>
+      <line x1="428" y1="264" x2="290" y2="270" class="ray" marker-end="url(#arr)"/>
+      <!-- good: diagonal behind, same side -->
+      <g class="cam good"><rect x="405" y="318" width="26" height="14" rx="3" transform="rotate(-35 418 325)"/></g>
+      <text x="470" y="332" class="lbl" text-anchor="middle">2 good</text>
+      <!-- limited: directly behind / facing -->
+      <g class="cam limited"><rect x="247" y="340" width="26" height="12" rx="2"/></g>
+      <text x="282" y="350" class="lbl small">3 behind: limited</text>
+      <g class="cam limited"><rect x="247" y="12" width="26" height="12" rx="2"/></g>
+      <text x="282" y="22" class="lbl small">4 behind the opponent, facing you: limited</text>
+      <!-- wrong side -->
+      <g class="cam poor"><rect x="64" y="255" width="26" height="18" rx="3"/></g>
+      <text x="77" y="245" class="lbl" text-anchor="middle">5 free-arm side</text>
+      <text x="77" y="290" class="lbl small" text-anchor="middle">hides your forehand</text>
+    </svg>
+    <figcaption class="muted small">Top view. Left-handed? Mirror everything: the camera goes on your left.
+      <ul class="legend"><li>1 best: racket-arm side, level with your end line</li><li>2 good: diagonally behind, same side</li>
+      <li>3 behind and 4 facing you: limited</li><li>5 free-arm side: poor, hides your forehand</li></ul></figcaption>
+  </figure>
+
+  <h2>The set-up</h2>
+  <ol>
+    <li><b>Side-on, on your racket-arm side</b> (position 1): about 2.5–3.5 m from the side of the table, level with where
+      you stand (your end line or a step behind it). From the other side your racket arm is hidden behind your body.</li>
+    <li><b>Height about 1–1.5 m</b>, above the court barriers: if a barrier is between the camera and you, your feet
+      disappear and footwork can't be judged.</li>
+    <li><b>Frame</b>: your whole body including feet, and your half of the table. You should fill at least a third of the
+      picture height. Landscape.</li>
+    <li><b>60 fps</b> (or more) and a <b>tripod</b> or something steady. 30 fps is too slow for contact and timing.</li>
+    <li><b>Light</b>: no bright window behind you; keep people from walking between the camera and you.</li>
+    <li><b>One camera on your end.</b> If you have a second phone, put it at position 2 (diagonal behind, same side).</li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2>What each position shows</h2>
+  <table class="strokes stack">
+    <tr><th>Judgement</th><th>1 Side-on</th><th>2 Diagonal</th><th>3 Behind</th><th>4 Facing</th></tr>
+    <tr><td><b>Stroke type, forehand / backhand</b></td><td data-label="1 Side-on">good</td><td data-label="2 Diagonal">good</td><td data-label="3 Behind">good</td><td data-label="4 Facing">good</td></tr>
+    <tr><td><b>Contact point in front / beside / behind</b></td><td data-label="1 Side-on">good</td><td data-label="2 Diagonal">fair</td><td data-label="3 Behind">lateral only</td><td data-label="4 Facing">poor</td></tr>
+    <tr><td><b>Racket face angle</b></td><td data-label="1 Side-on">good (60 fps)</td><td data-label="2 Diagonal">fair</td><td data-label="3 Behind">no</td><td data-label="4 Facing">backhand only</td></tr>
+    <tr><td><b>Contact timing (rising, peak, falling)</b></td><td data-label="1 Side-on">good (60 fps)</td><td data-label="2 Diagonal">fair</td><td data-label="3 Behind">no</td><td data-label="4 Facing">no</td></tr>
+    <tr><td><b>Swing path, follow-through</b></td><td data-label="1 Side-on">good</td><td data-label="2 Diagonal">good</td><td data-label="3 Behind">fair</td><td data-label="4 Facing">fair</td></tr>
+    <tr><td><b>Knee bend, waiting position, weight transfer</b></td><td data-label="1 Side-on">good</td><td data-label="2 Diagonal">good</td><td data-label="3 Behind">fair</td><td data-label="4 Facing">fair</td></tr>
+    <tr><td><b>Elbow beside / in front of body</b></td><td data-label="1 Side-on">fair</td><td data-label="2 Diagonal">good</td><td data-label="3 Behind">fair</td><td data-label="4 Facing">good</td></tr>
+    <tr><td><b>Footwork, stance width</b></td><td data-label="1 Side-on">fair</td><td data-label="2 Diagonal">good</td><td data-label="3 Behind">good</td><td data-label="4 Facing">good</td></tr>
+    <tr><td><b>Hip and shoulder turn</b></td><td data-label="1 Side-on">fair</td><td data-label="2 Diagonal">good</td><td data-label="3 Behind">good</td><td data-label="4 Facing">good</td></tr>
+    <tr><td><b>Ball placement on the opponent's side</b></td><td data-label="1 Side-on">poor</td><td data-label="2 Diagonal">fair</td><td data-label="3 Behind">good</td><td data-label="4 Facing">no</td></tr>
+  </table>
+  <p class="muted small">From the rulebook's visibility requirements. Spin and ball speed are never judged from video.
+  After each upload the <b>footage check</b> tells you what this particular video allowed, with tips.</p>
+</section>
+{% endblock %}

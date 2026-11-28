@@ -1,0 +1,20 @@
+{# AI cost estimate next to Analyse with AI / Retry / Re-analyse, or, while the match waits on the monthly limit,
+   the player's choice (app/budget.py, app/routes_budget.py). Needs m; est_verb is optional. #}
+{% set est = ai_estimate(m) %}
+{% if m.status == ai_waiting %}
+<div class="limitbox" id="budget" role="status">
+  {% set am = ai_month(m.user_id) %}
+  <p><b>Waiting for your go-ahead: monthly AI limit.</b>
+  {% if est %}Analysing this match will use about <b>{{ est.approx }}</b> tokens of your {{ est.account }}.{% else %}This analysis would go over your limit.{% endif %}
+  This month you have used {{ am.used_approx }}{% if am.limit %} of your {{ am.limit_approx }} limit{% endif %}. Nothing has been sent to the AI yet.</p>
+  <div class="actions">
+    <form method="post" action="/matches/{{ m.id }}/ai-limit/run"><button class="primary">Run anyway this time</button></form>
+    <a class="button" href="/settings/ai#limit">Change the limit</a>
+  </div>
+  <p class="muted small">It also starts by itself once it fits: when you raise or remove the limit, or next month.</p>
+</div>
+{% elif est %}
+<p class="estimate small" id="estimate">{{ est_verb or 'Analysing' }} will use about <b>{{ est.approx }}</b> tokens of your {{ est.account }}
+  <span class="muted">({{ est.strokes }} stroke{{ 's' if est.strokes != 1 }} for the AI{% if est.rates.source == 'history' %}, from your past analyses{% endif %})</span>{% if est.over %}
+  · <span class="over">more than the {{ est.left_approx }} left of your monthly limit: you'll be asked first</span>{% endif %}</p>
+{% endif %}

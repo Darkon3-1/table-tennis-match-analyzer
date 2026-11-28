@@ -1,0 +1,23 @@
+{# Monthly AI limit on the AI page's Usage section (app/routes_budget.py). Needs u. #}
+{% set am = ai_month(u.id) %}
+<div class="ai-limit" id="limit">
+  <h3>This month{% if am.month %} ({{ am.month }}){% endif %}</h3>
+  {% if am.limit %}
+  <p><b>{{ am.used_approx }}</b> of your <b>{{ am.limit_approx }}</b> token limit used{% if am.reached %} · <span class="over">limit reached</span>{% endif %}</p>
+  <div class="meter{{ ' full' if am.reached else ' high' if am.pct >= 80 else '' }}" role="progressbar" aria-label="This month's AI usage"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ am.pct }}" aria-valuetext="{{ am.pct }}% of the monthly limit"><div style="width:{{ am.pct }}%"></div></div>
+  {% else %}
+  <p><b>{{ am.used_approx }}</b> tokens used · no monthly limit</p>
+  {% endif %}
+  {% set q = request.query_params if request is defined else {} %}
+  {% if q.get('limit') == 'bad' %}<p class="warn" id="limit-err" role="alert">Enter a number of tokens such as 500000 or 500k (at least 1,000), or leave it empty for no limit.</p>
+  {% elif q.get('saved') == 'limit' %}<p class="tag s-reported" role="status">Saved</p>{% endif %}
+  <form method="post" action="/settings/ai/limit" class="inline limitform">
+    <label for="limit-in">Monthly limit <span class="muted small">(tokens; empty = no limit)</span></label>
+    <input id="limit-in" type="text" name="limit" autocomplete="off" placeholder="e.g. 500k"
+           value="{{ am.limit if am.limit else '' }}"{% if q.get('limit') == 'bad' %} aria-invalid="true" aria-describedby="limit-err"{% endif %}>
+    <button>Save limit</button>
+  </form>
+  <p class="muted small">Before each analysis the app estimates its tokens from your past analyses. If it would take this month over the
+  limit, the match waits and asks you first. Chats stop once the limit is reached.</p>
+</div>

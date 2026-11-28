@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% block title %}Review moments · Match Analyzer{% endblock %}
+{% block body %}
+<section class="rv" id="rv" data-qs="{{ qs }}">
+  <div class="rv-top">
+    <p class="small rv-crumb"><a href="/admin/review">&larr; Review overview</a></p>
+    <form method="get" action="/admin/review/check" class="rv-filters" aria-label="What to review">
+      <label>Videos <select name="key" onchange="this.form.src.value=this.selectedOptions[0].dataset.src||''">
+        <option value="" data-src="">All</option>
+        {% for s in sources %}<option value="{{ s.key }}" data-src="{{ s.src }}"{% if f.key == s.key %} selected{% endif %}>{{ s.title[:60] }}</option>{% endfor %}
+      </select></label>
+      <input type="hidden" name="src" value="{{ f.src }}">
+      <label>Show <select name="kind">{% for k, v in kinds.items() %}<option value="{{ k }}"{% if f.kind == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+      <label>Person <select name="who"><option value="">Both players</option><option value="A"{% if f.who == 'A' %} selected{% endif %}>Player A</option><option value="B"{% if f.who == 'B' %} selected{% endif %}>Player B</option></select></label>
+      <label>Set <select name="split"><option value="">Training + test</option><option value="train"{% if f.split == 'train' %} selected{% endif %}>Training</option><option value="test"{% if f.split == 'test' %} selected{% endif %}>Test (never trained on)</option></select></label>
+      <label>Status <select name="status">{% for k, v in statuses.items() %}<option value="{{ k }}"{% if f.status == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+      <label>Order <select name="order">{% for k, v in orders.items() %}<option value="{{ k }}"{% if f.order == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+      <button>Show</button>
+    </form>
+    <p class="rv-prog small" role="status" aria-live="polite"><span id="rv-left">…</span> <span class="muted" id="rv-sess"></span></p>
+  </div>
+
+  <div class="rv-grid" id="rv-main" hidden>
+    <div class="rv-left">
+      <div class="rv-stage" id="rv-stage">
+        <div class="rv-zoomwrap" id="rv-zoomwrap">
+          <video id="rv-video" playsinline muted preload="auto" aria-label="Clip of the moment to check"></video>
+          <canvas id="rv-ov" aria-hidden="true"></canvas>
+        </div>
+        <p class="rv-load" id="rv-load" role="status">Cutting the clip…</p>
+        <span class="rv-badge" id="rv-badge" hidden>The moment</span>
+      </div>
+      <div class="rv-tl" id="rv-tl" role="slider" tabindex="0" aria-label="Position in the clip" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="rv-tl-ticks" id="rv-ticks"></div><div class="rv-tl-moment" id="rv-mark"></div><div class="rv-tl-head" id="rv-head"></div>
+      </div>
+      <div class="rv-bar" role="group" aria-label="Playback">
+        <span class="rv-clock" id="rv-clock">0:00.00</span>
+        <button type="button" id="rv-restart" title="From the start (R)" aria-label="From the start">⟲</button>
+        <button type="button" id="rv-prev" title="One frame back (←)" aria-label="One frame back">◀◀</button>
+        <button type="button" id="rv-play" title="Play / pause (Space)" aria-label="Play or pause">▶</button>
+        <button type="button" id="rv-next" title="One frame on (→)" aria-label="One frame on">▶▶</button>
+        <button type="button" id="rv-jump" title="Go to the moment (J)">Moment <kbd>J</kbd></button>
+        <span class="rv-speeds" role="group" aria-label="Speed">{% for sp in (0.25, 0.5, 1) %}<button type="button" class="rv-speed" data-speed="{{ sp }}" aria-pressed="{{ 'true' if sp == 0.5 else 'false' }}">{{ sp }}×</button>{% endfor %}</span>
+      </div>
+      <div class="rv-bar rv-tog" role="group" aria-label="View">
+        <button type="button" id="rv-zoom" aria-pressed="false" title="Zoom on the player (G)">Zoom <kbd>G</kbd></button>
+        <button type="button" id="rv-skel" aria-pressed="true" title="Show the pose the computer saw (K)">Pose <kbd>K</kbd></button>
+        <button type="button" id="rv-ballb" aria-pressed="true" title="Show the ball the computer found (O)">Ball <kbd>O</kbd></button>
+        <button type="button" id="rv-loop" aria-pressed="true" title="Loop the clip (L)">Loop <kbd>L</kbd></button>
+        <button type="button" id="rv-wide" aria-pressed="false" title="8 s instead of 3.5 s (W)">Wider ±{{ cfg.wide|int }} s <kbd>W</kbd></button>
+      </div>
+      <p class="muted small rv-legend"><span class="sw sw-a"></span> the person this moment is about · <span class="sw sw-b"></span> the other player ·
+        <span class="sw sw-ball"></span> ball found · orange line on the bar = the moment</p>
+    </div>
+
+    <div class="rv-side">
+      <div class="card rv-prop" id="rv-prop">
+        <p class="eyebrow" id="rv-src"></p>
+        <h1 class="rv-what" id="rv-what">…</h1>
+        <p class="rv-sub" id="rv-sub"></p>
+        <ul class="rv-flags" id="rv-flags"></ul>
+        <details class="rv-why"><summary>What each part of the analysis said</summary><div id="rv-why"></div></details>
+        <p class="rv-done" id="rv-done" hidden></p>
+        <div class="rv-actions">
+          <button type="button" class="primary rv-big" id="rv-ok">✓ That's right <kbd>A</kbd></button>
+          <button type="button" class="rv-big" id="rv-fix">✗ Not right, fix it <kbd>X</kbd></button>
+        </div>
+        <div class="rv-actions rv-minor">
+          <button type="button" id="rv-unsure">Not sure <kbd>U</kbd></button>
+          <button type="button" id="rv-skip">Skip <kbd>S</kbd></button>
+          <button type="button" id="rv-undo" disabled>Undo last <kbd>⌫</kbd></button>
+        </div>
+      </div>
+
+      <form class="card rv-form" id="rv-form" hidden aria-labelledby="rv-form-h">
+        <h2 id="rv-form-h" class="rv-h2">What is it really?</h2>
+        <p class="muted small" id="rv-addnote" hidden></p>
+        <fieldset><legend>Event <span class="muted small">(keys 1–9)</span></legend>
+          <div class="chips" id="rv-ev">{% for k, v in cfg.events.items() %}<button type="button" data-v="{{ k }}" title="{{ v[1] }}" aria-pressed="false"><kbd>{{ loop.index }}</kbd> {{ v[0] }}</button>{% endfor %}</div>
+        </fieldset>
+        <fieldset><legend>Whose moment</legend>
+          <div class="chips" id="rv-who"><button type="button" data-v="A" aria-pressed="false">Player A</button><button type="button" data-v="B" aria-pressed="false">Player B</button></div>
+        </fieldset>
+        <fieldset class="rv-stroke"><legend>Side <span class="muted small">(F / B)</span></legend>
+          <div class="chips" id="rv-side">{% for k, v in cfg.sides.items() %}<button type="button" data-v="{{ k }}" aria-pressed="false">{{ v }}</button>{% endfor %}</div>
+        </fieldset>
+        <fieldset class="rv-only-stroke"><legend>Stroke type <span class="muted small">(optional)</span></legend>
+          <div class="chips" id="rv-type">{% for k in cfg.types %}<button type="button" data-v="{{ k }}" aria-pressed="false">{{ k }}</button>{% endfor %}</div>
+        </fieldset>
+        <fieldset class="rv-only-serve"><legend>Ball toss</legend>
+          <div class="chips" id="rv-toss">{% for k, v in cfg.tosses.items() %}<button type="button" data-v="{{ k }}" aria-pressed="false">{{ v }}</button>{% endfor %}</div>
+        </fieldset>
+        <fieldset class="rv-only-serve"><legend>Spin <span class="muted small">(optional)</span></legend>
+          <div class="chips" id="rv-spin">{% for k, v in cfg.spins.items() %}<button type="button" data-v="{{ k }}" aria-pressed="false">{{ v }}</button>{% endfor %}</div>
+        </fieldset>
+        <fieldset class="rv-stroke"><legend>Contact moment</legend>
+          <p class="small rv-ct"><button type="button" id="rv-ctset">Contact is at the playhead <kbd>C</kbd></button>
+            <span id="rv-ctval" class="muted">same as the moment</span> <button type="button" class="link" id="rv-ctclear" hidden>reset</button></p>
+        </fieldset>
+        <label class="rv-note"><span>Note <span class="muted small">(optional)</span></span><input id="rv-notein" maxlength="300" autocomplete="off"></label>
+        <p class="warn small" id="rv-ferr" role="alert"></p>
+        <div class="rv-actions">
+          <button type="submit" class="primary rv-big" id="rv-save">Save <kbd>Enter</kbd></button>
+          <button type="button" id="rv-cancel">Cancel <kbd>Esc</kbd></button>
+        </div>
+      </form>
+
+      <div class="rv-actions rv-addrow">
+        <button type="button" id="rv-add" title="A stroke or serve the analysis missed, at the playhead (M)">+ Add a missed moment at the playhead <kbd>M</kbd></button>
+      </div>
+      <details class="rv-keys"><summary>Keyboard</summary>
+        <p class="small"><kbd>A</kbd>/<kbd>Enter</kbd> right · <kbd>X</kbd> fix · <kbd>1</kbd>–<kbd>9</kbd> fix as that event · <kbd>F</kbd>/<kbd>B</kbd> side ·
+        <kbd>C</kbd> contact at playhead · <kbd>M</kbd> add missed · <kbd>U</kbd> not sure · <kbd>S</kbd> skip · <kbd>⌫</kbd> undo ·
+        <kbd>Space</kbd> play · <kbd>←</kbd>/<kbd>→</kbd> frame · <kbd>Shift</kbd>+<kbd>←</kbd>/<kbd>→</kbd> ¼ s · <kbd>J</kbd> moment · <kbd>R</kbd> restart ·
+        <kbd>[</kbd>/<kbd>]</kbd> speed · <kbd>G</kbd> zoom · <kbd>K</kbd> pose · <kbd>O</kbd> ball · <kbd>L</kbd> loop · <kbd>W</kbd> wider · <kbd>Esc</kbd> cancel</p>
+      </details>
+      <div class="card rv-hist"><h2 class="rv-h2">Just checked</h2><ol id="rv-hist" class="small"></ol></div>
+    </div>
+  </div>
+  <div class="card" id="rv-empty" hidden><p class="lead">Nothing left to check with these filters.</p>
+    <p><a class="button" href="/admin/review">Back to the overview</a></p></div>
+  <p class="warn" id="rv-err" role="alert" hidden></p>
+</section>
+<script id="rv-cfg" type="application/json">{{ cfg|tojson }}</script>
+<style>
+  .rv [hidden] { display: none !important; }       /* buttons and fieldsets get a display from the site styles */
+  .rv-top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 10px; }
+  .rv-crumb { margin: 0; }
+  .rv-filters { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: end; font-size: 13px; }
+  .rv-filters label { display: flex; flex-direction: column; gap: 2px; color: var(--muted); }
+  .rv-filters select { max-width: 220px; font-size: 13px; padding: 4px 6px; }
+  .rv-filters button { padding: 6px 12px; min-height: 34px; }
+  .rv-prog { margin: 0 0 0 auto; }
+  .rv-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; align-items: start; }
+  .rv-stage { position: relative; background: #000; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; }
+  .rv-zoomwrap { position: absolute; inset: 0; transform-origin: 50% 50%; transition: transform .25s ease; }
+  .rv-zoomwrap video, .rv-zoomwrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .rv-load { position: absolute; left: 12px; top: 8px; margin: 0; color: #fff; text-shadow: 0 1px 2px #000; font-size: 14px; }
+  .rv-badge { position: absolute; right: 10px; top: 10px; background: var(--ball); color: var(--on-ball); font-weight: 800;
+              border-radius: 8px; padding: 2px 10px; font-size: 13px; }
+  .rv-tl { position: relative; height: 26px; margin: 8px 0 4px; border-radius: 6px; background: var(--raise);
+           border: 1px solid var(--line); cursor: pointer; touch-action: none; }
+  .rv-tl-moment { position: absolute; top: -3px; bottom: -3px; width: 3px; background: var(--ball); border-radius: 2px; }
+  .rv-tl-head { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; }
+  .rv-tick { position: absolute; top: 5px; bottom: 5px; width: 6px; margin-left: -3px; border-radius: 3px; opacity: .85; }
+  .rv-tick.A { background: #ffb36b; } .rv-tick.B { background: #6aa8ff; } .rv-tick.done { opacity: .35; }
+  .rv-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+  .rv-bar button { min-width: 44px; min-height: 40px; padding: 4px 10px; }
+  .rv-clock { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 74px; }
+  .rv-speeds { display: inline-flex; gap: 4px; margin-left: auto; }
+  button[aria-pressed="true"] { background: var(--ball); color: var(--on-ball); border-color: var(--ball); }
+  kbd { font: 11px/1 var(--font); border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 4px;
+        padding: 1px 4px; margin-left: 2px; opacity: .8; }
+  button[aria-pressed="true"] kbd, button.primary kbd { border-color: rgba(0,0,0,.35); }
+  .rv-legend { margin: 2px 0 0; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; }
+  .sw-a { border: 2px solid #ff9a4d; } .sw-b { border: 2px solid #6aa8ff; } .sw-ball { background: #3cff7a; border-radius: 50%; }
+  .rv-side { display: flex; flex-direction: column; gap: 12px; }
+  .rv-side .card { margin: 0; padding: 16px; }
+  .rv-what { font-size: 24px; margin: 2px 0 2px; }
+  .rv-sub { margin: 0 0 8px; color: var(--muted); }
+  .rv-flags { margin: 0 0 8px; padding-left: 18px; font-size: 13.5px; color: var(--fg); }
+  .rv-flags li { margin: 2px 0; }
+  .rv-why { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .rv-why dl { margin: 6px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; }
+  .rv-why dt { color: var(--faint); }
+  .rv-done { background: var(--ok-bg); border-radius: 8px; padding: 6px 10px; font-size: 14px; }
+  .rv-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rv-big { flex: 1 1 140px; min-height: 52px; font-size: 16px; font-weight: 700; }
+  .rv-minor { margin-top: 8px; }
+  .rv-minor button { flex: 1 1 80px; min-height: 40px; }
+  .rv-h2 { font-size: 17px; margin: 0 0 8px; }
+  .rv-form fieldset { border: 0; padding: 0; margin: 0 0 10px; }
+  .rv-form legend { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips button { min-height: 38px; padding: 4px 10px; font-size: 14px; }
+  .rv-note { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+  .rv-ct { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .rv-addrow button { width: 100%; min-height: 44px; }
+  .rv-keys { font-size: 13px; color: var(--muted); }
+  .rv-hist ol { margin: 0; padding-left: 20px; }
+  .rv-hist li { margin: 3px 0; }
+  .rv-hist .ok { color: var(--ok); } .rv-hist .fix { color: var(--ball-2); } .rv-hist .meh { color: var(--muted); }
+  .rv-flash { animation: rvflash .5s ease; }
+  @keyframes rvflash { from { box-shadow: 0 0 0 3px var(--ok); } to { box-shadow: 0 0 0 0 transparent; } }
+  @media (max-width: 900px) {
+    .rv-grid { grid-template-columns: 1fr; }
+    .rv-prog { margin: 0; width: 100%; }
+    .rv-speeds { margin-left: 0; }
+    .rv-filters select { max-width: 46vw; }
+  }
+</style>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('review.js') }}" defer></script>{% endblock %}

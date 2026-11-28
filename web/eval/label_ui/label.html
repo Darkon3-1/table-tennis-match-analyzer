@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TT Labelling</title>
+<link rel="stylesheet" href="/static/label.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" id="home">TT <b>labels</b></a>
+  <select id="match" aria-label="Match"></select>
+  <nav id="modes" role="tablist">
+    <button data-mode="vis" role="tab">1 Who is visible</button>
+    <button data-mode="table" role="tab">2 Table corners</button>
+    <button data-mode="serve" role="tab">3 Serves</button>
+  </nav>
+  <span id="saved" class="saved" aria-live="polite"></span>
+</header>
+
+<main id="list-view" class="hidden">
+  <h1>Matches</h1>
+  <p class="muted">Pick a match and a mode. Everything saves as you go (eval/labels/match_&lt;N&gt;.json, new keys only);
+     come back any time and press <kbd>U</kbd> to jump to the next unlabelled item.</p>
+  <table class="matches">
+    <thead><tr><th>#</th><th>Match</th><th>Length</th><th>Visible (5 s)</th><th>Table set-ups</th><th>Serves</th><th>Frames ready</th></tr></thead>
+    <tbody id="match-rows"></tbody>
+  </table>
+</main>
+
+<main id="vis-view" class="mode hidden">
+  <div class="stage-wrap">
+    <div class="stage" id="vis-stage">
+      <img id="vis-img" alt="video frame">
+      <svg id="vis-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="loading hidden" id="vis-loading">extracting frame…</div>
+    </div>
+    <div class="strip" id="vis-strip" title="every 5 s: green = confirmed, amber = suggestion only, grey = nothing yet"></div>
+  </div>
+  <aside class="side">
+    <div class="when"><span id="vis-t"></span> <span class="muted" id="vis-n"></span></div>
+    <div class="role" id="role-player" data-role="player">
+      <canvas class="crop" width="60" height="90"></canvas>
+      <div><div class="rname">Player: <b class="who"></b></div><div class="rstate"></div></div>
+    </div>
+    <div class="role" id="role-opponent" data-role="opponent">
+      <canvas class="crop" width="60" height="90"></canvas>
+      <div><div class="rname">Opponent: <b class="who"></b></div><div class="rstate"></div></div>
+    </div>
+    <p class="hint" id="vis-hint"></p>
+    <dl class="keys">
+      <dt><kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd> / click</dt><dd>this box (player first, then opponent)</dd>
+      <dt><kbd>N</kbd></dt><dd>in view, but no box</dd>
+      <dt><kbd>X</kbd></dt><dd>not in view</dd>
+      <dt><kbd>Enter</kbd></dt><dd>accept what is shown, next frame</dd>
+      <dt><kbd>Tab</kbd></dt><dd>switch player / opponent</dd>
+      <dt><kbd>E</kbd></dt><dd>swap near / far end</dd>
+      <dt><kbd>Backspace</kbd></dt><dd>clear the active one</dd>
+      <dt><kbd>←</kbd> <kbd>→</kbd> (<kbd>Shift</kbd> ×10)</dt><dd>previous / next frame</dd>
+      <dt><kbd>U</kbd></dt><dd>next frame not yet confirmed</dd>
+      <dt><kbd>Shift</kbd>+click</dt><dd>box is the opponent</dd>
+    </dl>
+  </aside>
+</main>
+
+<main id="table-view" class="mode hidden">
+  <div class="stage-wrap">
+    <div class="stage" id="tb-stage">
+      <img id="tb-img" alt="camera set-up still">
+      <svg id="tb-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <p class="muted small">Camera set-ups (click a frame to start a new set-up there; click a set-up's first frame to merge it into the one before):</p>
+    <div class="film" id="tb-film"></div>
+  </div>
+  <aside class="side">
+    <div class="when" id="tb-title"></div>
+    <div class="muted small" id="tb-from"></div>
+    <canvas id="loupe" width="200" height="200" title="4x zoom around the selected point"></canvas>
+    <ol class="setups" id="tb-list"></ol>
+    <dl class="keys">
+      <dt>drag</dt><dd>corners 1–4 and net posts N1 N2</dd>
+      <dt><kbd>Tab</kbd></dt><dd>select next point (arrows nudge 1 px, <kbd>Shift</kbd> 10 px)</dd>
+      <dt><kbd>Enter</kbd></dt><dd>confirm, next set-up</dd>
+      <dt><kbd>X</kbd></dt><dd>no table visible in this set-up</dd>
+      <dt><kbd>R</kbd></dt><dd>back to the app's guess</dd>
+      <dt><kbd>D</kbd></dt><dd>a plain default shape (when the guess is a sliver)</dd>
+      <dt><kbd>P</kbd></dt><dd>start from the previous set-up's points (camera drifted)</dd>
+      <dt><kbd>,</kbd> <kbd>.</kbd></dt><dd>another still of this set-up (5 s earlier / later)</dd>
+      <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>previous / next set-up</dd>
+    </dl>
+  </aside>
+</main>
+
+<main id="serve-view" class="mode hidden">
+  <div class="stage-wrap">
+    <div class="stage video" id="sv-stage">
+      <video id="sv-video" preload="auto" playsinline></video>
+      <div class="prep hidden" id="sv-prep">
+        <p>Serve mode plays a small copy of the video (640 px, with sound) so it can seek to any frame.</p>
+        <button id="sv-make">Prepare the video</button>
+        <p class="muted" id="sv-prog"></p>
+      </div>
+    </div>
+    <canvas id="sv-line" height="56" title="click to seek. Ticks: grey = places to check, orange/blue = labelled serves (player/opponent), dotted = reviewer serves already in the file"></canvas>
+  </div>
+  <aside class="side">
+    <div class="when"><span id="sv-t">0.00 s</span> <span class="muted" id="sv-rate">1×</span></div>
+    <div class="muted small" id="sv-next"></div>
+    <label class="complete"><input type="checkbox" id="sv-complete"> every serve in this match is labelled (<kbd>C</kbd>)</label>
+    <ol class="serves" id="sv-list"></ol>
+    <dl class="keys">
+      <dt><kbd>Space</kbd></dt><dd>play / pause</dd>
+      <dt><kbd>P</kbd> / <kbd>O</kbd></dt><dd>serve by player / opponent, contact now (re-press within 1 s to move it)</dd>
+      <dt><kbd>K</kbd> / <kbd>J</kbd></dt><dd>next / previous place to check (plays from 2 s before)</dd>
+      <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>one frame (<kbd>Shift</kbd> 1 s, <kbd>Alt</kbd> 5 s)</dd>
+      <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>slower / faster</dd>
+      <dt><kbd>Delete</kbd></dt><dd>remove the serve within 1.5 s</dd>
+    </dl>
+  </aside>
+</main>
+
+<script src="/static/label.js"></script>
+</body>
+</html>

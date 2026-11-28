@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ p.name }} · Players · Match Analyzer{% endblock %}
+{% macro sel(name, opts, cur) %}<select name="{{ name }}">{% for v, l in opts %}<option value="{{ v }}"{% if (cur or '') == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>{% endmacro %}
+{% block body %}
+<p class="noprint crumbs"><a href="/players">← All players</a></p>
+<section class="card">
+  <p class="eyebrow">{{ 'Your own profile' if p.is_self else 'Player profile' }}</p>
+  <h1>{{ p.name }}</h1>
+  {% if new %}<p class="muted">Added. Fill in {{ p.name }}'s profile: the analysis of their matches uses it.</p>{% endif %}
+  {% if saved %}<p class="tag s-reported" role="status">Saved.</p>{% endif %}
+  {% if error %}<p class="warn" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="/players/{{ p.id }}" class="scoreform profile">
+    <label>Name <input type="text" name="name" maxlength="60" required value="{{ p.name }}"></label>
+    <label>Playing hand {{ sel('handedness', [('right', 'Right-handed'), ('left', 'Left-handed')], p.handedness) }}</label>
+    <label>Grip {{ sel('grip', [('shakehand', 'Shakehand'), ('penhold', 'Penhold')], p.grip) }}</label>
+    {% set cols = [('', 'not set'), ('black', 'Black'), ('red', 'Red'), ('blue', 'Blue'), ('green', 'Green'), ('pink', 'Pink'), ('purple', 'Purple')] %}
+    <label>Forehand rubber colour {{ sel('fh_rubber', cols, p.fh_rubber) }}</label>
+    <label>Backhand rubber colour {{ sel('bh_rubber', cols, p.bh_rubber) }}</label>
+    <label>Main serve {{ sel('main_serve', [('', 'not set'), ('forehand', 'Forehand serve'), ('backhand', 'Backhand serve')], p.main_serve) }}</label>
+    <label>Level {{ sel('level', levels, p.level or 'intermediate') }}</label>
+    <label>Age group {{ sel('age_group', [('adult', 'Adult'), ('junior', 'Junior (child or teenager)')], p.age_group or 'adult') }}</label>
+    <label>Height <span class="muted small">(optional)</span>
+      <span><input type="number" name="height_cm" min="80" max="230" value="{{ p.height_cm or '' }}" style="width:6em" aria-label="Height in centimetres"> cm</span></label>
+    <p class="muted small">Hand and grip decide which rulebook rules apply (penhold and left-handed rules are only used when they
+    match the player). Rubber colours help tell the forehand from the backhand on video. Age group and height change how strokes
+    are read: for a child the table can be at chest height. Level sets how detailed and technical the feedback is,
+    whatever the age.</p>
+    <details class="levels" open><summary>What the levels mean</summary>
+      <table class="strokes stack">
+        <tr><th>Level</th><th>Typical player</th><th>How the feedback is pitched</th></tr>
+        {% for k, name in levels %}<tr{% if (p.level or 'intermediate') == k %} class="current"{% endif %}>
+          <td data-label="Level"><b>{{ name }}</b>{% if (p.level or 'intermediate') == k %} <span class="tag">{{ 'yours' if p.is_self else 'current' }}</span>{% endif %}</td>
+          <td data-label="Typical player">{{ level_info[k][0] }}</td><td data-label="Feedback">{{ level_info[k][1] }}</td></tr>{% endfor %}
+      </table>
+      <p class="muted small">Pick the level that matches how {{ 'you play' if p.is_self else p.name ~ ' plays' }}, not the age: a strong junior gets the same feedback as an adult at that level.</p>
+    </details>
+    <button class="primary">Save</button>
+  </form>
+  <p class="muted small">Matches already analysed keep their report; use <b>Re-analyse</b> on a report to apply a changed profile.</p>
+</section>
+{% if not p.is_self %}
+<section class="card danger" id="delete">
+  <h2>Delete {{ p.name }}</h2>
+  {% if n_matches %}<p class="muted small">{{ p.name }} has {{ n_matches }} match{{ 'es' if n_matches != 1 }}, so this player can't be
+  deleted. Delete those matches first, or move each one to another player on its match page.</p>
+  {% else %}<p class="muted small">Removes this player and their focus list and practice plan. They have no matches.</p>
+  <form method="post" action="/players/{{ p.id }}/delete" onsubmit="return window.confirm('Delete this player?')"><button class="danger-btn">Delete player</button></form>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Chat · {{ f.title }} · Match Analyzer{% endblock %}
+{% block body %}
+<section class="card">
+  <p class="muted"><a href="/matches/{{ m.id }}/report">← Report</a></p>
+  <h1>{{ f.title }}</h1>
+  <p class="muted">{{ f.status }} · {{ f.confidence }} confidence · {{ f.frequency }}</p>
+  {% if f.evidence %}<p>{{ f.evidence }}</p>{% endif %}
+</section>
+<section class="card chat">
+  {% for msg in msgs %}
+  <div class="msg {{ msg.role }}"><span class="who">{{ 'You' if msg.role == 'user' else 'AI coach' }}</span><p>{{ msg.text }}</p></div>
+  {% else %}
+  <p class="muted">Ask anything about this finding: why it happens, how to fix it, which drills to do, what to film next time.</p>
+  {% endfor %}
+  {% if error %}<p class="warn" id="chat-err" role="alert">{{ error }}{% if 'AI limit' in error %} <a href="/settings/ai#limit">Change the limit</a>{% endif %}</p>
+  {% elif ai_month is defined and ai_month(u.id).reached %}<p class="limitbox small" role="status">This month's AI limit is reached, so new questions are paused. <a href="/settings/ai#limit">Change the limit</a></p>{% endif %}
+  <form method="post" action="/matches/{{ m.id }}/chat" id="end" class="ask">
+    <input type="hidden" name="rule" value="{{ rule }}">
+    {% set suggestions = ['How can I improve “' ~ f.title ~ '”?', 'Why does this happen in my game?',
+                          'Which drill should I start with?', 'How will I know it is fixed?'] %}
+    <div class="suggest" role="group" aria-label="Suggested questions">
+      {% for sq in suggestions %}<button type="button" class="chip" data-q="{{ sq }}">{{ sq }}</button>{% endfor %}
+    </div>
+    <label for="q">Your question</label>
+    <textarea id="q" name="q"{% if error %} aria-describedby="chat-err"{% endif %} rows="3" maxlength="2000" required placeholder="How can I improve “{{ f.title }}”?"></textarea>
+    <button class="primary" id="send">Send</button>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.querySelector('form.ask').addEventListener('submit',()=>{const b=document.getElementById('send');b.disabled=true;b.textContent='Thinking…'});
+// a suggestion only fills in the question; nothing is sent until Send is pressed
+document.querySelectorAll('.suggest .chip').forEach(c=>c.onclick=()=>{const q=document.getElementById('q');q.value=c.dataset.q;q.focus()});
+</script>
+{% endblock %}

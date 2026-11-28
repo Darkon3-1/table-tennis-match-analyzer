@@ -1,0 +1,1002 @@
+{
+ "3": [
+  {
+   "t0": 20.0,
+   "t1": 245.0,
+   "t": 132.5,
+   "corners": [
+    [
+     555.0,
+     429.5
+    ],
+    [
+     842.0,
+     424.0
+    ],
+    [
+     721.0,
+     368.0
+    ],
+    [
+     521.0,
+     368.5
+    ]
+   ],
+   "note": "camera low behind the near end (the opponent near); far end lines up with the net tape; NR corner just hidden behind the near player"
+  },
+  {
+   "t0": 245.0,
+   "t1": 485.0,
+   "t": 365.0,
+   "corners": [
+    [
+     370.0,
+     436.0
+    ],
+    [
+     648.0,
+     481.0
+    ],
+    [
+     826.0,
+     369.0
+    ],
+    [
+     623.0,
+     350.0
+    ]
+   ],
+   "note": "diagonal view from the near-left, all corners visible"
+  },
+  {
+   "t0": 485.0,
+   "t1": 720.0,
+   "t": 602.5,
+   "corners": [
+    [
+     447.0,
+     389.0
+    ],
+    [
+     748.0,
+     365.0
+    ],
+    [
+     627.0,
+     312.0
+    ],
+    [
+     420.0,
+     325.0
+    ]
+   ],
+   "note": "camera moved to the opposite end, low and far from the table; far end lines up with the net tape (far half seen through the mesh); FR corner hidden behind the near player (the opponent)"
+  },
+  {
+   "t0": 735.0,
+   "t1": 982.2,
+   "t": 858.6,
+   "corners": [
+    [
+     388.0,
+     473.0
+    ],
+    [
+     661.0,
+     509.0
+    ],
+    [
+     842.0,
+     385.0
+    ],
+    [
+     646.0,
+     374.0
+    ]
+   ],
+   "note": "diagonal view from the near-left; NL corner hidden behind the near player (the player), estimated from the edge lines"
+  }
+ ],
+ "4": [
+  {
+   "t0": 10.0,
+   "t1": 50.0,
+   "t": 30.0,
+   "corners": [
+    [
+     440.5,
+     277.0
+    ],
+    [
+     729.5,
+     265.5
+    ],
+    [
+     676.5,
+     174.5
+    ],
+    [
+     486.5,
+     181.5
+    ]
+   ],
+   "note": "end-on (camera framing slightly lower again); NR corner hidden behind the near player (the opponent), estimated from the edge lines"
+  },
+  {
+   "t0": 50.0,
+   "t1": 135.0,
+   "t": 92.5,
+   "corners": [
+    [
+     442.0,
+     250.0
+    ],
+    [
+     726.0,
+     239.5
+    ],
+    [
+     673.0,
+     148.0
+    ],
+    [
+     488.5,
+     154.5
+    ]
+   ],
+   "note": "end-on, same spot as 135-335 s but framed slightly lower; near player (the opponent) covers the middle, all corners visible"
+  },
+  {
+   "t0": 135.0,
+   "t1": 335.0,
+   "t": 235.0,
+   "corners": [
+    [
+     433.0,
+     234.5
+    ],
+    [
+     724.5,
+     223.5
+    ],
+    [
+     670.5,
+     134.0
+    ],
+    [
+     479.5,
+     139.5
+    ]
+   ],
+   "note": "end-on, camera tilted down so the table sits in the top third; all corners visible"
+  },
+  {
+   "t0": 375.0,
+   "t1": 850.4,
+   "t": 612.7,
+   "corners": [
+    [
+     484.5,
+     509.0
+    ],
+    [
+     767.0,
+     525.0
+    ],
+    [
+     720.5,
+     431.5
+    ],
+    [
+     540.5,
+     420.0
+    ]
+   ],
+   "note": "after the camera fall: re-set behind the other end, end-on; middle of the table hidden behind the near player (the opponent), all 4 corners visible"
+  }
+ ],
+ "5": [
+  {
+   "t0": 0.0,
+   "t1": 20.0,
+   "t": 10.0,
+   "corners": [
+    [
+     516.0,
+     549.0
+    ],
+    [
+     1030.5,
+     608.0
+    ],
+    [
+     1446.5,
+     502.5
+    ],
+    [
+     1016.0,
+     477.0
+    ]
+   ],
+   "note": "same camera spot, framed ~25 px lower than 20-1141 s; NL hidden behind the near player (estimated, +-15 px); FL just under the net tape"
+  },
+  {
+   "t0": 20.0,
+   "t1": 1141.2,
+   "t": 580.6,
+   "corners": [
+    [
+     517.0,
+     526.5
+    ],
+    [
+     1041.5,
+     584.0
+    ],
+    [
+     1457.5,
+     477.0
+    ],
+    [
+     1027.0,
+     454.0
+    ]
+   ],
+   "note": "side-diagonal view from behind the near-left corner; NL hidden behind the near player (estimated from edge lines, +-15 px); far half seen through the net mesh, FL just under the net tape"
+  }
+ ],
+ "6": [
+  {
+   "t0": 165.0,
+   "t1": 505.0,
+   "t": 335.0,
+   "corners": [
+    [
+     346.0,
+     387.5
+    ],
+    [
+     511.5,
+     434.5
+    ],
+    [
+     846.0,
+     383.0
+    ],
+    [
+     677.0,
+     357.0
+    ]
+   ],
+   "note": "strongly diagonal view from a corner; all corners visible"
+  },
+  {
+   "t0": 505.0,
+   "t1": 1015.0,
+   "t": 770.0,
+   "corners": [
+    [
+     333.0,
+     389.0
+    ],
+    [
+     503.5,
+     432.5
+    ],
+    [
+     830.0,
+     381.0
+    ],
+    [
+     660.0,
+     356.5
+    ]
+   ],
+   "note": "strongly diagonal view from a corner; at 760 s a spectator walking past the camera hides the near end, so the corners were marked on the 770 s still (same framing, checked on both) (mid-set-up still at 760.0 s)"
+  },
+  {
+   "t0": 1015.0,
+   "t1": 1285.0,
+   "t": 1150.0,
+   "corners": [
+    [
+     324.5,
+     388.5
+    ],
+    [
+     491.5,
+     434.5
+    ],
+    [
+     822.5,
+     383.0
+    ],
+    [
+     653.5,
+     357.5
+    ]
+   ],
+   "note": "strongly diagonal view from a corner; all corners visible (FR next to the far player)"
+  },
+  {
+   "t0": 1285.0,
+   "t1": 1593.4,
+   "t": 1439.2,
+   "corners": [
+    [
+     333.5,
+     357.5
+    ],
+    [
+     498.5,
+     404.0
+    ],
+    [
+     828.0,
+     355.0
+    ],
+    [
+     659.0,
+     329.0
+    ]
+   ],
+   "note": "strongly diagonal view from a corner (hand-held/re-aimed camera: table ~30 px higher than 165-505 s); all corners visible"
+  }
+ ],
+ "7": [
+  {
+   "t0": 0.0,
+   "t1": 115.0,
+   "t": 57.5,
+   "corners": [
+    [
+     351.0,
+     452.0
+    ],
+    [
+     692.5,
+     459.0
+    ],
+    [
+     748.5,
+     411.5
+    ],
+    [
+     535.0,
+     407.5
+    ]
+   ],
+   "note": "low camera behind the near end; NL corner hidden behind the near player (estimated from the edge lines and the 115-270 s framing, ~8 px lower here)"
+  },
+  {
+   "t0": 115.0,
+   "t1": 270.0,
+   "t": 200.0,
+   "corners": [
+    [
+     349.0,
+     441.0
+    ],
+    [
+     690.0,
+     450.5
+    ],
+    [
+     746.5,
+     403.5
+    ],
+    [
+     533.0,
+     399.0
+    ]
+   ],
+   "note": "camera panned/re-aimed several times inside 115-270 s (at 130, 215, 240 s the table sits as in 270-922 s); this outline fits ~170-205 s; NR/FR hidden behind the near player at 192.5 s, marked on the same framing at 200 s (mid-set-up still at 192.5 s)"
+  },
+  {
+   "t0": 270.0,
+   "t1": 922.6,
+   "t": 596.3,
+   "corners": [
+    [
+     365.0,
+     386.5
+    ],
+    [
+     733.0,
+     415.0
+    ],
+    [
+     787.0,
+     374.5
+    ],
+    [
+     569.0,
+     355.5
+    ]
+   ],
+   "note": "low camera behind the near end, right of centre; NL corner hidden behind the near player in nearly every frame (estimated from the left-side edge, checked on a still at 800 s); far half thin, seen just under the net tape"
+  }
+ ],
+ "8": [
+  {
+   "t0": 0.0,
+   "t1": 65.0,
+   "t": 32.5,
+   "corners": [
+    [
+     533.0,
+     510.0
+    ],
+    [
+     1218.0,
+     539.5
+    ],
+    [
+     1255.5,
+     361.0
+    ],
+    [
+     836.5,
+     357.0
+    ]
+   ],
+   "note": "end-on from behind the near end; the camera was re-aimed at ~65 s (table ~20 px lower and 40 px further left/right than later); FL just behind the near player racket"
+  },
+  {
+   "t0": 65.0,
+   "t1": 687.2,
+   "t": 376.1,
+   "corners": [
+    [
+     490.5,
+     493.0
+    ],
+    [
+     1172.5,
+     517.0
+    ],
+    [
+     1207.0,
+     338.5
+    ],
+    [
+     798.0,
+     336.0
+    ]
+   ],
+   "note": "end-on from behind the near end, a little right of centre; NL corner hidden behind the near player (the player), estimated from the edge lines"
+  }
+ ],
+ "9": [
+  {
+   "t0": 0.0,
+   "t1": 430.3,
+   "t": 215.2,
+   "corners": [
+    [
+     498.0,
+     515.0
+    ],
+    [
+     1132.0,
+     623.0
+    ],
+    [
+     1498.0,
+     411.0
+    ],
+    [
+     1056.0,
+     371.0
+    ]
+   ],
+   "note": "diagonal view from behind the near-left corner; NL corner hidden behind the near player (the opponent), estimated from the two edge lines (+-15 px)"
+  }
+ ],
+ "10": [
+  {
+   "t0": 0.0,
+   "t1": 726.5,
+   "t": 400.0,
+   "corners": [
+    [
+     512.0,
+     366.0
+    ],
+    [
+     770.0,
+     378.0
+    ],
+    [
+     950.0,
+     349.0
+    ],
+    [
+     759.0,
+     338.0
+    ]
+   ],
+   "note": "fixed camera beside the near end, low, looking along the table at a shallow angle (table top only ~40 px tall); at 363 s the near player (the player) hides the near half, so corners were marked on a clear still at 400 s (same framing) and checked on both; FL is behind the net mesh (estimated with a table-shape fit, +-8 px) (mid-set-up still at 363.2 s)"
+  }
+ ],
+ "11": [
+  {
+   "t0": 0.0,
+   "t1": 755.0,
+   "t": 377.5,
+   "corners": [
+    [
+     485.0,
+     388.0
+    ],
+    [
+     721.0,
+     396.0
+    ],
+    [
+     915.0,
+     363.0
+    ],
+    [
+     719.0,
+     359.0
+    ]
+   ],
+   "note": "fixed tripod beside the near end, shallow side view (table top ~40 px tall); the near player (the player) hides NL at 377.5 s, marked on a clear still at 368 s and shifted +3 px to match 377.5 s; FL behind the net mesh (table-shape fit, +-8 px); the framing drifts by up to ~15 px over 0-755 s (tripod nudged), so this outline fits the middle of the set-up best"
+  },
+  {
+   "t0": 755.0,
+   "t1": 780.0,
+   "t": 767.5,
+   "corners": [
+    [
+     500.0,
+     387.0
+    ],
+    [
+     750.0,
+     394.0
+    ],
+    [
+     948.0,
+     365.0
+    ],
+    [
+     743.0,
+     359.0
+    ]
+   ],
+   "note": "short window while the camera is being moved (it pans ~20 px between 758 and 777 s); NL hidden behind the near player (the player), estimated from the table shape; FL behind the net mesh"
+  },
+  {
+   "t0": 780.0,
+   "t1": 790.0,
+   "t": 785.0,
+   "corners": [
+    [
+     430.0,
+     398.0
+    ],
+    [
+     667.0,
+     405.0
+    ],
+    [
+     856.0,
+     379.0
+    ],
+    [
+     660.0,
+     372.0
+    ]
+   ],
+   "note": "10-s window while the camera is being moved (between the 755-780 and 790-841 framings); NL hidden behind the near player (the player), estimated from the table shape (+-15 px); FL behind the net mesh"
+  },
+  {
+   "t0": 790.0,
+   "t1": 841.1,
+   "t": 815.5,
+   "corners": [
+    [
+     404.0,
+     390.0
+    ],
+    [
+     645.0,
+     397.0
+    ],
+    [
+     836.0,
+     366.0
+    ],
+    [
+     638.0,
+     363.0
+    ]
+   ],
+   "note": "camera re-set after ~790 s: same side view but the table sits ~80 px further left; all near corners visible; FL behind the net mesh (table-shape fit, +-8 px)"
+  }
+ ],
+ "12": [
+  {
+   "t0": 0.0,
+   "t1": 631.5,
+   "t": 500.0,
+   "corners": [
+    [
+     857.0,
+     471.0
+    ],
+    [
+     1407.0,
+     426.0
+    ],
+    [
+     970.0,
+     303.0
+    ],
+    [
+     594.0,
+     316.0
+    ]
+   ],
+   "note": "playing table is the green Butterfly table in the centre (the label-tool guess at x 1565-1843 is the neighbouring table on the right); near player (the player) covers the middle at 315.8 s, so corners were read on a clear still at 500 s (same framing within ~3 px) and checked on both; FR just above the net tape (mid-set-up still at 315.8 s)"
+  }
+ ],
+ "13": [
+  {
+   "t0": 0.0,
+   "t1": 666.7,
+   "t": 333.4,
+   "corners": [
+    [
+     508.0,
+     514.0
+    ],
+    [
+     1127.0,
+     622.0
+    ],
+    [
+     1491.0,
+     413.0
+    ],
+    [
+     1057.0,
+     371.0
+    ]
+   ],
+   "note": "diagonal view from behind the near-left corner (same venue and camera spot as match 9); the label-tool guess (x 1072-1438, y 294-398) is far off; NL hidden behind the near player (the opponent), estimated from the two edge lines (+-10 px)"
+  }
+ ],
+ "14": [
+  {
+   "t0": 0.0,
+   "t1": 712.5,
+   "t": 356.2,
+   "corners": [
+    [
+     868.0,
+     591.0
+    ],
+    [
+     1416.0,
+     546.0
+    ],
+    [
+     978.0,
+     428.0
+    ],
+    [
+     610.0,
+     441.0
+    ]
+   ],
+   "note": "end-on from behind the near end, left of centre (same venue as 12); all 4 corners visible; FR just above the net tape; the label-tool guess was a different shape (x 558-798)"
+  }
+ ],
+ "15": [
+  {
+   "t0": 0.0,
+   "t1": 384.7,
+   "t": 192.3,
+   "corners": [
+    [
+     497.0,
+     512.0
+    ],
+    [
+     1128.0,
+     619.0
+    ],
+    [
+     1497.0,
+     410.0
+    ],
+    [
+     1060.0,
+     370.0
+    ]
+   ],
+   "note": "diagonal view from behind the near-left corner (same venue/camera spot as 9 and 13); all 4 corners visible"
+  }
+ ],
+ "16": [
+  {
+   "t0": 0.0,
+   "t1": 365.0,
+   "t": 182.5,
+   "corners": [
+    [
+     630.0,
+     638.0
+    ],
+    [
+     1239.0,
+     598.0
+    ],
+    [
+     889.0,
+     457.0
+    ],
+    [
+     497.0,
+     468.0
+    ]
+   ],
+   "note": "end-on from behind the near end, left of centre; all 4 corners visible; per the match notes the camera is hand-held and pans for the first ~40 s, so the outline fits ~40-365 s"
+  },
+  {
+   "t0": 365.0,
+   "t1": 450.9,
+   "t": 407.9,
+   "corners": [
+    [
+     630.0,
+     638.0
+    ],
+    [
+     1239.0,
+     598.0
+    ],
+    [
+     889.0,
+     457.0
+    ],
+    [
+     497.0,
+     468.0
+    ]
+   ],
+   "note": "same framing as 0-365 s (camera did not move; the set-up split is probably the change of ends); near player (the player) covers the middle, all 4 corners visible"
+  }
+ ],
+ "17": [
+  {
+   "t0": 0.0,
+   "t1": 534.1,
+   "t": 267.1,
+   "corners": [
+    [
+     402.0,
+     505.0
+    ],
+    [
+     1048.0,
+     606.0
+    ],
+    [
+     1402.0,
+     393.0
+    ],
+    [
+     967.0,
+     357.0
+    ]
+   ],
+   "note": "diagonal view from behind the near-left corner (same venue as 9/13/15, camera a little further left); all 4 corners visible; the label-tool guess (x 416-1260) is the right table but badly skewed"
+  }
+ ],
+ "18": [
+  {
+   "t0": 0.0,
+   "t1": 692.4,
+   "t": 346.2,
+   "corners": [
+    [
+     594.0,
+     572.0
+    ],
+    [
+     1115.0,
+     654.0
+    ],
+    [
+     1521.0,
+     467.0
+    ],
+    [
+     1118.0,
+     440.0
+    ]
+   ],
+   "note": "diagonal view of table 12 (blue DHS table, centre) from behind the near-left corner; all 4 corners visible (still is between points); table 11 on the left is a neighbouring table"
+  }
+ ],
+ "19": [
+  {
+   "t0": 0.0,
+   "t1": 549.7,
+   "t": 400.0,
+   "corners": [
+    [
+     512.0,
+     478.0
+    ],
+    [
+     1147.0,
+     588.0
+    ],
+    [
+     1512.0,
+     373.0
+    ],
+    [
+     1071.0,
+     333.0
+    ]
+   ],
+   "note": "diagonal view from behind the near-left corner (same venue as 9/13/15/17); NL hidden under the near player arm at 274.9 s, read on a clear still at 400 s (camera did not move; checked at 100/200/400/500 s) (mid-set-up still at 274.9 s)"
+  }
+ ],
+ "20": [
+  {
+   "t0": 0.0,
+   "t1": 1160.2,
+   "t": 580.1,
+   "corners": [
+    [
+     472.0,
+     546.0
+    ],
+    [
+     1001.0,
+     601.0
+    ],
+    [
+     1411.0,
+     494.0
+    ],
+    [
+     1017.0,
+     473.0
+    ]
+   ],
+   "note": "low diagonal view from behind the near-left corner; NL/NR/FR visible; FL hidden behind the net (left side edge traced through the net mesh to the net tape, cross-checked with a table-shape fit, +-10 px); the label-tool guess (x 496-1300, y 468-598) was close-ish but skewed"
+  }
+ ],
+ "21": [
+  {
+   "t0": 0.0,
+   "t1": 625.0,
+   "t": 312.5,
+   "corners": [
+    [
+     276.0,
+     377.0
+    ],
+    [
+     477.0,
+     439.0
+    ],
+    [
+     805.0,
+     388.0
+    ],
+    [
+     618.0,
+     352.0
+    ]
+   ],
+   "note": "side-diagonal view from a seat behind spectators; NL hidden behind the near player (the opponent), extrapolated along the left and near edges (+-10 px; the net position from a table-shape fit agrees within ~5 px)"
+  },
+  {
+   "t0": 625.0,
+   "t1": 795.0,
+   "t": 710.0,
+   "corners": [
+    [
+     269.0,
+     380.0
+    ],
+    [
+     478.0,
+     448.0
+    ],
+    [
+     795.0,
+     390.0
+    ],
+    [
+     608.0,
+     354.0
+    ]
+   ],
+   "note": "seat view framed between the 0-625 s and 830-1025 s framings; all 4 corners visible"
+  },
+  {
+   "t0": 830.0,
+   "t1": 1025.0,
+   "t": 927.5,
+   "corners": [
+    [
+     164.0,
+     380.0
+    ],
+    [
+     402.0,
+     442.0
+    ],
+    [
+     738.0,
+     391.0
+    ],
+    [
+     529.0,
+     356.0
+    ]
+   ],
+   "note": "same seat view as 1025-1280 s, framed ~22 px further left; all corners visible (FR touched by the far player arm, +-5 px)"
+  },
+  {
+   "t0": 1025.0,
+   "t1": 1280.0,
+   "t": 1152.5,
+   "corners": [
+    [
+     138.0,
+     379.0
+    ],
+    [
+     380.0,
+     441.0
+    ],
+    [
+     716.0,
+     389.0
+    ],
+    [
+     506.0,
+     356.0
+    ]
+   ],
+   "note": "camera framing shifted ~140 px left of 0-625 s (table further right in the hall view); still taken between points, all 4 corners visible; FL just above the net tape"
+  }
+ ],
+ "22": [
+  {
+   "t0": 0.0,
+   "t1": 1085.6,
+   "t": 542.8,
+   "corners": [
+    [
+     417.0,
+     376.0
+    ],
+    [
+     668.0,
+     392.5
+    ],
+    [
+     853.0,
+     369.0
+    ],
+    [
+     675.0,
+     359.0
+    ]
+   ],
+   "note": "camera low beside the near end, looking along the table at a steep angle (near end runs left-right, the long sides go into depth); FL hidden behind the net, placed from the left long edge and the net-post positions (+-15 px along the edge, +-3 px across); NL partly behind a seated spectator; framing drifts by ~5-10 px over the match (checked at 5-1000 s)"
+  }
+ ]
+}

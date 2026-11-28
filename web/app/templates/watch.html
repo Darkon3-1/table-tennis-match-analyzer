@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Watch {{ '%d:%05.2f'|format(t // 60, t % 60) }} · {{ m.title }} · Match Analyzer{% endblock %}
+{% macro tfmt(x) %}{{ '%d:%05.2f'|format(x // 60, x % 60) }}{% endmacro %}
+{% block body %}
+<p class="crumbs"><a href="{{ back }}">← Back</a></p>
+<section class="card">
+  <p class="eyebrow">{{ m.title }} · watch any moment</p>
+  <h1>Around {{ tfmt(t) }}</h1>
+  <p class="muted small">The whole picture from {{ tfmt(start) }} to {{ tfmt(start + 2 * span) }}. Only you can open this (a coach
+    sees just the strokes the report cites).</p>
+  <div class="wt-stage">
+    <video id="wv" src="/matches/{{ m.id }}/moment?t={{ t }}&amp;span={{ span }}" controls playsinline muted preload="auto"
+           aria-label="Video from {{ tfmt(start) }}"></video>
+    <p class="muted small" id="wmsg" role="status">Cutting the clip from the video…</p>
+  </div>
+  <div class="wt-bar" role="group" aria-label="Clip controls">
+    <span class="wt-clock" id="wclock" aria-live="off">{{ tfmt(start) }}</span>
+    <button type="button" id="wprev" aria-label="One frame back">◀◀</button>
+    <button type="button" id="wplay" aria-label="Play or pause">▶</button>
+    <button type="button" id="wnext" aria-label="One frame on">▶▶</button>
+    <span class="wt-speeds" role="group" aria-label="Speed">{% for sp in (0.25, 0.5, 1) %}<button type="button" class="wspeed{{ ' on' if sp == 0.5 }}" data-speed="{{ sp }}">{{ sp }}×</button>{% endfor %}</span>
+  </div>
+  <div class="actions">
+    <a class="button" href="/matches/{{ m.id }}/watch?t={{ [t - 2 * span, 0]|max }}&amp;span={{ span }}&amp;back={{ back|urlencode }}">← {{ (2 * span)|int }} s earlier</a>
+    <a class="button" href="/matches/{{ m.id }}/watch?t={{ t + 2 * span }}&amp;span={{ span }}&amp;back={{ back|urlencode }}">{{ (2 * span)|int }} s later →</a>
+    {% for s in spans if s != span %}<a class="button" href="/matches/{{ m.id }}/watch?t={{ t }}&amp;span={{ s }}&amp;back={{ back|urlencode }}">±{{ s|int }} s</a>{% endfor %}
+    {% if stroke_near is not none %}<a class="button" href="/matches/{{ m.id }}/view?t={{ stroke_near }}">Stroke viewer at {{ tfmt(stroke_near) }}</a>{% endif %}
+  </div>
+  <form method="get" action="/matches/{{ m.id }}/watch" class="inline" id="wgo">
+    <label for="wtime">Go to</label>
+    <input id="wtime" name="mmss" placeholder="m:ss" inputmode="decimal" size="7" autocomplete="off">
+    <input type="hidden" name="t" id="wt" value="{{ t }}"><input type="hidden" name="span" value="{{ span }}">
+    <input type="hidden" name="back" value="{{ back }}">
+    <button>Watch</button>
+  </form>
+</section>
+<style>
+  .wt-stage video { width: 100%; max-height: 70vh; background: #000; border-radius: 10px; display: block; }
+  .wt-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0; }
+  .wt-bar button { min-width: 44px; min-height: 40px; }
+  .wt-clock { font-variant-numeric: tabular-nums; font-weight: 600; margin-right: 6px; }
+  .wt-speeds { display: inline-flex; gap: 4px; margin-left: auto; }
+  .wspeed.on { background: var(--ball, #ff7a1a); color: #1a0c02; }
+</style>
+{% endblock %}
+{% block scripts %}
+<script>
+(() => {
+  const v = document.getElementById('wv'), msg = document.getElementById('wmsg'), clock = document.getElementById('wclock');
+  const start = {{ start }}, fps = {{ fps }};
+  let speed = 0.5;
+  const fmt = x => { const mm = Math.floor(x / 60), ss = (x - 60 * mm).toFixed(2); return mm + ':' + (ss < 10 ? '0' : '') + ss; };
+  v.addEventListener('loadeddata', () => { msg.hidden = true; v.playbackRate = speed; v.currentTime = Math.min({{ span }}, v.duration || {{ span }}); });
+  v.addEventListener('error', () => { msg.textContent = "The clip couldn't be made: the video may have been deleted."; });
+  const show = () => { clock.textContent = fmt(start + v.currentTime); };
+  v.addEventListener('timeupdate', show); v.addEventListener('seeked', show);
+  const pb = document.getElementById('wplay');
+  v.addEventListener('play', () => pb.textContent = '❚❚'); v.addEventListener('pause', () => pb.textContent = '▶');
+  pb.onclick = () => v.paused ? v.play() : v.pause();
+  const step = d => { v.pause(); v.currentTime = Math.max(0, Math.min(v.duration || 99, v.currentTime + d / fps)); };
+  document.getElementById('wprev').onclick = () => step(-1);
+  document.getElementById('wnext').onclick = () => step(1);
+  document.querySelectorAll('.wspeed').forEach(b => b.onclick = () => { speed = +b.dataset.speed; v.playbackRate = speed;
+    document.querySelectorAll('.wspeed').forEach(x => x.classList.toggle('on', x === b)); });
+  document.getElementById('wgo').addEventListener('submit', e => {
+    const raw = document.getElementById('wtime').value.trim(); if (!raw) return;
+    const p = raw.split(':'); const secs = p.length > 1 ? 60 * parseFloat(p[0]) + parseFloat(p[1]) : parseFloat(p[0]);
+    if (!isFinite(secs)) { e.preventDefault(); return; }
+    document.getElementById('wt').value = secs.toFixed(2);
+    document.getElementById('wtime').disabled = true;
+  });
+})();
+</script>
+{% endblock %}

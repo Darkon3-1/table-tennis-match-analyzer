@@ -1,0 +1,26 @@
+# Match Analyzer: Python 3.13. Install from web/:  pip install -r requirements.txt
+# Also needed on PATH: ffmpeg and ffprobe.
+
+# web app
+fastapi>=0.135
+starlette>=1.0
+uvicorn>=0.42
+jinja2>=3.1
+itsdangerous>=2.2
+python-multipart>=0.0.22
+authlib>=1.9          # Google sign-in
+httpx>=0.28           # AI provider calls
+cryptography>=49      # encrypted API keys / sign-ins
+psutil>=7.2           # the supervisor (run_app.py)
+
+# analysis pipeline
+numpy>=2.5
+opencv-python>=5.1
+pyyaml>=6.0
+ultralytics>=8.4      # YOLO pose + tracking
+onnxruntime-directml>=1.24 ; sys_platform == "win32"   # GPU on Windows (any DirectX 12 card)
+onnxruntime>=1.24 ; sys_platform != "win32"            # CPU elsewhere
+lap>=0.5              # tracker assignment
+
+# optional: training the ball detector (ballmodel/train.py) and some eval tools
+# torch, torchvision  -> install the build for your hardware from pytorch.org

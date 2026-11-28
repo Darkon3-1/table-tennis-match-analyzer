@@ -1,0 +1,52 @@
+{
+ "match": 2,
+ "source": "reports/test_analysis_2026-11-20/match_2_serve_checklist.md (the owner, 22 Nov 2026)",
+ "note": "evaluation only: real serves with their server, and rows that are not serves; undecided rows left out",
+ "serves": [
+  {
+   "t": 9.67,
+   "server": "opponent"
+  },
+  {
+   "t": 34.183,
+   "server": "player"
+  },
+  {
+   "t": 38.917,
+   "server": "player"
+  },
+  {
+   "t": 73.617,
+   "server": "player"
+  },
+  {
+   "t": 105.683,
+   "server": "player"
+  },
+  {
+   "t": 132.283,
+   "server": "player"
+  },
+  {
+   "t": 141.3,
+   "server": "opponent"
+  },
+  {
+   "t": 157.65,
+   "server": "player"
+  }
+ ],
+ "not_serves": [
+  14.183,
+  26.817,
+  63.15,
+  64.417,
+  92.75,
+  101.483,
+  120.017,
+  128.05,
+  155.55,
+  163.95,
+  165.883
+ ]
+}

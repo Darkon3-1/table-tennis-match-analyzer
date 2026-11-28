@@ -1,0 +1,338 @@
+{% extends "base.html" %}
+{% block title %}Report · {{ m.title }} · Match Analyzer{% endblock %}
+{% macro ts(t) %}{{ '%d:%05.2f'|format(t // 60, t % 60) }}{% endmacro %}
+{% macro coachnotes(rule) %}
+{% for f in fb.get(rule, []) %}
+<div class="coachnote {{ f.verdict or '' }}"><b>{{ f.name or f.email }}</b>{% if f.verdict %}: {{ {'confirm': 'confirms this', 'reject': 'does not agree', 'unsure': 'is unsure'}[f.verdict] }}{% endif %}{% if f.comment %} — {{ f.comment }}{% endif %}</div>
+{% endfor %}
+{% endmacro %}
+{% macro clips(times, key) %}
+<div class="cliprow">
+  {% for t in times %}<button class="clipbtn" data-t="{{ t }}" data-v="v-{{ key }}" aria-label="Play clip at {{ ts(t) }}" aria-pressed="false">{{ ts(t) }}</button><a class="cliplink" href="/matches/{{ m.id }}/view?t={{ t }}" aria-label="Open the stroke at {{ ts(t) }} in the viewer">viewer</a>{% endfor %}
+  <a class="muted small" href="/matches/{{ m.id }}/strokes">all strokes</a>
+</div>
+<video id="v-{{ key }}" aria-label="Clip player" class="clip hidden" controls playsinline muted preload="none"></video>
+{% endmacro %}
+{% block body %}
+{% from "_viewer_notes.html" import notes_box %}{% set vn = viewer_notes(m, u) %}
+{% set meta = r.meta or {} %}
+{% set gw = namespace(w=0, l=0) %}{% for a, b in card.games %}{% if a > b %}{% set gw.w = gw.w + 1 %}{% else %}{% set gw.l = gw.l + 1 %}{% endif %}{% endfor %}
+<p class="noprint crumbs"><a href="/">← All matches</a></p>
+<section class="card hero">
+  <p class="eyebrow">Match report · {{ card.date }}</p>
+  <h1>{{ m.title }}</h1>
+  {% set pl = player_of(m) %}
+  <div class="chips">
+    <span class="tag who">Player: {{ pl.name }}</span>
+    {% if m.dry_run %}<span class="tag dry">dry run · not in progress history</span>{% endif %}
+    {% if meta.view %}<span class="tag">Camera: {{ {'S': 'side-on', 'D': 'diagonal', 'F': 'facing ' ~ (pl.who or 'you'), 'B': 'from behind'}.get(meta.view, meta.view) }}</span>{% endif %}
+    {% if meta.rulebook %}<span class="tag">Rulebook {{ meta.rulebook }}</span>{% endif %}
+  </div>
+  <div class="stats">
+    {% if card.games %}<div><b class="{{ 'ok' if gw.w > gw.l else 'bad' }}">{{ 'Won' if gw.w > gw.l else 'Lost' }} {{ gw.w }}–{{ gw.l }}</b>
+      <span>{% for a, b in card.games %}{{ a }}–{{ b }}{{ ', ' if not loop.last }}{% endfor %}</span></div>{% endif %}
+    {% set kinds = (meta.judged or {}).items()|rejectattr('0', 'equalto', 'fundamentals')|list %}
+    <div><b>{{ kinds|map(attribute='1')|sum }}</b><span>strokes judged{% if kinds %}: {% for k, v in kinds %}{{ k }} {{ v }}{{ ', ' if not loop.last }}{% endfor %}{% endif %}</span></div>
+    <div><b class="ball">{{ r.top_issues|length }}</b><span>top issue{{ 's' if r.top_issues|length != 1 }} to work on</span></div>
+    <div><b class="ok">{{ (r.strengths or [])|length }}</b><span>strength{{ 's' if (r.strengths or [])|length != 1 }} to keep</span></div>
+  </div>
+  <div class="summary">
+    <p class="eyebrow">Game summary</p>
+    <p class="lead">{{ r.summary }}</p>
+    {% if r.coverage and r.coverage.text %}<p class="muted small" id="coverage">{{ r.coverage.text }}</p>{% endif %}
+  </div>
+  {{ coachnotes('_overall') }}
+  {% if r.footage and r.footage.ok %}<p class="muted small">{{ personalise(r.footage.summary, pl) }} <a href="/matches/{{ m.id }}#quality">Footage check</a></p>{% endif %}
+  <p class="muted small" id="assumed">Read as: {{ pl.handedness or 'right' }}-handed, {{ (pl.level or 'intermediate') }}, {{ 'junior' if pl.age_group == 'junior' else 'adult' }}{% if pl.fh_rubber and pl.bh_rubber %}, {{ pl.fh_rubber }} forehand / {{ pl.bh_rubber }} backhand rubber{% endif %}{% if pl.main_serve %}, mainly {{ pl.main_serve }} serves{% endif %}.
+    <a href="/players/{{ pl.id }}">Not right? Edit {{ pl.who ~ "'s" if pl.who else 'your' }} profile</a></p>
+  <div class="actions noprint">
+    <a class="button" href="/matches/{{ m.id }}/print">Save as PDF</a>
+    <a class="button" href="/matches/{{ m.id }}/interactive" title="One file with the report and the clips; plays offline on any device">Interactive report with clips</a>
+    <form method="post" action="/matches/{{ m.id }}/rerun/report"><button aria-describedby="rr-note" title="Cheap: rewrites the text with your corrections and score">Update with my corrections</button>
+      <span class="sr-only" id="rr-note">Cheap: rewrites the text with your corrections and score</span></form>
+    <form method="post" action="/matches/{{ m.id }}/rerun/analysis"><button aria-describedby="ra-note" title="Judges the strokes again; uses more of your AI plan">Re-analyse</button>
+      <span class="sr-only" id="ra-note">Judges the strokes again; uses more of your AI plan</span></form>
+  </div>
+  <div class="noprint">{% set est_verb = 'Re-analysing' %}{% include "_budget.html" %}</div>
+  {% set choices = compare_choices(m) %}{% if choices %}
+  <form method="get" action="/compare" class="inline cmpform noprint">
+    <input type="hidden" name="b" value="{{ m.id }}">
+    <label for="cmp-a">Compare with an earlier match</label>
+    <select id="cmp-a" name="a">{% for c in choices %}<option value="{{ c.id }}">{{ c.date }} · {{ c.title }}{{ ' (training)' if c.kind == 'training' }}</option>{% endfor %}</select>
+    <button>Compare</button>
+  </form>{% endif %}
+</section>
+
+{% set sugg = profile_pending(m, r) %}{% if sugg %}
+<section class="card noprint" id="profile-check" aria-labelledby="pc-h">
+  <h2 id="pc-h">Check {{ pl.who ~ "'s" if pl.who else 'your' }} profile</h2>
+  <p class="muted small">From this video. Nothing changes unless you say yes.</p>
+  {% for s in sugg %}
+  <div class="psug" style="padding: 12px 0; border-top: 1px solid var(--line-strong)">
+    {% if s.kind == 'ask' %}
+    <b>{{ s.label }}: not set</b><p class="muted small">Set them: {{ s.why }}.</p>
+    <form method="post" action="/matches/{{ m.id }}/profile-suggestion" class="inline">
+      <input type="hidden" name="field" value="rubbers"><input type="hidden" name="action" value="accept">
+      {% set cols = [('', 'not set'), ('black', 'Black'), ('red', 'Red'), ('blue', 'Blue'), ('green', 'Green'), ('pink', 'Pink'), ('purple', 'Purple')] %}
+      <label class="small">Forehand <select name="fh_rubber">{% for v, l in cols %}<option value="{{ v }}"{% if (pl.fh_rubber or '') == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></label>
+      <label class="small">Backhand <select name="bh_rubber">{% for v, l in cols %}<option value="{{ v }}"{% if (pl.bh_rubber or '') == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></label>
+      <button>Save colours</button></form>
+    <form method="post" action="/matches/{{ m.id }}/profile-suggestion" class="inline"><input type="hidden" name="field" value="rubbers">
+      <input type="hidden" name="action" value="dismiss"><button class="link">Not now</button></form>
+    {% else %}
+    <b>{{ s.label }}: {{ s.value }}?</b> <span class="muted small">The profile says {{ pl[s.field] or 'not set' }}; in this video {{ s.why }}.</span>
+    <div class="actions">
+      <form method="post" action="/matches/{{ m.id }}/profile-suggestion"><input type="hidden" name="field" value="{{ s.field }}">
+        <input type="hidden" name="action" value="accept"><input type="hidden" name="value" value="{{ s.value }}">
+        <button class="primary">Yes, update the profile</button></form>
+      <form method="post" action="/matches/{{ m.id }}/profile-suggestion"><input type="hidden" name="field" value="{{ s.field }}">
+        <input type="hidden" name="action" value="dismiss"><button>No</button></form>
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+  <p class="muted small">Changes apply to the next analysis. <a href="/players/{{ pl.id }}">Open the profile</a></p>
+</section>
+{% endif %}
+
+{% if r.focus_check %}
+<section class="card">
+  <h2>Focus check</h2>
+  <table class="strokes stack">
+    <tr><th>Focus</th><th>This match</th><th>Before</th><th>Verdict</th></tr>
+    {% for f in r.focus_check %}
+    <tr><td data-label="Focus">{{ f.title }}</td>
+      <td data-label="This match">{% if f.now and f.now.share is not none %}{{ f.now.hits }} of {{ f.now.judged }} ({{ (f.now.share * 100)|round|int }}%){% else %}–{% endif %}
+        {% if f.now and f.now.measured %}<br><span class="muted small">measured: {{ (f.now.measured.share * 100)|round|int }}% {{ f.now.measured.label }}</span>{% endif %}</td>
+      <td data-label="Before">{% if f.before and f.before.share is not none %}{{ (f.before.share * 100)|round|int }}% <span class="muted small">{{ f.before_match }}</span>{% else %}–{% endif %}</td>
+      <td data-label="Verdict"><span class="verdict-tag {{ f.verdict|replace(' ', '-') }}">{{ f.verdict }}</span></td></tr>
+    {% endfor %}
+  </table>
+  <p class="muted small">Share of the judged strokes of that type where the issue was seen; lower is better. A change of 15 points or more counts as improved or worse.</p>
+</section>
+{% endif %}
+
+
+<section>
+  <h2 class="section">Top issues</h2>
+  {% if r.top_issues %}<p class="muted small noprint">Clips are cut from the video the first time they are played, so a new clip takes a few seconds to start.</p>{% endif %}
+  {% for i in r.top_issues %}
+  {% set n = loop.index %}
+  {% set sev = 'low' if i.status == 'possible issue' else (i.confidence if i.confidence in ('high', 'medium') else 'low') %}
+  <article class="card issue sev-{{ sev }}" id="issue-{{ loop.index }}">
+    <div class="issue-head">
+      <h3><span class="num" aria-hidden="true">{{ loop.index }}</span><span><span class="sr-only">{{ loop.index }}. </span>{{ i.title }}</span></h3>
+      <span class="tag {{ 'possible' if i.status == 'possible issue' else 'conf-' ~ i.confidence }}">{{ i.status }} · {{ i.confidence }} confidence</span>
+    </div>
+    <p class="muted sub">{{ i.stroke }} · {{ i.frequency }}{% if i.trend and i.trend != 'n/a' %} · {{ i.trend }}{% endif %}</p>
+    {% if i.times %}
+    <div class="stills noprint">
+      {% for t in i.times[:3] %}<div class="stillwrap"><button class="still" data-t="{{ t }}" data-v="v-i{{ n }}" aria-label="Play clip at {{ ts(t) }}">
+        <img loading="lazy" src="/matches/{{ m.id }}/still?t={{ t }}" alt=""><span aria-hidden="true">▶ {{ ts(t) }}</span></button><a class="viewlink" href="/matches/{{ m.id }}/view?t={{ t }}" aria-label="Open the stroke at {{ ts(t) }} in the viewer">Open in viewer</a>
+        <a class="cmplink" href="/compare/strokes?a={{ m.id }}&amp;ta={{ t }}" aria-label="Compare the stroke at {{ ts(t) }} side by side with another of {{ pl.who ~ "'s" if pl.who else 'your' }} strokes">Compare</a></div>{% endfor %}
+    </div>
+    {% endif %}
+    {{ clips(i.times[3:], 'i' ~ loop.index) }}
+    {{ notes_box(m, vn.at(i.times)) }}
+    <div class="facts">
+      <div><h4>What we saw</h4><p>{{ i.evidence }}</p></div>
+      <div><h4>Why it happens</h4><p>{{ i.why }}</p></div>
+      <div><h4 class="fix">How to fix it</h4><p>{{ i.fix }}</p>
+        {% if i.drills %}<ul>{% for d in i.drills %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}</div>
+    </div>
+    {% if i.settle_with or r.sources.get(i.rule) %}
+    <dl>
+      {% if i.settle_with %}<dt>To confirm it</dt><dd>{{ i.settle_with }}</dd>{% endif %}
+      {% if r.sources.get(i.rule) %}<dt>Coaching sources</dt><dd><ul class="src">{% for s in r.sources[i.rule] %}
+        <li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.channel }}: {{ s.title }}</a> <span class="muted">@ {{ s.time }}</span></li>{% endfor %}</ul></dd>{% endif %}
+    </dl>
+    {% endif %}
+    {{ coachnotes(i.rule) }}
+    {% if i.rule in wrong %}
+    <div class="coachnote reject"><b>You marked this as wrong</b>{% if wrong[i.rule] %} — {{ wrong[i.rule] }}{% endif %}
+      <form method="post" action="/matches/{{ m.id }}/correct" class="inline-small"><input type="hidden" name="kind" value="finding_wrong">
+        <input type="hidden" name="rule" value="{{ i.rule }}"><input type="hidden" name="value" value="__undo__">
+        <input type="hidden" name="back" value="/matches/{{ m.id }}/report"><button class="link" aria-label="Undo marking {{ i.title }} as wrong">undo</button></form></div>
+    {% endif %}
+    <div class="actions">
+      <a class="button" href="/matches/{{ m.id }}/chat?rule={{ i.rule }}" aria-label="Chat about this: {{ i.title }}">Chat about this</a>
+      {% if i.rule in focus %}<span class="tag">on {{ pl.who ~ "'s" if pl.who else 'your' }} focus list</span>
+      {% else %}<form method="post" action="/focus/add"><input type="hidden" name="rule" value="{{ i.rule }}">
+        <input type="hidden" name="player" value="{{ pl.id }}">
+        <input type="hidden" name="back" value="/matches/{{ m.id }}/report"><button aria-label="Add {{ i.title }} to focus list">Add to focus list</button></form>{% endif %}
+      {% if i.rule not in wrong %}
+      <details class="wrong"><summary>This is wrong</summary>
+        <form method="post" action="/matches/{{ m.id }}/correct"><input type="hidden" name="kind" value="finding_wrong">
+          <input type="hidden" name="rule" value="{{ i.rule }}"><input type="hidden" name="back" value="/matches/{{ m.id }}/report">
+          <input type="text" name="value" maxlength="500" placeholder="Why? (optional, e.g. that was deliberate)" aria-label="Why is this finding wrong? (optional)">
+          <button>Mark as wrong</button></form></details>
+      {% endif %}
+    </div>
+  </article>
+  {% else %}
+  <div class="card">
+    <p><b>No pattern yet.</b> An issue only becomes a top issue when it shows up in at least 3 strokes and in a quarter of
+    the strokes of that type{% if few.strokes is not none %}; this clip has {{ few.strokes }} judged stroke{{ 's' if few.strokes != 1 }}{% endif %}.
+    {% if few.strokes is not none and few.strokes < 15 %}A few minutes of play gives enough strokes to find patterns.{% endif %}</p>
+    {% if few.found %}<p class="muted">Below is what was seen once or twice: worth watching, not yet a pattern.</p>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+
+{% if few.found %}
+<section id="seen-few">
+  <h2 class="section">Seen once or twice</h2>
+  {% for f in few.found %}
+  <article class="card issue sev-low">
+    <div class="issue-head">
+      <h3>{{ f.title }}</h3>
+      <span class="tag possible">{% set kinds = f.types|reject('equalto', 'fundamentals')|join(' / ') %}seen in {{ f.count }} of {{ f.judged }} {{ (kinds ~ ' ') if kinds }}stroke{{ 's' if f.judged != 1 }} · not a pattern yet</span>
+    </div>
+    {% for e in f.evidence %}<p><span class="tag">{{ ts(e.t) }}</span> {{ e.text }}</p>{% endfor %}
+    {% if f.times %}
+    <div class="stills noprint">
+      {% for t in f.times[:3] %}<div class="stillwrap"><button class="still" data-t="{{ t }}" data-v="v-few-{{ f.rule }}" aria-label="Play clip at {{ ts(t) }}">
+        <img loading="lazy" src="/matches/{{ m.id }}/still?t={{ t }}" alt=""><span aria-hidden="true">▶ {{ ts(t) }}</span></button><a class="viewlink" href="/matches/{{ m.id }}/view?t={{ t }}" aria-label="Open the stroke at {{ ts(t) }} in the viewer">Open in viewer</a>
+        <a class="cmplink" href="/compare/strokes?a={{ m.id }}&amp;ta={{ t }}" aria-label="Compare the stroke at {{ ts(t) }} side by side with another of {{ pl.who ~ "'s" if pl.who else 'your' }} strokes">Compare</a></div>{% endfor %}
+    </div>
+    <video id="v-few-{{ f.rule }}" aria-label="Clip player" class="clip hidden" controls playsinline muted preload="none"></video>
+    {{ notes_box(m, vn.at(f.times)) }}
+    {% endif %}
+    <div class="actions"><a class="button" href="/matches/{{ m.id }}/chat?rule={{ f.rule }}" aria-label="Chat about this: {{ f.title }}">Chat about this</a></div>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if r.strengths %}
+<section class="card">
+  <h2>What {{ pl.who or 'you' }} did well</h2>
+  {% for s in r.strengths %}
+  <div class="strength"><b>{{ s.title }}</b><p>{{ s.evidence }}</p>
+    {% if s.times %}{{ clips(s.times[:4], 's' ~ loop.index) }}{% endif %}</div>
+  {% endfor %}
+</section>
+{% endif %}
+
+
+{% set mcs = r.measured_checks or {} %}{% if mcs %}
+<section class="card" id="measured"><h2>Measured checks</h2>
+  <p class="muted small">Measured from the body position in every stroke, with limits set for {{ ((r.meta or {}).level or 'intermediate') }} players.
+    "Not assessable" means this camera angle can't show it, so it isn't guessed.</p>
+  <table class="strokes stack">
+    <tr><th>Check</th><th>Result</th><th>Strokes</th><th>Note</th></tr>
+    {% for rule, c in mcs.items() %}
+    <tr><td data-label="Check">{{ c.title }}{% if c.provisional %} <span class="muted small">(trial)</span>{% endif %}</td>
+      <td data-label="Result"><span class="verdict-tag mc-{{ c.verdict|replace(' ', '-') }}">{{ {'issue': 'Seen often', 'ok': 'Fine', 'mixed': 'Sometimes', 'not assessable': 'Not assessable from this camera'}[c.verdict] }}</span></td>
+      <td data-label="Strokes">{% if c.assessed %}{{ c.issue }} of {{ c.assessed }}{% else %}–{% endif %}{% if c.not_assessable %} <span class="muted small">({{ c.not_assessable }} not assessable)</span>{% endif %}</td>
+      <td data-label="Note" class="small">{% if c.verdict == 'not assessable' %}{{ c.main_reason|capitalize }}{% elif c.main_reason and c.not_assessable > c.assessed %}Most not assessable: {{ c.main_reason }}{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endif %}
+
+{% if r.sections %}
+<section class="card" id="play"><h2>Serve, receive and backhand</h2>
+  <dl class="playsec">
+    <dt>Serve</dt><dd>{{ r.sections.serve }}</dd>
+    <dt>Receive</dt><dd>{{ r.sections.receive }}</dd>
+    <dt>Backhand</dt><dd>{{ r.sections.backhand }}</dd>
+  </dl>
+</section>
+{% endif %}
+
+{% if r.repeated_mistakes %}
+<section class="card"><h2>Repeated and common mistakes</h2>
+  <ul>{% for x in r.repeated_mistakes %}<li>{{ x }}</li>{% endfor %}</ul></section>
+{% endif %}
+
+{% if r.other_findings %}
+<section class="card"><h2>Other findings</h2>
+  <table class="strokes stack">
+    <tr><th>Finding</th><th>How often</th><th>Status</th><th><span class="sr-only">Chat</span></th></tr>
+    {% for o in r.other_findings %}
+    <tr><td data-label="Finding">{{ o.title }}</td><td data-label="How often">{{ o.frequency }}</td><td data-label="Status">{{ o.status }} · {{ o.confidence }}</td>
+      <td><a href="/matches/{{ m.id }}/chat?rule={{ o.rule }}" aria-label="Chat about {{ o.title }}">Chat</a></td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endif %}
+
+<section class="card" id="share">
+  <h2>Give to coach</h2>
+  {% if coaches %}
+  <p class="muted">Your coach gets a compact review page with the problem areas, clips and buttons to confirm or
+  reject each finding. You can stop sharing at any time.</p>
+  {% if coaches|rejectattr('id', 'in', shared)|list %}
+  <form method="post" action="/matches/{{ m.id }}/share" class="inline">
+    <select name="coach_id" aria-label="Coach">{% for c in coaches if c.id not in shared %}<option value="{{ c.id }}">{{ c.name or c.email }}</option>{% endfor %}</select>
+    <label class="small"><input type="checkbox" name="blur" value="1"> Blur everyone except me</label>
+    <button class="primary">Share</button>
+  </form>
+  {% endif %}
+  {% for c in coaches if c.id in shared %}
+  <form method="post" action="/matches/{{ m.id }}/unshare" class="inline"><input type="hidden" name="coach_id" value="{{ c.id }}">
+    <span>Shared with {{ c.name or c.email }}{% if shared[c.id] %} <span class="muted small">(others blurred)</span>{% endif %}</span> <button>Stop sharing</button></form>
+  {% endfor %}
+  {% else %}
+  <p class="muted">No coach accounts yet. {% if u.role == 'admin' %}Invite your coach as a <b>coach</b> on the <a href="/admin">People</a> page.{% else %}Ask the admin to invite your coach.{% endif %}</p>
+  {% endif %}
+</section>
+
+<section class="card"><h2>Tactics</h2><p>{{ r.tactics }}</p></section>
+
+{% set vr = vision_report(m) %}{% include "_vision_report.html" %}
+
+{% if r.coach_disagreements %}
+<section class="card"><h2>Where coaches disagree (style, not errors)</h2>
+  <ul>{% for d in r.coach_disagreements %}<li><b>{{ d.rule }}</b>: {{ d.note }}</li>{% endfor %}</ul></section>
+{% endif %}
+
+{% if r.practice_plan %}
+<section class="card" id="plan"><h2>Practice plan</h2>
+  <table class="strokes stack">
+    <tr><th>When</th><th>Focus</th><th>Drill</th><th>Reps</th><th>A good rep</th></tr>
+    {% for p in r.practice_plan %}<tr><td data-label="When">{{ p.days }}</td><td data-label="Focus">{{ p.focus }}</td><td data-label="Drill">{{ p.drill }}</td><td data-label="Reps">{{ p.reps }}</td><td data-label="A good rep">{{ p.good_rep }}</td></tr>{% endfor %}
+  </table>
+  {% if r.film_next %}<p><b>Film next time:</b> {{ r.film_next }}</p>{% endif %}
+  <form method="post" action="/matches/{{ m.id }}/plan" class="noprint"><button class="primary">Add this plan to {{ pl.who ~ "'s" if pl.who else 'my' }} calendar</button></form>
+</section>
+{% endif %}
+
+{% include "_usage.html" %}
+
+<section class="card"><h2>Limitations</h2>
+  <ul>{% for l in r.limitations %}<li>{{ l }}</li>{% endfor %}</ul>
+  <p class="muted small">Findings come from pose measurements and an AI comparison of frames with the rulebook. "Possible issue" means the footage could not settle it.</p>
+</section>
+
+<section class="card noprint manage" id="manage">
+  <h2>Manage this match</h2>
+  <div class="actions">
+    <a class="button" href="/matches/{{ m.id }}#score">Score and opponent</a>
+    <a class="button" href="/matches/{{ m.id }}/rallies">Mark rallies won / lost</a>
+    <a class="button" href="/matches/{{ m.id }}/watch?t=0">Watch any moment</a>
+    <a class="button" href="/matches/{{ m.id }}#quality">Footage check</a>
+    <a class="button danger-link" href="/matches/{{ m.id }}#delete">Delete this match…</a>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+function clipNote(v,text){let n=v.nextElementSibling;
+  if(!n||!n.classList.contains('clipnote')){n=document.createElement('p');n.className='muted small clipnote';n.setAttribute('role','status');v.after(n);}
+  n.textContent=text;n.hidden=!text;}
+document.querySelectorAll('video.clip').forEach(v=>{
+  v.addEventListener('loadstart',()=>{if(v.getAttribute('src'))clipNote(v,'Cutting the clip from the video…');});
+  v.addEventListener('canplay',()=>clipNote(v,''));
+  v.addEventListener('error',()=>clipNote(v,"This clip couldn't be made: the uploaded video may have been deleted (only clips played before are kept), or the player wasn't followed at that moment."));
+});
+document.querySelectorAll('.clipbtn, .still').forEach(b=>b.onclick=()=>{
+  const v=document.getElementById(b.dataset.v); v.classList.remove('hidden');
+  v.src='/matches/{{ m.id }}/clip?t='+b.dataset.t; v.defaultPlaybackRate=0.5; v.playbackRate=0.5; v.play().catch(()=>{});   /* play() loads the clip (preload is 'none') */
+  document.querySelectorAll(`.clipbtn[data-v="${b.dataset.v}"]`).forEach(x=>{const on=x.dataset.t===b.dataset.t;
+    x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+  v.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+});
+</script>
+{% endblock %}

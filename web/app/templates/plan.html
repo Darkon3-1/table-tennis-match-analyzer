@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Practice plan · Match Analyzer{% endblock %}
+{% block body %}
+{% include "_player_switch.html" %}
+<section class="card">
+  <h1>{% if pl and not pl.is_self %}{{ pl.name }}'s practice plan{% else %}Practice plan{% endif %}</h1>
+  {% if added %}<p class="muted">Added {{ added }} sessions from the report.</p>{% endif %}
+  <p class="muted">Sessions come from a report's practice plan ("Add this plan to my calendar"), spread over two weeks,
+  and from drills a coach assigns (marked <span class="tag coachtag">from Coach</span>). Tick them off as you go.</p>
+  {% if days %}<p><a class="button" href="/plan.ics{{ '?player=%d'|format(pl.id) if pl }}">Download for my calendar (.ics)</a></p>{% endif %}
+</section>
+{% for d in days %}
+<section class="card day {{ 'today' if d.today }} {{ 'past' if d.past }}" id="d{{ d.day }}">
+  <h2>{{ d.label }}{% if d.today %} · today{% endif %}{% if d.past %} <span class="tag">past</span>{% endif %}</h2>
+  {% for it in d.sessions %}
+  <div class="planitem {{ 'done' if it.done }} {{ it.kind }}{{ ' skipped' if it.skipped and not it.done }}{{ ' fromcoach' if it.source == 'coach' }}" data-id="{{ it.id }}">
+    <label class="check"><input type="checkbox" class="tick"{% if it.done %} checked{% endif %}>
+      <span><b>{{ it.focus or ('Film' if it.kind == 'film' else '') }}</b>{% if it.focus %}: {% endif %}{{ it.drill }}</span></label>
+    {% if it.source == 'coach' or (it.skipped and not it.done) %}<p class="pitags">{% if it.source == 'coach' %}<span class="tag coachtag">from {{ coach_name(it.coach_id) }}</span>{% endif %}
+      {% if it.skipped and not it.done %}<span class="tag skiptag">skipped</span>{% endif %}</p>{% endif %}
+    <span class="warn small" role="status"></span>
+    {% if it.reps or it.good_rep %}<p class="muted small">{% if it.reps %}{{ 'Target' if it.source == 'coach' else 'Reps' }}: {{ it.reps }}. {% endif %}{% if it.good_rep %}A good rep: {{ it.good_rep }}{% endif %}</p>{% endif %}
+    <details><summary class="muted small">{{ 'Note: ' ~ it.note if it.note else ('Add a note' if it.done else 'Add a note, or mark as skipped') }}</summary>
+      <form method="post" action="/plan/{{ it.id }}/note" class="inline"><input type="text" name="note" maxlength="500" value="{{ it.note or '' }}" placeholder="How did it go?" aria-label="Note for this session"><button>Save</button></form>
+      {% if not it.done %}{% if it.skipped %}<form method="post" action="/plan/session/{{ it.id }}/unskip" class="inline"><button class="link">Undo “skipped”</button></form>
+      {% else %}<form method="post" action="/plan/session/{{ it.id }}/skip" class="inline"><input type="text" name="note" maxlength="500" placeholder="Why skipped? (optional)" aria-label="Why this session was skipped (optional)"><button>Mark as skipped</button></form>{% endif %}{% endif %}
+      {% if it.source == 'coach' %}<p class="muted small">Set by your coach: it can be marked done or skipped, but not deleted.{% if it.skipped or it.note %} Your coach sees your note.{% endif %}</p>
+      {% else %}<form method="post" action="/plan/{{ it.id }}/delete" class="inline" onsubmit="return window.confirm('Delete this session?')"><button class="link">Delete this session</button></form>{% endif %}
+    </details>
+  </div>
+  {% endfor %}
+</section>
+{% else %}
+<section class="card empty">
+  <p>No sessions planned yet.</p>
+  {% if latest %}<p class="muted">Your latest report has a practice plan built from its top issues.</p>
+  <form method="post" action="/matches/{{ latest.id }}/plan"><button class="primary">Plan two weeks from “{{ latest.title }}”</button></form>
+  <p class="muted small"><a href="/matches/{{ latest.id }}/report#plan">See the plan in the report first</a></p>
+  {% else %}<p class="muted">Once a match has a report, its practice plan can be added here.</p>{% endif %}
+</section>
+{% endfor %}
+{% endblock %}
+{% block scripts %}
+<script>
+document.querySelectorAll('.planitem .tick').forEach(cb=>cb.onchange=async()=>{
+  const it=cb.closest('.planitem');
+  const st=it.querySelector('[role=status]');
+  const r=await fetch(`/plan/${it.dataset.id}/${cb.checked?'done':'undo'}`,{method:'POST',headers:{'x-requested-with':'fetch'}}).catch(()=>null);
+  if(r&&r.ok){it.classList.toggle('done',cb.checked);st.textContent=''}
+  else{cb.checked=!cb.checked;st.textContent='Could not save, try again'}
+});
+</script>
+{% endblock %}

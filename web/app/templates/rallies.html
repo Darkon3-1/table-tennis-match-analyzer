@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Rallies · {{ m.title }} · Match Analyzer{% endblock %}
+{% macro ts(t) %}{{ '%d:%05.2f'|format(t // 60, t % 60) }}{% endmacro %}
+{% block body %}
+<section class="card">
+  <p class="muted"><a href="/matches/{{ m.id }}">← Match</a></p>
+  <h1>Rallies</h1>
+  {% set by_ball = rallies and rallies[0].method == 'ball' %}
+  {% if by_ball %}
+  {% if rallies[0].from_hits %}
+  <p><span class="tag">Found from both players' strokes</span></p>
+  <p class="muted">These rallies come from your strokes and your opponent's: who hit, in what order and who hit last.
+  Where the end of a rally was seen, a <b>suggested</b> result is shown with its reason and confidence. A suggestion is never
+  counted: press <b>Won</b> or <b>Lost</b> to confirm or change it. A missed stroke can split a point in two or join two
+  points. Play shows your last stroke in the rally.</p>
+  {% else %}
+  <p><span class="tag">Found from the ball</span></p>
+  <p class="muted">These rallies come from ball tracking: when the ball was in play, how many hits were seen and who hit last.
+  Where the end of a rally was seen, a <b>suggested</b> result is shown with its reason and confidence. A suggestion is never
+  counted: press <b>Won</b> or <b>Lost</b> to confirm or change it. The ball is often lost, so a rally here can be two points or
+  part of one. Play shows your last stroke in the rally.</p>
+  {% endif %}
+  {% if rallies|selectattr('split')|list %}<p class="notice small">Some stretches had ball play from another table mixed in,
+  so they were split into rallies from your strokes instead (marked <b>from your strokes</b>).</p>{% endif %}
+  {% else %}
+  <p><span class="tag">Grouped from your strokes</span></p>
+  <p class="muted">Rallies are grouped from your strokes (a pause of more than 2.5 s starts a new one), so a rally here can
+  occasionally be two points or half of one. Mark the ones you remember; the rest stay unmarked. Play shows your last stroke.</p>
+  {% endif %}
+  <p><b id="tally" role="status" aria-live="polite"></b></p>
+  <video id="vid" aria-label="Clip player" class="clip hidden" controls playsinline muted preload="none"></video>
+</section>
+<section class="card">
+  {% for r in rallies %}
+  <div class="rally" id="r{{ r.idx }}" data-idx="{{ r.idx }}"{% if r.method == 'ball' %} data-t0="{{ r.t0 }}"{% endif %} role="group" aria-label="Rally at {{ ts(r.start) }}">
+    {% if r.method == 'ball' %}
+    <div><b>{{ ts(r.start) }}–{{ ts(r.end) }}</b> <span class="muted">· {% if r.split %}from your strokes · {{ r.hits }} stroke{{ 's' if r.hits != 1 }} of yours{% else %}{{ r.hits }} hit{{ 's' if r.hits != 1 }} seen{% endif %}{% if r.last_hitter %} · last hit: {{ r.last_hitter }}{% endif %}{% if r.last is not none %} · your last: {{ r.last_type }}{% endif %}</span>
+      {% if r.suggested %}<p class="sugg-line small">Suggested: <b class="{{ r.suggested }}">{{ r.suggested }}</b> <span class="mc {{ r.suggested_level }}">{{ conf_word(r.suggested_level) }}</span> · {{ r.reason }}{% if r.outcome %} <span class="muted">({{ 'you confirmed it' if r.outcome == r.suggested else 'you changed it' }})</span>{% endif %}</p>
+      {% else %}<p class="sugg-line small muted">No suggestion: {{ r.reason or 'the end of the rally was not seen' }}.</p>{% endif %}</div>
+    {% else %}
+    <div><b>{{ ts(r.start) }}</b> <span class="muted">· {{ r.strokes }} stroke{{ 's' if r.strokes > 1 }} · your last: {{ r.last_type }}</span></div>
+    {% endif %}
+    <div class="actions">
+      {% if r.last is not none %}<button class="play" data-t="{{ r.last }}" aria-label="Play last stroke of rally at {{ ts(r.start) }}">Play</button>{% endif %}
+      <span class="seg">
+        <button class="won {{ 'on' if r.outcome == 'won' }}{{ ' sugg' if r.suggested == 'won' and not r.outcome }}" data-o="won" aria-pressed="{{ 'true' if r.outcome == 'won' else 'false' }}"{% if r.suggested == 'won' and not r.outcome %} aria-label="Won (suggested, not confirmed yet)"{% endif %}>Won</button>
+        <button class="lost {{ 'on' if r.outcome == 'lost' }}{{ ' sugg' if r.suggested == 'lost' and not r.outcome }}" data-o="lost" aria-pressed="{{ 'true' if r.outcome == 'lost' else 'false' }}"{% if r.suggested == 'lost' and not r.outcome %} aria-label="Lost (suggested, not confirmed yet)"{% endif %}>Lost</button>
+        <button class="link" data-o="clear" aria-label="Clear mark">clear</button>
+      </span>
+    </div>
+  </div>
+  {% else %}<p class="muted">No rallies yet: the match needs its measurements first.</p>{% endfor %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  const tally=()=>{const w=document.querySelectorAll('.rally .won.on').length,l=document.querySelectorAll('.rally .lost.on').length;
+    document.getElementById('tally').textContent=`Marked: ${w} won, ${l} lost`};
+  tally();
+  document.querySelectorAll('.rally .seg button').forEach(b=>b.onclick=async()=>{
+    const row=b.closest('.rally'), fd=new FormData(); fd.append('outcome', b.dataset.o);
+    // rallies found from the ball are keyed by their start time (rally-auto); stroke-grouped ones by their number
+    if(row.dataset.t0)fd.append('t0', row.dataset.t0);
+    const url=row.dataset.t0?`/matches/{{ m.id }}/rally-auto`:`/matches/{{ m.id }}/rallies/${row.dataset.idx}`;
+    const r=await fetch(url,{method:'POST',body:fd,headers:{'x-requested-with':'fetch'}});
+    if(!r.ok){document.getElementById('tally').textContent='Could not save, try again';return}
+    row.querySelectorAll('.seg button').forEach(x=>{const on=x===b && b.dataset.o!=='clear';
+      x.classList.toggle('on', on); if(b.dataset.o!=='clear')x.classList.remove('sugg'); if(x.dataset.o!=='clear')x.setAttribute('aria-pressed', on)});
+    tally();
+  });
+  const v=document.getElementById('vid');
+  document.querySelectorAll('.rally .play').forEach(b=>b.onclick=()=>{v.classList.remove('hidden');
+    v.src='/matches/{{ m.id }}/clip?t='+b.dataset.t; v.defaultPlaybackRate=0.5; v.playbackRate=0.5; v.play().catch(()=>{});   /* play() loads the clip (preload is 'none') */
+    v.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+})();
+</script>
+{% endblock %}

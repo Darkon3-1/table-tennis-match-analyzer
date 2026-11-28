@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ prof.name or player.name or 'Player' }} · {{ m.title }} · Match report</title>
+{% macro ts(t) %}{{ '%d:%05.2f'|format(t // 60, t % 60) }}{% endmacro %}
+{% macro cap(x) %}{% set x = (x or '')|replace('Possible issue: ', '') %}{{ x[:1]|upper }}{{ x[1:] }}{% endmacro %}
+{% macro mins(s) %}{% if s is not none %}{{ '%d:%02d'|format(s // 60, s % 60) }}{% else %}–{% endif %}{% endmacro %}
+{% macro logo() %}<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="#3b82f6"/><circle cx="13" cy="13" r="10" fill="none" stroke="#8ab8ff" stroke-opacity=".5" stroke-width="1.2"/><rect x="19" y="19" width="5" height="11" rx="2" transform="rotate(-45 21.5 24.5)" fill="#c9d6ee"/><circle cx="25" cy="7" r="4.5" fill="#ff7a1a"/><circle cx="23.6" cy="5.6" r="1.4" fill="#ffd1ad"/></svg>{% endmacro %}
+{% macro status_chip(i) %}{% set s = (i.status or '')|lower %}<span class="chip {{ 'chip-fault' if 'confirm' in s or s == 'fault' else 'chip-possible' }}">{{ 'Confirmed' if 'confirm' in s or s == 'fault' else 'Possible' }}</span>{% endmacro %}
+{% macro conf(c) %}{% set n = {'high': 3, 'medium': 2, 'low': 1}.get((c or '')|lower, 0) %}<span class="conf" title="{{ c }} confidence" aria-label="{{ c }} confidence">{% for k in range(3) %}<i class="{{ 'on' if k < n }}"></i>{% endfor %}<b>{{ (c or '')|capitalize }}</b></span>{% endmacro %}
+<style>
+  :root {
+    --navy: #0d1424; --navy-2: #16213a; --ink: #172033; --text: #2a3346; --muted: #667089; --faint: #98a1b5;
+    --line: #e2e6ee; --soft: #f5f7fb; --blue: #2f6fe0; --blue-soft: #eaf1ff; --ball: #ff7a1a; --ball-soft: #fff1e6;
+    --ok: #17a35c; --ok-soft: #e8f7ef; --warn: #c27a00; --warn-soft: #fff6e0; --bad: #d8453a; --bad-soft: #fdecea;
+    --font: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    --display: "Segoe UI Variable Display", "Segoe UI", Inter, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: #d9dde6; color: var(--text); font: 10.5pt/1.5 var(--font); }
+  h1, h2, h3, h4 { font-family: var(--display); color: var(--ink); letter-spacing: -.01em; line-height: 1.2; margin: 0; }
+  p { margin: 0 0 8px; orphans: 3; widows: 3; }
+  .muted { color: var(--muted); }
+  .small { font-size: 8.8pt; }
+
+  /* ---------- on screen: a toolbar and A4 sheets ---------- */
+  .toolbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+             justify-content: center; padding: 10px 16px; background: rgba(13, 20, 36, .94); color: #dfe6f5;
+             font: 13px/1.3 var(--font); backdrop-filter: blur(6px); }
+  .toolbar button { font: 600 13.5px var(--font); padding: 9px 16px; border-radius: 10px; border: 1px solid #3a4a6b;
+                    background: #16213a; color: #eef2f9; cursor: pointer; min-height: 40px; }
+  .toolbar button.primary { background: var(--ball); border-color: var(--ball); color: #1a0c02; }
+  .toolbar label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; padding: 6px 4px; }
+  .toolbar input { width: 18px; height: 18px; accent-color: var(--ball); }
+  .sheet { width: 210mm; max-width: 100%; margin: 18px auto; background: #fff; box-shadow: 0 6px 28px rgba(13, 20, 36, .22);
+           border-radius: 6px; overflow: hidden; }
+  .pad { padding: 14mm 15mm 12mm; }
+
+  /* ---------- cover ---------- */
+  .cover-band { background: radial-gradient(120% 140% at 100% 0%, rgba(255, 122, 26, .28), transparent 55%),
+                linear-gradient(135deg, var(--navy) 0%, #13203d 60%, #1b2d55 100%); color: #eef2f9; padding: 12mm 15mm 10mm; }
+  .brand { display: flex; align-items: center; gap: 8px; font: 600 10.5pt var(--display); color: #c9d6ee; }
+  .brand svg { width: 22px; height: 22px; }
+  .brand b { color: var(--ball); font-weight: 700; }
+  .doc-kind { margin-left: auto; font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; color: #9fb0cf; }
+  .cover-band h1 { color: #fff; font-size: 27pt; margin: 9mm 0 1.5mm; font-weight: 700; }
+  .cover-band .sub { color: #c9d6ee; font-size: 11pt; }
+  .cover-band .sub span + span::before { content: "·"; margin: 0 7px; color: #6f81a5; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 3mm; margin-top: 8mm; }
+  .kpi { background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); border-radius: 10px; padding: 3mm 3.5mm; }
+  .kpi .v { font: 700 17pt/1.1 var(--display); color: #fff; }
+  .kpi .v small { font-size: 9.5pt; font-weight: 600; color: #c9d6ee; }
+  .kpi .l { font-size: 8pt; color: #a9b8d4; margin-top: 1mm; text-transform: uppercase; letter-spacing: .06em; }
+
+  .section-title { display: flex; align-items: center; gap: 8px; font-size: 14pt; margin: 7mm 0 3mm; break-after: avoid; }
+  .section-title::before { content: ""; width: 5px; height: 17px; border-radius: 3px; background: var(--ball); }
+  .section-title.first { margin-top: 0; }
+  .lead { font-size: 10.6pt; line-height: 1.55; color: var(--ink); }
+  .note { break-inside: avoid; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 3mm 4mm; font-size: 9pt; color: var(--muted); }
+
+  .glance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .glance > div { border: 1px solid var(--line); border-radius: 12px; padding: 4mm; break-inside: avoid; }
+  .glance h3 { font-size: 9pt; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 2.5mm; }
+  .glance .work { background: var(--ball-soft); border-color: #ffd9bd; } .glance .work h3 { color: #b44f00; }
+  .glance .keep { background: var(--ok-soft); border-color: #bfe8d2; } .glance .keep h3 { color: #0f7a44; }
+  .glance .next { background: var(--blue-soft); border-color: #c9dbff; } .glance .next h3 { color: #1d4fb0; }
+  .glance ol, .glance ul { margin: 0; padding-left: 4.5mm; } .glance li { margin: 0 0 2mm; font-size: 9.8pt; color: var(--ink); }
+  .glance li span { display: block; font-size: 8.5pt; color: var(--muted); }
+
+  .mix { display: grid; grid-template-columns: 30mm 1fr 9mm; gap: 1.6mm 3mm; align-items: center; font-size: 9pt; }
+  .mix .bar { height: 3.2mm; border-radius: 999px; background: var(--soft); overflow: hidden; }
+  .mix .bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--blue), #6aa0ff); }
+  .mix .bar i.serve { background: linear-gradient(90deg, var(--ball), #ffad70); }
+  .mix .n { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .timeline { margin-top: 6mm; break-inside: avoid; }
+  .timeline h4 { font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; color: #a9b8d4; margin-bottom: 2mm; }
+  .track { position: relative; height: 8mm; border-radius: 8px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); overflow: hidden; }
+  .track .fol { position: absolute; top: 0; bottom: 0; background: rgba(59, 130, 246, .38); }
+  .track .sv { position: absolute; top: 1.4mm; width: 1.5mm; height: 5.2mm; margin-left: -.75mm; border-radius: 2px; }
+  .track .sv.you { background: var(--ball); } .track .sv.opp { background: #c9d6ee; }
+  .axis { display: flex; justify-content: space-between; font-size: 7.8pt; color: #8fa0c2; margin-top: 1.2mm; }
+  .legend { display: flex; flex-wrap: wrap; gap: 5mm; font-size: 8pt; color: #a9b8d4; margin-top: 1.5mm; }
+  .legend i { display: inline-block; width: 3mm; height: 3mm; border-radius: 2px; margin-right: 1.5mm; vertical-align: -.4mm; }
+  .two { display: grid; grid-template-columns: 1.35fr 1fr; gap: 6mm; align-items: start; }
+
+  /* ---------- issue cards ---------- */
+  .issue { border: 1px solid var(--line); border-radius: 14px; margin: 0 0 6mm; overflow: hidden; }
+  .issue-head + .issue-body .photos { break-before: avoid; }
+  .issue-head { display: grid; grid-template-columns: 11mm 1fr auto; gap: 3.5mm; align-items: center; padding: 4mm 5mm;
+                background: linear-gradient(180deg, #fbfcfe, #f4f6fb); border-bottom: 1px solid var(--line); break-inside: avoid; break-after: avoid; }
+  .num { width: 11mm; height: 11mm; border-radius: 50%; display: grid; place-items: center; background: var(--navy);
+         color: #fff; font: 700 13pt var(--display); }
+  .issue-head h3 { font-size: 13pt; }
+  .issue-head .meta { font-size: 8.8pt; color: var(--muted); margin-top: .8mm; }
+  .chips { display: flex; flex-direction: column; align-items: flex-end; gap: 1.5mm; }
+  .chip { font: 700 7.8pt var(--font); letter-spacing: .06em; text-transform: uppercase; padding: 1mm 2.6mm; border-radius: 999px; }
+  .chip-possible { background: var(--warn-soft); color: var(--warn); border: 1px solid #f1d79c; }
+  .chip-fault { background: var(--bad-soft); color: var(--bad); border: 1px solid #f5c3be; }
+  .conf { display: inline-flex; align-items: center; gap: 1mm; font-size: 7.8pt; color: var(--muted); }
+  .conf i { width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--line); display: inline-block; }
+  .conf i.on { background: var(--blue); }
+  .conf b { font-weight: 600; margin-left: 1mm; }
+  .issue-body { padding: 4mm 5mm 4.5mm; }
+  .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5mm; margin-bottom: 4mm; break-inside: avoid; }
+  .photos figure { position: relative; margin: 0; border-radius: 9px; overflow: hidden; background: var(--soft); aspect-ratio: 4 / 3; }
+  .photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photos figcaption { position: absolute; left: 2mm; bottom: 2mm; background: rgba(13, 20, 36, .82); color: #fff;
+                       font: 600 8pt var(--font); padding: .7mm 2mm; border-radius: 999px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm 6mm; }
+  .field { break-inside: avoid; }
+  .field h4 { font-size: 8.2pt; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 1mm; }
+  .field p { font-size: 10pt; margin: 0; }
+  .fix { margin-top: 3.5mm; padding: 3.5mm 4mm; border-radius: 10px; background: var(--ok-soft); border: 1px solid #bfe8d2; break-inside: avoid; }
+  .fix h4 { color: #0f7a44; }
+  .drill { margin-top: 3mm; padding: 3.5mm 4mm; border-radius: 10px; background: var(--blue-soft); border: 1px solid #c9dbff; break-inside: avoid; }
+  .drill h4 { color: #1d4fb0; }
+  .refs { margin-top: 2.5mm; font-size: 8pt; color: var(--faint); }
+  .coach { margin-top: 3mm; padding: 3mm 4mm; border-left: 3px solid var(--ball); background: #fffaf5; border-radius: 0 8px 8px 0; font-size: 9.5pt; break-inside: avoid; }
+
+  /* ---------- strengths, tiles, tables ---------- */
+  .wins { display: grid; grid-template-columns: 1fr; gap: 3mm; }
+  .win.has-photo { grid-template-columns: 7mm 1fr 34mm; }
+  .win .thumb { width: 34mm; height: 25mm; border-radius: 7px; object-fit: cover; }
+  body.no-photos .win .thumb { display: none; } body.no-photos .win.has-photo { grid-template-columns: 7mm 1fr; }
+  .win { display: grid; grid-template-columns: 7mm 1fr; gap: 2.5mm; border: 1px solid #bfe8d2; background: var(--ok-soft);
+         border-radius: 12px; padding: 3.5mm 4mm; break-inside: avoid; }
+  .win .tick { width: 7mm; height: 7mm; border-radius: 50%; background: var(--ok); color: #fff; display: grid; place-items: center; font-weight: 700; }
+  .win h4 { font-size: 10.5pt; margin-bottom: .8mm; } .win p { font-size: 9.3pt; margin: 0; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
+  .tile { border: 1px solid var(--line); border-radius: 12px; padding: 3.5mm 4mm; background: #fff; break-inside: avoid; }
+  .tile h4 { font-size: 9pt; text-transform: uppercase; letter-spacing: .08em; color: var(--blue); margin-bottom: 1.5mm; }
+  .tile p { font-size: 9.3pt; margin: 0; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 9.3pt; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  th { background: var(--navy); color: #eef2f9; text-align: left; font: 600 8.3pt var(--font); text-transform: uppercase; letter-spacing: .06em; padding: 2.5mm 3mm; }
+  td { padding: 2.6mm 3mm; vertical-align: top; border-top: 1px solid var(--line); }
+  tr:nth-child(even) td { background: #fafbfd; }
+  tr { break-inside: avoid; }
+  .callout { display: flex; gap: 3mm; align-items: flex-start; margin-top: 4mm; padding: 3.5mm 4mm; border-radius: 12px;
+             background: var(--ball-soft); border: 1px solid #ffd9bd; break-inside: avoid; }
+  .callout b { color: #b44f00; white-space: nowrap; }
+  ul.clean { margin: 0; padding-left: 5mm; } ul.clean li { margin-bottom: 1.5mm; }
+  .appendix { columns: 2; column-gap: 7mm; font-size: 8.6pt; color: var(--muted); }
+  .appendix li { break-inside: avoid; }
+  .doc-foot { margin-top: 8mm; padding-top: 3mm; border-top: 1px solid var(--line); font-size: 8pt; color: var(--faint);
+              display: flex; justify-content: space-between; gap: 6mm; }
+  .page-break { break-before: page; }
+
+
+  .photos a { display: block; color: inherit; }
+  .strip { display: block; margin: 0 0 4mm; border-radius: 9px; overflow: hidden; background: var(--navy); break-inside: avoid; position: relative; }
+  .strip img { display: block; width: 100%; height: auto; }
+  .strip span { position: absolute; right: 2mm; top: 2mm; background: rgba(13, 20, 36, .82); color: #fff; font: 600 7.8pt var(--font); padding: .7mm 2mm; border-radius: 999px; }
+  .times { font-size: 8.6pt; color: var(--muted); margin: -1.5mm 0 3mm; }
+  .times a, .few a, .log a, table.compact a { color: var(--blue); text-decoration: none; }
+  .wrongflag { margin: 0 0 3mm; padding: 2.5mm 3.5mm; border-radius: 8px; background: var(--bad-soft); border: 1px solid #f5c3be; font-size: 9.3pt; }
+  .vnotes { margin-top: 3mm; padding: 2.5mm 3.5mm; border-radius: 8px; background: var(--soft); border: 1px solid var(--line); break-inside: avoid; }
+  .vnotes h4 { font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 1mm; }
+  .vnotes ul { margin: 0; padding-left: 4.5mm; font-size: 9pt; }
+  .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(32mm, 1fr)); gap: 3mm; margin-bottom: 3mm; }
+  .stat-row > div { border: 1px solid var(--line); border-radius: 10px; padding: 2.5mm 3.5mm; background: var(--soft); break-inside: avoid; }
+  .stat-row b { display: block; font: 700 15pt/1.15 var(--display); color: var(--ink); }
+  .stat-row span { font-size: 8.4pt; color: var(--muted); }
+  table.compact { font-size: 8.6pt; } table.compact td { padding: 1.8mm 2.6mm; } table.compact th { padding: 2mm 2.6mm; }
+  thead { display: table-header-group; }
+  .bad { color: var(--bad); }
+  .verdict { font-weight: 600; } .v-improved { color: var(--ok); } .v-worse { color: var(--bad); }
+  .mc-issue { color: var(--bad); } .mc-ok { color: var(--ok); } .mc-mixed { color: var(--warn); } .mc-not-assessable { color: var(--muted); font-weight: 600; }
+  .few { border-left: 3px solid var(--warn); padding: 1.5mm 0 1.5mm 4mm; margin: 0 0 3mm; break-inside: avoid; }
+  .few h4 { font-size: 10.3pt; margin-bottom: 1mm; } .few p { margin: 0 0 1mm; }
+  .log td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .log td:nth-child(2) { white-space: nowrap; }
+  .lf { margin-bottom: 1.2mm; } .lf .muted { font-size: 8pt; }
+  .note-l { color: #b44f00; }
+  .pchip { font: 700 6.8pt var(--font); text-transform: uppercase; letter-spacing: .05em; color: var(--warn); background: var(--warn-soft); border-radius: 999px; padding: .2mm 1.6mm; }
+  body.no-log .stroke-log { display: none; }
+  body.no-photos .strip { display: none; }
+
+  /* ---------- interactive file: clip players ---------- */
+  .tb-note { color: #9fb0cf; font-size: 12.5px; }
+  .tb-link { color: #ffd1ad; font-weight: 600; text-decoration: none; padding: 9px 6px; }
+  .player { margin: 0 0 4mm; border-radius: 12px; overflow: hidden; background: var(--navy); color: #eef2f9; break-inside: avoid; }
+  .player .stage { position: relative; background: #000; display: flex; justify-content: center; }
+  .player video { display: block; width: 100%; max-height: 62vh; object-fit: contain; background: #000; cursor: pointer; }
+  .player .pmsg { padding: 18px; margin: 0; color: #dfe6f5; font-size: 10pt; } .player .pmsg a { color: #ffd1ad; }
+  .player .pread { position: absolute; left: 10px; top: 10px; background: rgba(13, 20, 36, .82); color: #fff; font: 600 12px var(--font);
+                   padding: 3px 9px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+  .player .pread:empty { display: none; } .player .pread.at { background: var(--ball); color: #1a0c02; }
+  .pctl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px; background: var(--navy-2); }
+  .pctl button, .pchips button { font: 600 12.5px var(--font); min-height: 36px; min-width: 40px; padding: 6px 10px; border-radius: 8px;
+                                 border: 1px solid #3a4a6b; background: #0f1830; color: #eef2f9; cursor: pointer; }
+  .pctl .b-contact { border-color: var(--ball); color: #ffd1ad; }
+  .pctl .speeds { display: inline-flex; gap: 4px; margin-left: auto; }
+  .pctl button.on, .pchips button.on { background: var(--ball); border-color: var(--ball); color: #1a0c02; }
+  .pchips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 10px 10px; background: var(--navy-2); }
+  .win .player { margin-top: 3mm; }
+  dialog#pm { width: min(860px, 96vw); max-height: 96vh; padding: 0; border: 0; border-radius: 14px; background: var(--navy); overflow: auto; }
+  dialog#pm::backdrop { background: rgba(5, 9, 18, .72); }
+  dialog#pm .player { margin: 0; border-radius: 0; }
+  .pm-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; color: #eef2f9; font: 600 14px var(--font); }
+  .pm-head button { font-size: 24px; line-height: 1; background: none; border: 0; color: #eef2f9; cursor: pointer; min-width: 40px; min-height: 40px; }
+  body.interactive .issue .photos { display: none; }
+  body.interactive .win .thumb { display: none; } body.interactive .win.has-photo { grid-template-columns: 7mm 1fr; }
+  body.no-photos .photos, body.no-sources .refs, body.no-sources .sources-block { display: none; }
+
+  /* ---------- phones ---------- */
+  @media screen and (max-width: 760px) {
+    body { font-size: 10pt; }
+    .toolbar { position: static; gap: 6px 10px; padding: 8px 12px; }      /* a sticky bar would cover a quarter of a phone screen */
+    .tb-note { flex-basis: 100%; text-align: center; }
+    .sheet { margin: 0 0 12px; border-radius: 0; }
+    .pad, .cover-band { padding: 18px 16px; }
+    .cover-band h1 { font-size: 22pt; margin-top: 18px; }
+    .glance, .tiles, .wins, .two, .grid2 { grid-template-columns: 1fr; }
+    .photos { grid-template-columns: 1fr 1fr; }
+    .issue-head { grid-template-columns: 34px 1fr; } .issue-head .chips { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+    .num { width: 34px; height: 34px; font-size: 15px; }
+    .appendix { columns: 1; }
+    .stat-row { grid-template-columns: 1fr 1fr; }
+    .log td:nth-child(2) { white-space: normal; }
+    table { font-size: 9pt; }
+  }
+
+  /* ---------- paper ---------- */
+  @page { size: A4; margin: 0 0 13mm; }
+  @page { @bottom-left { content: "Match Analyzer · {{ (prof.name or player.name or '')|replace('"', '') }} · {{ facts.date }}"; font: 8pt Segoe UI, sans-serif; color: #98a1b5; padding-left: 15mm; }
+          @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt Segoe UI, sans-serif; color: #98a1b5; padding-right: 15mm; } }
+  @media print {
+    body { background: #fff; }
+    .toolbar, .player, dialog { display: none !important; }
+    body.interactive .issue .photos { display: grid; }
+    body.interactive .win .thumb { display: block; } body.interactive .win.has-photo { grid-template-columns: 7mm 1fr 34mm; }
+    .sheet { width: auto; margin: 0; box-shadow: none; border-radius: 0; overflow: visible; }
+    .sheet + .sheet .pad { padding-top: 4mm; }     /* the issues follow on (a forced page left near-empty pages) */
+    .pad { padding: 10mm 15mm 0; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body{% if interactive %} class="interactive"{% endif %}>
+<div class="toolbar" role="toolbar" aria-label="Report options">
+  <button class="primary" onclick="window.print()">Save as PDF / print</button>
+  <label><input type="checkbox" id="opt-photos" {{ 'checked' if photos }}> Photos</label>
+  <label><input type="checkbox" id="opt-sources" {{ 'checked' if sources }}> Coaching sources</label>
+  {% if log %}<label><input type="checkbox" id="opt-log" checked> Stroke-by-stroke list</label>{% endif %}
+  {% if interactive %}<span class="tb-note">Tap a photo or time to play the stroke &middot; &#9664;&#9664; &#9654;&#9654; step one frame</span>
+  {% else %}<a class="tb-link" href="/matches/{{ m.id }}/interactive">Interactive version with clips</a>
+  <button onclick="history.length > 1 ? history.back() : window.close()">Back</button>{% endif %}
+</div>
+
+{% set name = prof.name or player.name or player.email %}
+{% set views = {'S': 'side-on', 'D': 'diagonal', 'F': 'facing', 'B': 'from behind'} %}
+{% set issues = r.top_issues or [] %}
+{% set plan = r.practice_plan or [] %}
+{% set vn = viewer_notes(m, u) %}
+{% macro go(t) %}{% if interactive %}href="#t{{ t }}" data-play="{{ t }}"{% else %}href="{{ app_url }}/matches/{{ m.id }}/view?t={{ t }}"{% endif %}{% endmacro %}
+{% macro player(times, title) %}{% if interactive and times %}
+<div class="player" role="group" aria-label="Clips: {{ title|striptags|replace('"', '') }}">
+  <div class="stage"><video playsinline muted loop preload="auto"></video><p class="pmsg" hidden></p>
+    <span class="pread" aria-live="off"></span></div>
+  <div class="pctl" role="group" aria-label="Clip controls">
+    <button type="button" class="b-prev" title="One frame back" aria-label="One frame back">&#9664;&#9664;</button>
+    <button type="button" class="b-play" aria-label="Play or pause">&#9654;</button>
+    <button type="button" class="b-next" title="One frame on" aria-label="One frame on">&#9654;&#9654;</button>
+    <button type="button" class="b-contact" title="Show the contact frame">Contact</button>
+    <span class="speeds" role="group" aria-label="Speed">{% for sp in (0.1, 0.25, 0.5, 1) %}<button type="button" class="b-speed{{ ' on' if sp == 0.25 }}" data-speed="{{ sp }}">{{ sp }}&times;</button>{% endfor %}</span>
+  </div>
+  {% if times|length > 1 %}<div class="pchips" role="group" aria-label="Choose a stroke">{% for t in times %}<button type="button" data-play="{{ t }}">{{ ts(t) }}</button>{% endfor %}</div>{% endif %}
+  {% if times|length == 1 %}<span hidden data-play="{{ times[0] }}"></span>{% endif %}
+</div>{% endif %}{% endmacro %}
+{% macro notes(items) %}{% if items %}<div class="vnotes"><h4>Notes from the viewer</h4><ul>{% for n in items %}<li><b>{{ n.ts }}</b> {{ {'drawing': 'Drawing', 'comment': 'Comment', 'voice': 'Voice note'}[n.kind] }}{% if n.text %}: {{ n.text }}{% endif %} <span class="muted">– {{ n.author }}{% if n.role == 'coach' %} (coach){% endif %}</span></li>{% endfor %}</ul></div>{% endif %}{% endmacro %}
+
+<!-- ===================== page 1: cover + at a glance ===================== -->
+<section class="sheet">
+  <header class="cover-band">
+    <div class="brand">{{ logo() }}<span>Match <b>Analyzer</b></span><span class="doc-kind">{{ 'Interactive ' if interactive }}{{ ('training report' if interactive else 'Training report') if r.meta and r.meta.kind == 'training' else ('match report' if interactive else 'Match report') }}</span></div>
+    <h1>{{ name }}</h1>
+    <div class="sub">
+      <span>{{ m.title }}</span>
+      {% if info.opponent %}<span>vs {{ info.opponent }}{% if info.tags %} ({{ info.tags|join(', ') }}){% endif %}</span>{% endif %}
+      {% if prof.level %}<span>{{ prof.level|capitalize }}</span>{% endif %}
+      {% if prof.handedness %}<span>{{ prof.handedness|capitalize }}-handed</span>{% endif %}
+      <span>Camera {{ views.get(r.meta.view, r.meta.view) }}</span>
+      {% if m.dry_run %}<span>Dry run</span>{% endif %}
+    </div>
+    <div class="kpis">
+      {% if facts.followed_s is not none %}<div class="kpi"><div class="v">{{ mins(facts.followed_s) }}{% if facts.duration_s %} <small>of {{ mins(facts.duration_s) }}</small>{% endif %}</div><div class="l">Analysed</div></div>{% endif %}
+      {% if facts.confirmed is not none %}<div class="kpi"><div class="v">{{ facts.confirmed }}</div><div class="l">Strokes found</div></div>{% endif %}
+      {% if facts.judged %}<div class="kpi"><div class="v">{{ facts.judged }}</div><div class="l">Strokes judged</div></div>{% endif %}
+      {% if facts.rallies %}<div class="kpi"><div class="v">{{ facts.rallies }}</div><div class="l">Rallies</div></div>{% endif %}
+      {% if facts.serves_you is defined and (facts.serves_you or facts.serves_opp) %}<div class="kpi"><div class="v">{{ facts.serves_you }} <small>/ {{ facts.serves_opp }}</small></div><div class="l">Serves you / them</div></div>{% endif %}
+      {% if info.games %}<div class="kpi"><div class="v">{{ 'Won' if facts.games_won > facts.games_lost else ('Lost' if facts.games_won < facts.games_lost else 'Drew') }} {{ facts.games_won }}–{{ facts.games_lost }}</div><div class="l">Games ({{ info.games|map('join', '-')|join(', ') }})</div></div>{% endif %}
+      {% if facts.points_won or facts.points_lost %}<div class="kpi"><div class="v">{{ facts.points_won }} <small>of {{ facts.points_won + facts.points_lost }}</small></div><div class="l">Rallies won (marked)</div></div>{% endif %}
+    </div>
+    {% set dur = facts.duration_s or 0 %}
+    {% if dur > 0 %}
+    <div class="timeline">
+      <h4>Match timeline</h4>
+      <div class="track" role="img" aria-label="Analysed stretches and serves over the {{ mins(dur) }} of video">
+        {% for a, b in facts.followed %}<span class="fol" style="left: {{ (100 * a / dur)|round(2) }}%; width: {{ (100 * (b - a) / dur)|round(2) }}%"></span>{% endfor %}
+        {% for t, who in facts.serve_marks or [] %}<span class="sv {{ 'you' if who == 'player' else 'opp' }}" style="left: {{ (100 * t / dur)|round(2) }}%"></span>{% endfor %}
+      </div>
+      <div class="axis">{% for k in range(5) %}<span>{{ mins(dur * k / 4) }}</span>{% endfor %}</div>
+      <div class="legend"><span><i style="background:rgba(59,130,246,.6)"></i>Analysed (you were followed)</span>
+        {% if facts.serve_marks %}<span><i style="background:var(--ball)"></i>Your serve</span><span><i style="background:#c9d6ee"></i>Opponent's serve</span>{% endif %}</div>
+    </div>
+    {% endif %}
+  </header>
+
+  <div class="pad">
+    <h2 class="section-title first">At a glance</h2>
+    <div class="glance">
+      <div class="work"><h3>Work on</h3>
+        {% if issues %}<ol>{% for i in issues[:3] %}<li>{{ cap(i.title) }}<span>{{ 'Possible' if 'possible' in (i.status or '')|lower else 'Confirmed' }} · {{ i.stroke }}</span></li>{% endfor %}</ol>
+        {% else %}<p class="small muted">No issue had enough clear evidence to report.</p>{% endif %}</div>
+      <div class="keep"><h3>Keep doing</h3>
+        {% if r.strengths %}<ul>{% for s in r.strengths[:3] %}<li>{{ cap(s.title) }}</li>{% endfor %}</ul>
+        {% else %}<p class="small muted">No strength was seen clearly enough to report.</p>{% endif %}</div>
+      <div class="next"><h3>Next session</h3>
+        {% if plan %}<ul>{% for p in plan[:2] %}<li>{{ p.focus }}<span>{{ p.reps }}{% if p.days %} · {{ p.days }}{% endif %}</span></li>{% endfor %}</ul>
+        {% elif r.film_next %}<p class="small">{{ r.film_next }}</p>{% else %}<p class="small muted">–</p>{% endif %}</div>
+    </div>
+
+    <h2 class="section-title">Summary</h2>
+    <div class="two">
+      <div>
+        <p class="lead">{{ r.summary }}</p>
+        {% for f in fb.get('_overall', []) %}<div class="coach"><b>{{ f.name or f.email }}</b>: {{ f.comment }}</div>{% endfor %}
+      </div>
+      <div>
+        {% if facts.mix %}
+        <h4 class="small muted" style="text-transform:uppercase;letter-spacing:.08em;margin-bottom:2.5mm">Strokes judged</h4>
+        <div class="mix">
+          {% for k, v in facts.mix %}<span>{{ k }}</span><span class="bar"><i class="{{ 'serve' if 'serve' in k }}" style="width: {{ (100 * v / facts.mix_max)|round|int }}%"></i></span><span class="n">{{ v }}</span>{% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="note" style="margin-top:5mm">
+      {% if r.coverage and r.coverage.text %}<p>{{ r.coverage.text }}{% if blur %} Other people are blurred in the photos.{% endif %}</p>{% endif %}
+      {% if r.footage and r.footage.ok and r.footage.summary %}<p>{{ personalise(r.footage.summary, prof) }}</p>{% endif %}
+      <p style="margin:0">Read as: {{ prof.handedness or 'right' }}-handed, {{ prof.level or 'intermediate' }}{% if prof.grip %}, {{ prof.grip }} grip{% endif %}{% if prof.fh_rubber and prof.bh_rubber %}, {{ prof.fh_rubber }} forehand / {{ prof.bh_rubber }} backhand rubber{% endif %}{% if prof.main_serve %}, mainly {{ prof.main_serve }} serves{% endif %}.
+        {% if r.meta and r.meta.rulebook %}Judged against coaching rulebook {{ r.meta.rulebook }}.{% endif %}</p>
+    </div>
+
+    {% if r.focus_check %}
+    <h2 class="section-title">Focus check</h2>
+    <table><tr><th>Focus</th><th>This match</th><th>Before</th><th>Verdict</th></tr>
+      {% for f in r.focus_check %}<tr><td>{{ f.title }}</td>
+        <td>{% if f.now and f.now.share is not none %}{{ f.now.hits }} of {{ f.now.judged }} ({{ (f.now.share * 100)|round|int }}%){% else %}–{% endif %}
+          {% if f.now and f.now.measured %}<br><span class="muted small">measured: {{ (f.now.measured.share * 100)|round|int }}% {{ f.now.measured.label }}</span>{% endif %}</td>
+        <td>{% if f.before and f.before.share is not none %}{{ (f.before.share * 100)|round|int }}% <span class="muted small">{{ f.before_match }}</span>{% else %}–{% endif %}</td>
+        <td><span class="verdict v-{{ (f.verdict or '')|replace(' ', '-') }}">{{ f.verdict }}</span></td></tr>{% endfor %}
+    </table>
+    <p class="small muted" style="margin-top:2mm">Share of the judged strokes of that type where the issue was seen; lower is better. A change of 15 points or more counts as improved or worse.</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ===================== issues ===================== -->
+<section class="sheet">
+  <div class="pad">
+    <h2 class="section-title first">What to work on</h2>
+    {% set used = namespace(t=[]) %}
+    {% for i in issues %}
+    <article class="issue">
+      <div class="issue-head">
+        <div class="num">{{ loop.index }}</div>
+        <div><h3>{{ cap(i.title) }}</h3>
+          <div class="meta">{{ i.stroke }} · {{ i.frequency }}{% if i.trend and i.trend != 'n/a' %} · {{ i.trend }}{% endif %} · {{ i.rule }}</div></div>
+        <div class="chips">{{ status_chip(i) }}{{ conf(i.confidence) }}</div>
+      </div>
+      <div class="issue-body">
+        {% if i.rule in wrong %}<div class="wrongflag"><b>You marked this as wrong</b>{% if wrong[i.rule] %}: {{ wrong[i.rule] }}{% endif %}</div>{% endif %}
+        {{ player(i.times, cap(i.title)) }}
+        {% if photos and i.times %}<div class="photos">{% for t in i.times[:3] %}<a {{ go(t) }}><figure><img src="/matches/{{ m.id }}/still?t={{ t }}" alt="{{ name }} at {{ ts(t) }}"><figcaption>▶ {{ ts(t) }}</figcaption></figure></a>{% endfor %}</div>
+        {% set st = (i.times|reject('in', used.t)|list or i.times)[0] %}{% set used.t = used.t + [st] %}
+        <a class="strip" {{ go(st) }}><img src="/matches/{{ m.id }}/strip?t={{ st }}" alt="The stroke at {{ ts(st) }} frame by frame" onerror="this.closest('.strip').remove()"><span>Frame by frame at {{ ts(st) }}</span></a>{% endif %}
+        {% if i.times|length > 3 or not photos %}<p class="times">Seen at {% for t in i.times %}<a {{ go(t) }}>{{ ts(t) }}</a>{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+        <div class="grid2">
+          <div class="field"><h4>What we saw</h4><p>{{ i.evidence }}</p></div>
+          <div class="field"><h4>Why it happens</h4><p>{{ i.why }}</p></div>
+        </div>
+        <div class="fix field"><h4>How to fix it</h4><p>{{ i.fix }}</p></div>
+        {% if i.drills %}<div class="drill field"><h4>Drill</h4><p>{{ i.drills|join(' · ') }}</p></div>{% endif %}
+        {% if i.settle_with %}<div class="field" style="margin-top:3mm"><h4>To confirm it</h4><p class="small">{{ i.settle_with }}</p></div>{% endif %}
+        {% if r.sources.get(i.rule) %}<p class="refs">Coaching sources: {% for s in r.sources[i.rule] %}{{ s.channel }} – “{{ s.title }}” {{ s.time }}{{ '; ' if not loop.last }}{% endfor %}</p>{% endif %}
+        {% for f in fb.get(i.rule, []) %}<div class="coach"><b>{{ f.name or f.email }}</b>{% if f.verdict %} {{ {'confirm': 'confirms this', 'reject': 'does not agree', 'unsure': 'is unsure'}.get(f.verdict, f.verdict) }}{% endif %}{% if f.comment %}: {{ f.comment }}{% endif %}</div>{% endfor %}
+        {{ notes(vn.at(i.times)) }}
+      </div>
+    </article>
+    {% else %}<p class="note">No issue had enough clear evidence to report in this match.</p>{% endfor %}
+
+    {% if r.strengths %}
+    <h2 class="section-title">What went well</h2>
+    <div class="wins">
+      {% for s in r.strengths %}<div class="win{{ ' has-photo' if photos and s.times }}"><div class="tick">✓</div><div><h4>{{ cap(s.title) }}</h4><p>{{ s.evidence }}</p>
+        {% if s.times %}<p class="times" style="margin-top:1mm">Seen at {% for t in s.times %}<a {{ go(t) }}>{{ ts(t) }}</a>{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+        {{ notes(vn.at(s.times or [])) }}{{ player(s.times or [], cap(s.title)) }}</div>
+        {% if photos and s.times %}<a {{ go(s.times[0]) }}><img class="thumb" src="/matches/{{ m.id }}/still?t={{ s.times[0] }}" alt="{{ name }} at {{ ts(s.times[0]) }}"></a>{% endif %}</div>{% endfor %}
+    </div>
+    {% endif %}
+
+
+    {% set mcs = r.measured_checks or {} %}{% if mcs %}
+    <h2 class="section-title">Measured checks</h2>
+    <p class="small muted">From the body position in every stroke, with limits for {{ (r.meta or {}).level or 'intermediate' }} players. &ldquo;Not assessable&rdquo; means this camera angle can&rsquo;t show it.</p>
+    <table class="compact"><thead><tr><th>Check</th><th>Result</th><th>Strokes</th><th>Note</th></tr></thead>
+      {% for rule, c in mcs.items() %}<tr><td>{{ c.title }}{% if c.provisional %} <span class="muted">(trial)</span>{% endif %}</td>
+        <td><b class="mc-{{ c.verdict|replace(' ', '-') }}">{{ {'issue': 'Seen often', 'ok': 'Fine', 'mixed': 'Sometimes', 'not assessable': 'Not assessable from this camera'}[c.verdict] }}</b></td>
+        <td>{% if c.assessed %}{{ c.issue }} of {{ c.assessed }}{% else %}&ndash;{% endif %}{% if c.not_assessable %} <span class="muted">({{ c.not_assessable }} not assessable)</span>{% endif %}</td>
+        <td class="small">{% if c.verdict == 'not assessable' %}{{ c.main_reason|capitalize }}{% elif c.main_reason and c.not_assessable > c.assessed %}Most not assessable: {{ c.main_reason }}{% endif %}</td></tr>{% endfor %}
+    </table>
+    {% endif %}
+
+    {% if r.sections %}
+    <h2 class="section-title">Serve, receive and backhand</h2>
+    <div class="tiles">
+      <div class="tile"><h4>Serve</h4><p>{{ r.sections.serve }}</p></div>
+      <div class="tile"><h4>Receive</h4><p>{{ r.sections.receive }}</p></div>
+      <div class="tile"><h4>Backhand</h4><p>{{ r.sections.backhand }}</p></div>
+    </div>
+    {% endif %}
+
+
+    {% set vr = vision_report(m) if role != 'coach' else none %}
+    {% if vr %}{% set sr = vr.serves %}{% set op = vr.opp %}{% set sc = vr.scout %}
+    <h2 class="section-title">Serve and receive</h2>
+    {% if sr.serves %}
+    <div class="stat-row">
+      <div><b>{{ sr.n_you }}</b><span>serve{{ 's' if sr.n_you != 1 }} by {{ name }}</span></div>
+      <div><b>{{ sr.n_opp }}</b><span>serve{{ 's' if sr.n_opp != 1 }} by the opponent</span></div>
+      <div><b>{{ sr.tosses }}</b><span>toss height{{ 's' if sr.tosses != 1 }} measured{% if sr.short_tosses %} ({{ sr.short_tosses }} under 16 cm){% endif %}</span></div>
+      <div><b>{{ sr.receives|length }}</b><span>receive{{ 's' if sr.receives|length != 1 }} by {{ name }}</span></div>
+    </div>
+    {% if sr.receive_types %}<p class="small"><b>{{ name }}&rsquo;s receives:</b> {% for t, n in sr.receive_types %}{{ t }} &times;{{ n }}{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+    <table class="compact"><thead><tr><th>Time</th><th>Server</th><th>Toss</th><th>16 cm rule</th><th>Receive</th></tr></thead>
+      {% for x in sr.serves %}<tr>
+        <td>{% if x.clip_t is not none %}<a {{ go(x.clip_t) }}>{{ x.ts }}</a>{% else %}{{ x.ts }}{% endif %}</td>
+        <td>{{ name if x.server == 'you' else (x.server or 'not detected') }}{% if x.serve_type %} <span class="muted">({{ x.serve_type }})</span>{% endif %}</td>
+        <td>{% if x.toss_cm is not none %}{{ x.toss_cm|round|int }} cm{% else %}<span class="muted">&ndash;</span>{% endif %}</td>
+        <td>{% if x.legal is none %}<span class="muted">&ndash;</span>{% elif x.legal %}at least 16 cm{% else %}<b class="bad">under 16 cm</b>{% endif %}</td>
+        <td>{% if x.receive %}{{ name if x.receive.by == 'you' else 'opponent' }}: {{ x.receive.type or 'type not measured' }} <span class="muted">at {{ x.receive.ts }}</span>{% else %}<span class="muted">&ndash;</span>{% endif %}</td>
+      </tr>{% endfor %}
+    </table>
+    <p class="small muted" style="margin-top:2mm">From ball tracking, so treat it as a hint: serves are found only where the ball was tracked at the start of a rally.{% if sr.unlikely %}
+      {{ sr.unlikely|length }} more moment{{ 's' if sr.unlikely|length != 1 }} ({% for s in sr.unlikely %}{{ s.ts }}{{ ', ' if not loop.last }}{% endfor %}) looked like a point starting but only one player moved and the next point followed right after (the ball passed back or bounced): not counted.{% endif %}</p>
+    {% else %}<p class="note">Serves not detected{% if sr.why %}: {{ sr.why }}{% endif %}.</p>{% endif %}
+
+    {% if op.marked and op.ran and op.n %}
+    <h2 class="section-title">Opponent{% if sc.opponent %}: {{ sc.opponent }}{% endif %}</h2>
+    <div class="stat-row">
+      <div><b>{{ op.n }}</b><span>hit{{ 's' if op.n != 1 }} found{% if op.dropped %} ({{ op.dropped }} other movement{{ 's' if op.dropped != 1 }} left out){% endif %}</span></div>
+      {% if op.side_hidden %}<div><b>&ndash;</b><span>forehand / backhand: can&rsquo;t be told from this camera</span></div>
+      {% else %}<div><b>{{ (op.fh_share ~ '%') if op.fh_share is not none else '&ndash;'|safe }}</b><span>forehand{% if op.fh_share is not none %} ({{ op.fh }} FH, {{ op.bh }} BH{% if op.unclear %}, {{ op.unclear }} unclear{% endif %}){% endif %}</span></div>{% endif %}
+      <div><b>{{ op.serve.n if op.serve else '&ndash;'|safe }}</b><span>serves seen{% if op.serve and op.serve.toss_cm is not none %}, toss about {{ op.serve.toss_cm }} cm{% endif %}</span></div>
+    </div>
+    {% if op.by_type %}<div class="mix" style="margin-top:3mm">{% set omax = op.by_type|map(attribute='1')|max %}
+      {% for t, n in op.by_type %}<span>{{ t }}</span><span class="bar"><i style="width: {{ (100 * n / omax)|round|int }}%"></i></span><span class="n">{{ n }}</span>{% endfor %}</div>{% endif %}
+    {% if op.serve %}{% set known = op.serve.types|rejectattr('0', 'equalto', 'type not measured')|list %}
+    <p class="small" style="margin-top:2mm"><b>Typical serve:</b> {% if known %}{% for t, n in known %}{{ t }} &times;{{ n }}{{ ', ' if not loop.last }}{% endfor %}{% else %}type not measured{% endif %}.</p>{% endif %}
+    {% if op.side_hidden %}<p class="small muted">{{ op.side_why|capitalize }}.</p>{% endif %}
+    <p class="small muted">Counts and patterns only; the opponent&rsquo;s technique is not judged. Hits are the movements where the ball comes to their racket.</p>
+    {% endif %}
+    {% if sc.text or sc.earlier %}
+    <h2 class="section-title">Scouting notes</h2>
+    {% if sc.text %}<p>{{ sc.text }}</p>{% endif %}
+    {% for e in sc.earlier %}<p class="small"><b>{{ e.title }}</b> <span class="muted">{{ e.date }}</span>: {{ e.text }}</p>{% endfor %}
+    {% endif %}
+    {% endif %}
+
+    {% if r.repeated_mistakes %}<h2 class="section-title">Repeated mistakes</h2><ul class="clean">{% for x in r.repeated_mistakes %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+
+    {% if r.other_findings %}
+    <h2 class="section-title">Other findings</h2>
+    <table><tr><th>Finding</th><th>How often</th><th>Status</th></tr>
+      {% for o in r.other_findings %}<tr><td>{{ o.title }} <span class="muted small">{{ o.rule }}</span></td><td>{{ o.frequency }}</td><td>{{ o.status }} · {{ o.confidence }}</td></tr>{% endfor %}
+    </table>
+    {% endif %}
+
+
+    {% if few %}
+    <h2 class="section-title">Seen once or twice</h2>
+    <p class="small muted">Worth watching, not yet a pattern: each was seen in too few strokes to count as an issue.</p>
+    {% for f in few %}<div class="few">
+      <h4>{{ cap(f.title) }} <span class="muted small">&middot; seen in {{ f.count }} of {{ f.judged }} {{ f.types|reject('equalto', 'fundamentals')|join(' / ') }} stroke{{ 's' if f.judged != 1 }}</span></h4>
+      {% for e in f.evidence %}<p class="small"><a {{ go(e.t) }}><b>{{ ts(e.t) }}</b></a> {{ e.text }}</p>{% endfor %}
+    </div>{% endfor %}
+    {% endif %}
+
+    {% if r.tactics %}<h2 class="section-title">Tactics</h2><p>{{ r.tactics }}</p>{% endif %}
+    {% if r.coach_disagreements %}<h2 class="section-title">Where coaches disagree</h2><ul class="clean">{% for d in r.coach_disagreements %}<li>{{ d.note }}</li>{% endfor %}</ul>{% endif %}
+
+    {% if plan %}
+    <h2 class="section-title">Practice plan</h2>
+    <table><tr><th>When</th><th>Focus</th><th>Drill</th><th>Reps</th><th>A good rep</th></tr>
+      {% for p in plan %}<tr><td>{{ p.days }}</td><td><b>{{ p.focus }}</b></td><td>{{ p.drill }}</td><td>{{ p.reps }}</td><td>{{ p.good_rep }}</td></tr>{% endfor %}
+    </table>
+    {% endif %}
+    {% if r.film_next %}<div class="callout"><b>Film next time</b><span>{{ r.film_next }}</span></div>{% endif %}
+
+
+    {% if log %}
+    <section class="stroke-log">
+    <h2 class="section-title page-break">Stroke by stroke</h2>
+    <p class="small muted">Every stroke the AI judged, in order. Times link to the stroke in the viewer.</p>
+    <table class="compact log"><thead><tr><th>Time</th><th>Stroke</th><th>Seen</th><th>Done well</th></tr></thead>
+      {% for x in log %}<tr>
+        <td><a {{ go(x.t) }}>{{ ts(x.t) }}</a></td>
+        <td>{{ x.type or '&ndash;'|safe }}</td>
+        <td>{% for f in x.faults %}<div class="lf"><b>{{ cap(f.title) }}</b>{% if f.possible %} <span class="pchip">possible</span>{% endif %}<br><span class="muted">{{ f.evidence }}</span></div>{% else %}<span class="muted">no fault seen</span>{% endfor %}
+          {% for n in vn.at([x.t]) %}<div class="lf note-l">Note ({{ n.author }}): {{ n.text or n.kind }}</div>{% endfor %}</td>
+        <td>{% if x.good %}{{ x.good|map('string')|join('; ') }}{% else %}<span class="muted">&ndash;</span>{% endif %}
+          {% if x.unclear %}<div class="muted small">Not judged: {{ x.unclear|join('; ') }}</div>{% endif %}</td>
+      </tr>{% endfor %}
+    </table>
+    </section>
+    {% endif %}
+
+    <h2 class="section-title">About this report</h2>
+    {% if r.limitations %}<ul class="appendix">{% for l in r.limitations %}<li>{{ l }}</li>{% endfor %}</ul>{% endif %}
+    <div class="doc-foot">
+      <span>Generated by Match Analyzer from pose measurements and an AI comparison with the coaching rulebook {{ r.meta.rulebook }}.
+        “Possible” means the footage could not settle it. {% if interactive %}The clips are in this file: it works offline,
+        and anyone you give it to can watch them.{% else %}Photos, frame strips and times link to the clip in Match Analyzer
+        (they open where the app can be reached).{% endif %}</span>
+    </div>
+  </div>
+</section>
+{% if interactive %}
+<dialog id="pm" aria-label="Stroke clip">
+  <div class="pm-head"><b id="pm-title">Stroke</b><button type="button" id="pm-close" aria-label="Close">&times;</button></div>
+  {{ player([0], 'stroke') }}
+</dialog>
+<!--CLIP-DATA-->
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('clip-data').textContent), urls = {};
+  const key = t => (+t).toFixed(2);
+  const fmt = t => { t = +t; const mm = Math.floor(t / 60), ss = (t - 60 * mm).toFixed(2); return mm + ':' + (ss < 10 ? '0' : '') + ss; };
+  function url(t) {
+    const k = key(t); if (!(k in D.clips)) return null;
+    if (!urls[k]) { const b = atob(D.clips[k]), a = new Uint8Array(b.length);
+      for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
+      urls[k] = URL.createObjectURL(new Blob([a], {type: 'video/mp4'})); }
+    return urls[k];
+  }
+  function setup(p) {
+    const v = p.querySelector('video'), msg = p.querySelector('.pmsg'), rd = p.querySelector('.pread'), pb = p.querySelector('.b-play');
+    p.speed = 0.25;
+    const step = d => { v.pause(); v.currentTime = Math.max(0, Math.min(v.duration || 9, v.currentTime + d / D.fps)); };
+    const show = () => { const c = D.contact[p.k]; if (c === undefined) { rd.textContent = ''; return; }
+      const d = v.currentTime - c; rd.textContent = Math.abs(d) < 0.5 / D.fps ? 'contact' : (d > 0 ? '+' : '\u2212') + Math.abs(d).toFixed(2) + ' s';
+      rd.classList.toggle('at', Math.abs(d) < 0.5 / D.fps); };
+    v.addEventListener('timeupdate', show); v.addEventListener('seeked', show);
+    v.addEventListener('play', () => pb.innerHTML = '&#10074;&#10074;'); v.addEventListener('pause', () => pb.innerHTML = '&#9654;');
+    v.addEventListener('click', () => v.paused ? v.play() : v.pause());
+    pb.onclick = () => v.paused ? v.play() : v.pause();
+    p.querySelector('.b-prev').onclick = () => step(-1);
+    p.querySelector('.b-next').onclick = () => step(1);
+    p.querySelector('.b-contact').onclick = () => { v.pause(); if (D.contact[p.k] !== undefined) v.currentTime = D.contact[p.k]; };
+    p.querySelectorAll('.b-speed').forEach(b => b.onclick = () => { p.speed = +b.dataset.speed; v.playbackRate = p.speed;
+      p.querySelectorAll('.b-speed').forEach(x => x.classList.toggle('on', x === b)); });
+    p.querySelectorAll('.pchips [data-play]').forEach(b => b.onclick = () => load(p, b.dataset.play, true));
+    p.load = (t, play) => {
+      const u = url(t); p.k = key(t);
+      p.querySelectorAll('.pchips [data-play]').forEach(b => b.classList.toggle('on', key(b.dataset.play) === p.k));
+      if (!u) { v.removeAttribute('src'); v.load(); msg.hidden = false; rd.textContent = '';
+        msg.innerHTML = 'The clip of ' + fmt(t) + ' isn\u2019t in this file (the player wasn\u2019t followed then). <a href="' + D.app + '/view?t=' + t + '">Open it in Match Analyzer</a>';
+        return; }
+      msg.hidden = true; v.src = u; v.playbackRate = p.speed;
+      v.onloadedmetadata = () => { v.playbackRate = p.speed;
+        if (play) v.play().catch(() => {}); else if (D.contact[p.k] !== undefined) v.currentTime = D.contact[p.k]; };
+    };
+  }
+  const load = (p, t, play) => p.load(t, play);
+  document.querySelectorAll('.player').forEach(p => { setup(p);
+    const first = p.querySelector('[data-play]'); if (first && !p.closest('dialog')) load(p, first.dataset.play, false); });
+  const dlg = document.getElementById('pm'), mp = dlg.querySelector('.player');
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-play]'); if (!a) return;
+    e.preventDefault();
+    document.getElementById('pm-title').textContent = 'Stroke at ' + fmt(a.dataset.play);
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    load(mp, a.dataset.play, true);
+  });
+  const close = () => { mp.querySelector('video').pause(); dlg.close ? dlg.close() : dlg.removeAttribute('open'); };
+  document.getElementById('pm-close').onclick = close;
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+  document.addEventListener('keydown', e => {
+    const p = dlg.open ? mp : null; if (!p) return;
+    if (e.key === 'ArrowLeft') { p.querySelector('.b-prev').click(); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { p.querySelector('.b-next').click(); e.preventDefault(); }
+    if (e.key === ' ') { p.querySelector('.b-play').click(); e.preventDefault(); }
+  });
+})();
+</script>
+{% endif %}
+<script>
+  const sync = () => { document.body.classList.toggle('no-photos', !document.getElementById('opt-photos').checked);
+                       document.body.classList.toggle('no-sources', !document.getElementById('opt-sources').checked); };
+  document.getElementById('opt-photos').addEventListener('change', sync);
+  document.getElementById('opt-sources').addEventListener('change', sync);
+  const lg = document.getElementById('opt-log');
+  if (lg) lg.addEventListener('change', () => document.body.classList.toggle('no-log', !lg.checked));
+  sync();
+</script>
+</body>
+</html>

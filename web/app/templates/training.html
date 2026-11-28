@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+{% block title %}Training · {{ m.title }} · Match Analyzer{% endblock %}
+{% macro ts(t) %}{{ '%d:%05.2f'|format(t // 60, t % 60) }}{% endmacro %}
+{% macro rep(x, key, why=true) %}
+<figure class="rep">
+  <div class="stillwrap"><button class="still" data-t="{{ x.k }}" data-v="v-{{ key }}" aria-label="Play the rep at {{ ts(x.t) }}">
+    <img loading="lazy" src="/matches/{{ m.id }}/still?t={{ x.k }}" alt=""><span aria-hidden="true">▶ {{ ts(x.t) }}</span></button><a class="viewlink" href="/matches/{{ m.id }}/view?t={{ x.k }}" aria-label="Open the rep at {{ ts(x.t) }} in the viewer">Open in viewer</a>
+    <a class="cmplink" href="/compare/strokes?a={{ m.id }}&amp;ta={{ x.k }}" aria-label="Compare the rep at {{ ts(x.t) }} side by side with another stroke">Compare</a></div>
+  {% if why %}<figcaption class="small">
+    {% if s.basis == 'ai' %}{% if x.faults %}<span class="warn">{{ x.faults|length }} fault{{ 's' if x.faults|length != 1 }}:</span> {% for f in x.faults %}{{ f[2] }}{{ ' (possible)' if f[1] != 'fault' }}{{ '; ' if not loop.last }}{% endfor %}
+    {% else %}<span class="okc">No faults</span>{% if x.good %} · {{ x.good|length }} good-form point{{ 's' if x.good|length != 1 }}{% endif %}{% endif %}
+    {% else %}{{ 'Close to your usual movement' if x.tag == 'best' else 'Far from your usual movement' }}{% endif %}
+  </figcaption>{% endif %}
+</figure>
+{% endmacro %}
+{% block body %}
+{% set pl = player_of(m) %}
+<p class="noprint crumbs"><a href="/">← All matches</a></p>
+<section class="card hero">
+  <p class="eyebrow">Training session · {{ card.date }}</p>
+  <h1>{{ m.title }}</h1>
+  <div class="chips">
+    <span class="tag who">Player: {{ pl.name }}</span>
+    <span class="tag train">Drill: {{ s.label }}</span>
+    {% if m.dry_run %}<span class="tag dry">dry run · not in progress history</span>{% endif %}
+  </div>
+  <div class="stats">
+    <div><b class="ball">{{ s.n }}</b><span>rep{{ 's' if s.n != 1 }} of {{ s.label|lower if s.drill not in ('footwork', 'free') else 'strokes (every stroke counts)' }}</span></div>
+    <div><b>{{ s.n_others }}</b><span>other stroke{{ 's' if s.n_others != 1 }}{% if s.n_others %} (listed below){% endif %}</span></div>
+    <div><b>{{ '%d:%02d'|format(s.duration // 60, s.duration % 60) if s.duration else '–' }}</b><span>from the first to the last rep</span></div>
+    {% if s.judged %}<div><b class="ok">{{ s.clean }}/{{ s.judged }}</b><span>reps the AI checked had no fault</span></div>{% endif %}
+    {% if s.ball_reps %}<div><b>{{ s.ball_reps }}/{{ s.n }}</b><span>reps with the ball contact measured (contact height under Consistency)</span></div>{% endif %}
+  </div>
+  {% if r and r.summary and (r.meta or {}).get('kind') == 'training' %}<div class="summary"><p class="eyebrow">Session summary</p><p class="lead">{{ r.summary }}</p></div>
+  {% elif r %}<p class="notice small">The AI's written summary was made when this video was analysed as a match, so it isn't shown here.
+    Press <b>Re-analyse</b> for a summary of the training session; the reps, consistency and charts below are already up to date.</p>{% endif %}
+  {% for f in fb.get('_overall', []) %}<div class="coachnote"><b>{{ f.name or f.email }}</b>{% if f.comment %} — {{ f.comment }}{% endif %}</div>{% endfor %}
+  <div class="actions noprint">
+    <a class="button" href="/matches/{{ m.id }}/strokes">Measurements and clips</a>
+    {% if r %}<form method="post" action="/matches/{{ m.id }}/rerun/report"><button title="Cheap: rewrites the text with your corrections">Update with my corrections</button></form>
+    <form method="post" action="/matches/{{ m.id }}/rerun/analysis"><button title="Judges the strokes again; uses more of your AI plan">Re-analyse</button></form>{% endif %}
+  </div>
+  {% set choices = compare_choices(m) %}
+  {% if choices %}
+  <form method="get" action="/compare" class="inline cmpform noprint">
+    <input type="hidden" name="b" value="{{ m.id }}">
+    <label for="cmp-a">Compare with an earlier session</label>
+    <select id="cmp-a" name="a">{% for c in choices %}<option value="{{ c.id }}">{{ c.date }} · {{ c.title }}{{ ' (training)' if c.kind == 'training' }}{{ ' (match)' if c.kind != 'training' }}</option>{% endfor %}</select>
+    <button>Compare</button>
+  </form>
+  {% endif %}
+</section>
+
+<section class="card" id="improve">
+  <h2>Improvement within the session</h2>
+  {% if not s.enough %}
+  <p class="lead">Not enough reps to compare the start and the end of the session: it needs at least {{ s.min_reps }} reps of the
+    drill; this session has {{ s.n }}.{% if s.n %} The consistency below is still worth a look.{% endif %}</p>
+  {% else %}
+  <p class="muted small">The first third of the reps against the last third ({{ s.per_third }} rep{{ 's' if s.per_third != 1 }} each).</p>
+  {% if s.summary %}<p class="lead">{{ s.summary }}</p>{% endif %}
+  <table class="strokes stack cmpt tri">
+    <tr><th>Measurement</th><th>First third</th><th>Last third</th><th>What changed</th></tr>
+    {% for x in s.measures %}
+    <tr><td data-label="Measurement"><b>{{ x.name }}</b></td>
+      {% if x.cmp.ok %}
+      <td data-label="First third" class="t">{{ '%.0f'|format(x.cmp.first) }}{{ '°' if x.key in ('elbow', 'knee') else ('%' if x.key == 'rise' else '') }} <span class="muted small">±{{ '%.0f'|format(x.cmp.sd_first) }}</span></td>
+      <td data-label="Last third" class="t">{{ '%.0f'|format(x.cmp.last) }}{{ '°' if x.key in ('elbow', 'knee') else ('%' if x.key == 'rise' else '') }} <span class="muted small">±{{ '%.0f'|format(x.cmp.sd_last) }}</span></td>
+      <td data-label="What changed"><span class="verdict-tag {{ x.cmp.verdict|replace(' ', '-') }}">{{ x.cmp.verdict }}</span> {{ x.cmp.level }}; {{ x.cmp.spread }}</td>
+      {% else %}
+      <td data-label="First third">–</td><td data-label="Last third">–</td>
+      <td data-label="What changed"><span class="verdict-tag">not enough to judge</span> <span class="muted small">{{ x.cmp.text }}</span></td>
+      {% endif %}</tr>
+    {% endfor %}
+    <tr><td data-label="Measurement"><b>Reps with a fault (AI check)</b></td>
+      {% if s.ai_thirds.ok %}
+      <td data-label="First third">{{ s.ai_thirds.first[0] }} of {{ s.ai_thirds.first[1] }}</td><td data-label="Last third">{{ s.ai_thirds.last[0] }} of {{ s.ai_thirds.last[1] }}</td>
+      <td data-label="What changed"><span class="verdict-tag {{ s.ai_thirds.verdict }}">{{ s.ai_thirds.verdict }}</span> {{ s.ai_thirds.text }}</td>
+      {% else %}<td data-label="First third">–</td><td data-label="Last third">–</td>
+      <td data-label="What changed"><span class="verdict-tag">not enough to judge</span> <span class="muted small">{{ s.ai_thirds.text }}</span></td>{% endif %}</tr>
+  </table>
+  <p class="muted small">A higher or lower value is only called better or worse where the rulebook gives a direction (more knee bend; on
+    backhand drives a less straight elbow); otherwise the change is just described. When the value stays about the same, a steadier
+    movement counts as improved and a less steady one as worse. ± is the typical spread from rep to rep.</p>
+  {% endif %}
+</section>
+
+<section class="card" id="consistency">
+  <h2>Consistency</h2>
+  <p class="muted small">How much each measurement varies from rep to rep. One dot per rep, from the start to the end of the session;
+    the dashed lines are the typical value of the first third (blue) and the last third (orange).
+    <span class="okc">Green</span> = best reps, <span class="warn">red</span> = worst reps.</p>
+  <div class="minis">
+    {% for x in s.measures %}
+    <figure class="minicard">
+      <figcaption><b>{{ x.name }}</b><span class="spreadtag {{ x.spread|replace(' ', '-') }}">{{ x.spread }}</span></figcaption>
+      <p class="mini-num">{{ x.median_txt }} <span class="muted small">typical · spread {{ x.spread_txt }} · {{ x.n }} rep{{ 's' if x.n != 1 }}</span></p>
+      {% if x.chart %}{{ x.chart|safe }}{% else %}<p class="muted small">Not measured on enough reps to draw.</p>{% endif %}
+      <p class="muted small">{{ x.explain }}</p>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+
+{% if s.best or s.worst %}
+<section class="card" id="reps">
+  <h2>Best and worst reps</h2>
+  <p class="muted small">{% if s.basis == 'ai' %}Ranked by the AI check: best = no faults and the most good-form points; worst = the most faults.
+    {% else %}The AI hasn't judged enough of these reps, so these are the reps closest to and furthest from your usual movement (not a verdict).{% endif %}</p>
+  <div class="grid2 bw">
+    <div><h3 class="okc">{{ 'Best reps' if s.basis == 'ai' else 'Most typical reps' }}</h3>
+      <div class="repgrid">{% for x in s.best %}{{ rep(x, 'best') }}{% endfor %}</div>
+      <video id="v-best" aria-label="Clip player" class="clip hidden" controls playsinline muted preload="none"></video></div>
+    <div><h3 class="warn">{{ 'Worst reps' if s.basis == 'ai' else 'Most unusual reps' }}</h3>
+      {% if s.worst %}<div class="repgrid">{% for x in s.worst %}{{ rep(x, 'worst') }}{% endfor %}</div>
+      <video id="v-worst" aria-label="Clip player" class="clip hidden" controls playsinline muted preload="none"></video>
+      {% else %}<p class="muted">No rep with a fault among the ones the AI checked.</p>{% endif %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if s.others %}
+<section class="card" id="others">
+  <h2>Other strokes in this session</h2>
+  <p class="muted small">Strokes that are not the drill's stroke type. They don't count as reps. Wrong type? Correct it on
+    <a href="/matches/{{ m.id }}/strokes">Measurements and clips</a>.</p>
+  {% for o in s.others %}
+  <div class="otherrow"><b>{{ o.group }}</b> <span class="muted">{{ o.n }}×</span>
+    <div class="cliprow">{% for t in o.times[:8] %}<button class="clipbtn" data-t="{{ t }}" data-v="v-other" aria-label="Play clip at {{ ts(t) }}" aria-pressed="false">{{ ts(t) }}</button>{% endfor %}</div></div>
+  {% endfor %}
+  <video id="v-other" aria-label="Clip player" class="clip hidden" controls playsinline muted preload="none"></video>
+</section>
+{% endif %}
+
+<h2 class="section">AI findings</h2>
+{% if r %}
+{% for i in r.top_issues %}
+<article class="card issue sev-{{ 'low' if i.status == 'possible issue' else (i.confidence if i.confidence in ('high', 'medium') else 'low') }}">
+  <div class="issue-head"><h3><span class="num" aria-hidden="true">{{ loop.index }}</span><span>{{ i.title }}</span></h3>
+    <span class="tag {{ 'possible' if i.status == 'possible issue' else 'conf-' ~ i.confidence }}">{{ i.status }} · {{ i.confidence }} confidence</span></div>
+  <p class="muted sub">{{ i.stroke }} · {{ i.frequency }}</p>
+  {% if i.times %}<div class="stills noprint">
+    {% for t in i.times[:3] %}<div class="stillwrap"><button class="still" data-t="{{ t }}" data-v="v-ti{{ loop.index }}" aria-label="Play clip at {{ ts(t) }}">
+      <img loading="lazy" src="/matches/{{ m.id }}/still?t={{ t }}" alt=""><span aria-hidden="true">▶ {{ ts(t) }}</span></button><a class="viewlink" href="/matches/{{ m.id }}/view?t={{ t }}">Open in viewer</a>
+      <a class="cmplink" href="/compare/strokes?a={{ m.id }}&amp;ta={{ t }}">Compare</a></div>{% endfor %}
+  </div>
+  <video id="v-ti{{ loop.index }}" aria-label="Clip player" class="clip hidden" controls playsinline muted preload="none"></video>{% endif %}
+  <div class="facts">
+    <div><h4>What we saw</h4><p>{{ i.evidence }}</p></div>
+    <div><h4 class="fix">How to fix it</h4><p>{{ i.fix }}</p>{% if i.drills %}<ul>{% for d in i.drills %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}</div>
+  </div>
+  {% for f in fb.get(i.rule, []) %}<div class="coachnote {{ f.verdict or '' }}"><b>{{ f.name or f.email }}</b>{% if f.verdict %}: {{ {'confirm': 'confirms this', 'reject': 'does not agree', 'unsure': 'is unsure'}[f.verdict] }}{% endif %}{% if f.comment %} — {{ f.comment }}{% endif %}</div>{% endfor %}
+  <div class="actions">
+    <a class="button" href="/matches/{{ m.id }}/chat?rule={{ i.rule }}">Chat about this</a>
+    {% if i.rule in focus %}<span class="tag">on {{ pl.who ~ "'s" if pl.who else 'your' }} focus list</span>
+    {% else %}<form method="post" action="/focus/add"><input type="hidden" name="rule" value="{{ i.rule }}"><input type="hidden" name="player" value="{{ pl.id }}">
+      <input type="hidden" name="back" value="/matches/{{ m.id }}/training"><button>Add to focus list</button></form>{% endif %}
+  </div>
+</article>
+{% else %}
+<div class="card"><p class="muted">No recurring issue in this session (an issue needs at least 3 strokes and a quarter of the strokes of that type).</p></div>
+{% endfor %}
+{% if few.found %}
+<section class="card"><h3>Seen once or twice</h3>
+  <ul class="list">{% for f in few.found %}<li><b>{{ f.title }}</b> <span class="muted small">seen in {{ f.count }} of {{ f.judged }}</span>
+    <div class="cliprow">{% for t in f.times[:4] %}<button class="clipbtn" data-t="{{ t }}" data-v="v-few" aria-label="Play clip at {{ ts(t) }}" aria-pressed="false">{{ ts(t) }}</button>{% endfor %}
+      <a class="small" href="/matches/{{ m.id }}/chat?rule={{ f.rule }}">Chat</a></div></li>{% endfor %}</ul>
+  <video id="v-few" aria-label="Clip player" class="clip hidden" controls playsinline muted preload="none"></video>
+</section>
+{% endif %}
+{% if r.strengths %}
+<section class="card"><h3>What {{ pl.who or 'you' }} did well</h3>
+  {% for x in r.strengths %}<div class="strength"><b>{{ x.title }}</b><p>{{ x.evidence }}</p></div>{% endfor %}</section>
+{% endif %}
+{% if r.practice_plan %}
+<section class="card" id="plan"><h3>Practice plan</h3>
+  <table class="strokes stack"><tr><th>When</th><th>Focus</th><th>Drill</th><th>Reps</th></tr>
+    {% for p in r.practice_plan %}<tr><td data-label="When">{{ p.days }}</td><td data-label="Focus">{{ p.focus }}</td><td data-label="Drill">{{ p.drill }}</td><td data-label="Reps">{{ p.reps }}</td></tr>{% endfor %}</table>
+  <form method="post" action="/matches/{{ m.id }}/plan" class="noprint"><button class="primary">Add this plan to {{ pl.who ~ "'s" if pl.who else 'my' }} calendar</button></form>
+</section>
+{% endif %}
+{% else %}
+<div class="card"><p class="muted">The AI check of this session hasn't run yet. Everything above is measured from the video without the AI.
+  {% if m.status == 'measured' %}<a href="/matches/{{ m.id }}">Start it on the match page</a>.{% endif %}</p></div>
+{% endif %}
+
+<section class="card noprint" id="share">
+  <h2>Give to coach</h2>
+  {% if coaches %}
+  <p class="muted">Your coach gets a review page with the findings and clips, and can assign drills that appear on your Plan.</p>
+  {% if coaches|rejectattr('id', 'in', shared)|list %}
+  <form method="post" action="/matches/{{ m.id }}/share" class="inline">
+    <select name="coach_id" aria-label="Coach">{% for c in coaches if c.id not in shared %}<option value="{{ c.id }}">{{ c.name or c.email }}</option>{% endfor %}</select>
+    <label class="small"><input type="checkbox" name="blur" value="1"> Blur everyone except me</label>
+    <button class="primary">Share</button>
+  </form>
+  {% endif %}
+  {% for c in coaches if c.id in shared %}
+  <form method="post" action="/matches/{{ m.id }}/unshare" class="inline"><input type="hidden" name="coach_id" value="{{ c.id }}">
+    <span>Shared with {{ c.name or c.email }}{% if shared[c.id] %} <span class="muted small">(others blurred)</span>{% endif %}</span> <button>Stop sharing</button></form>
+  {% endfor %}
+  {% else %}<p class="muted">No coach accounts yet.</p>{% endif %}
+</section>
+
+{% include "_usage.html" %}
+
+<section class="card noprint manage" id="manage">
+  <h2>Manage this session</h2>
+  <form method="post" action="/matches/{{ m.id }}/kind" class="inline" id="kind">
+    <input type="hidden" name="kind" value="training"><input type="hidden" name="back" value="/matches/{{ m.id }}/training">
+    <label for="drill">Drill focus</label>
+    <select id="drill" name="drill">{% for k, v in DRILLS %}<option value="{{ k }}"{% if k == s.drill %} selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+    <button>Save drill focus</button>
+  </form>
+  {% if error %}<p class="warn" role="alert">{{ error }}</p>{% endif %}
+  <div class="actions">
+    <a class="button" href="/matches/{{ m.id }}">Match page</a>
+    <form method="post" action="/matches/{{ m.id }}/kind"><input type="hidden" name="kind" value="match"><input type="hidden" name="back" value="/matches/{{ m.id }}"><button>This was a match, not training</button></form>
+    <a class="button danger-link" href="/matches/{{ m.id }}#delete">Delete this session…</a>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.querySelectorAll('.clipbtn, .still').forEach(b=>b.onclick=()=>{
+  const v=document.getElementById(b.dataset.v); if(!v)return; v.classList.remove('hidden');
+  v.src='/matches/{{ m.id }}/clip?t='+b.dataset.t; v.defaultPlaybackRate=0.5; v.playbackRate=0.5; v.play().catch(()=>{});
+  document.querySelectorAll(`.clipbtn[data-v="${b.dataset.v}"]`).forEach(x=>{const on=x.dataset.t===b.dataset.t;
+    x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+  v.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+});
+</script>
+{% endblock %}

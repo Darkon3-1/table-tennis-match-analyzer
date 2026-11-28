@@ -1,0 +1,95 @@
+{# Report: serve and receive, the opponent (counts and patterns only) and scouting notes (app/vision.py).
+   Expects m, pl and vr = vision_report(m). Owner only (coaches get the coach review page). #}
+{% macro mc(lv) %}<span class="mc {{ lv or 'none' }}">{{ conf_word(lv) }}</span>{% endmacro %}
+{% if vr %}
+{% set sr = vr.serves %}{% set op = vr.opp %}{% set sc = vr.scout %}
+<section class="card" id="serves">
+  <h2>Serve and receive</h2>
+  <style>.svform{display:inline-flex;flex-wrap:wrap;gap:4px;margin:2px 0}.svform button{min-height:32px;padding:4px 8px;font-size:12.5px}</style>
+  <p class="muted small">From ball tracking (classical computer vision), so treat it as a hint: serves are only found where the
+    ball was tracked at the start of a rally. Toss height and the 16 cm rule are shown only where the toss was measured.</p>
+  {% if sr.serves %}
+  <div class="stats">
+    <div><b>{{ sr.n_you }}</b><span>serve{{ 's' if sr.n_you != 1 }} by {{ pl.who or 'you' }}</span></div>
+    <div><b>{{ sr.n_opp }}</b><span>serve{{ 's' if sr.n_opp != 1 }} by the opponent</span></div>
+    <div><b>{{ sr.tosses }}</b><span>toss height{{ 's' if sr.tosses != 1 }} measured{% if sr.short_tosses %} ({{ sr.short_tosses }} under 16 cm){% endif %}</span></div>
+    <div><b>{{ sr.receives|length }}</b><span>receive{{ 's' if sr.receives|length != 1 }} by {{ pl.who or 'you' }} found</span></div>
+  </div>
+  {% if sr.why %}<p class="muted">{{ sr.why|capitalize }}.</p>{% endif %}
+  <div class="scroll">
+  <table class="strokes stack">
+    <tr><th>Time</th><th>Server</th><th>Toss</th><th>16 cm rule</th><th>Receive</th><th>Your check</th></tr>
+    {% for s in sr.serves %}
+    <tr>
+      <td class="t" data-label="Time">{{ s.ts }} <a class="small" href="/matches/{{ m.id }}/watch?t={{ s.t }}&amp;back=/matches/{{ m.id }}/report%23serves">Watch</a></td>
+      <td data-label="Server">{{ (pl.who or 'you') if s.server == 'you' else (s.server or 'not detected') }}{% if s.serve_type %} <span class="muted small">({{ s.serve_type }})</span>{% endif %}
+        {% if s.clip_t is not none %}<button class="clipbtn" data-v="v-serves" data-t="{{ s.clip_t }}" aria-pressed="false" aria-label="Play the serve at {{ s.ts }}">Play</button>{% endif %}</td>
+      <td data-label="Toss">{% if s.toss_cm is not none %}{{ s.toss_cm|round|int }} cm {{ mc(s.toss_level) }}{% else %}{{ mc(none) }}{% endif %}</td>
+      <td data-label="16 cm rule">{% if s.legal is none %}<span class="muted">–</span>{% elif s.legal %}at least 16 cm {{ mc(s.legal_level) }}{% else %}<span class="warn">under 16 cm</span> {{ mc(s.legal_level) }}{% endif %}</td>
+      <td data-label="Receive">{% if s.receive %}{{ (pl.who or 'you') if s.receive.by == 'you' else 'opponent' }}: {{ s.receive.type or 'type not measured' }} <span class="muted small">at {{ s.receive.ts }}</span>
+        {% if s.receive.clip_t is not none %}<button class="clipbtn" data-v="v-serves" data-t="{{ s.receive.clip_t }}" aria-pressed="false" aria-label="Play the receive at {{ s.receive.ts }}">Play</button>{% endif %}
+        {% else %}{{ mc(none) }}{% endif %}</td>
+      <td data-label="Your check" class="svchk">{% if s.checked %}<span class="tag">{{ {'player': (pl.who or 'you') ~ ' served', 'opponent': 'opponent served', 'not_serve': 'not a serve'}[s.checked] }} ✓</span>{% endif %}
+        <form method="post" action="/matches/{{ m.id }}/correct" class="svform">
+          <input type="hidden" name="kind" value="serve_check"><input type="hidden" name="t" value="{{ s.t }}">
+          <input type="hidden" name="back" value="/matches/{{ m.id }}/report#serves">
+          {% if s.checked != 'player' %}<button name="value" value="player" title="{{ pl.who or 'You' }} served">{{ pl.who or 'Me' }}</button>{% endif %}
+          {% if s.checked != 'opponent' %}<button name="value" value="opponent" title="The opponent served">Opp.</button>{% endif %}
+          {% if s.checked != 'not_serve' %}<button name="value" value="not_serve" title="Not a serve">Not a serve</button>{% endif %}
+          {% if s.checked %}<button name="value" value="__undo__" class="link">undo</button>{% endif %}
+        </form></td>
+    </tr>
+    {% endfor %}
+  </table>
+  </div>
+  {% if sr.unlikely %}<details class="small"><summary>{{ sr.unlikely|length }} more moment{{ 's' if sr.unlikely|length != 1 }} that looked like the start of a point, probably not serves</summary>
+    <p class="muted small">Only one player moved and the next point started right after: usually the ball being passed back, bounced or caught before the serve. Not counted above.</p>
+    <ul class="list">{% for s in sr.unlikely %}<li>{{ s.ts }}{% if s.server %} <span class="muted small">({{ (pl.who or 'you') if s.server == 'you' else 'opponent' }})</span>{% endif %}
+      <a class="small" href="/matches/{{ m.id }}/watch?t={{ s.t }}&amp;back=/matches/{{ m.id }}/report%23serves">Watch</a>
+      {% if s.checked == 'not_serve' %}<span class="tag">you: not a serve ✓</span>{% endif %}
+      <form method="post" action="/matches/{{ m.id }}/correct" class="svform inline">
+        <input type="hidden" name="kind" value="serve_check"><input type="hidden" name="t" value="{{ s.t }}">
+        <input type="hidden" name="back" value="/matches/{{ m.id }}/report#serves">
+        <button name="value" value="player">{{ pl.who or 'Me' }} served</button><button name="value" value="opponent">Opp. served</button>
+        {% if s.checked %}<button name="value" value="__undo__" class="link">undo</button>{% endif %}
+      </form></li>{% endfor %}</ul></details>{% endif %}
+  {% if sr.receive_types %}<p><b>{{ (pl.who ~ "'s") if pl.who else 'Your' }} receives:</b> {% for t, n in sr.receive_types %}{{ t }} ×{{ n }}{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+  <video id="v-serves" aria-label="Clip player" class="clip hidden" controls playsinline muted preload="none"></video>
+  {% else %}
+  <p><b>Not detected.</b> {{ sr.why|capitalize }}.</p>
+  {% endif %}
+</section>
+
+<section class="card" id="opponent">
+  <h2>Opponent{% if sc.opponent %}: {{ sc.opponent }}{% endif %}</h2>
+  <p class="muted small">Counts and patterns only, measured from the video: the opponent's technique is not judged, and only these
+    counts (never their name, pictures or your notes) are given to the AI.</p>
+  {% if op.marked and op.ran and op.n %}
+  <div class="stats">
+    <div><b>{{ op.n }}</b><span>hit{{ 's' if op.n != 1 }} found{% if op.dropped %} ({{ op.dropped }} other movement{{ 's' if op.dropped != 1 }} left out){% endif %}</span></div>
+    {% if op.side_hidden %}<div><b>–</b><span>forehand / backhand: can't be told from this camera</span></div>
+    {% else %}<div><b>{{ (op.fh_share ~ '%') if op.fh_share is not none else '–' }}</b><span>forehand{% if op.fh_share is not none %} ({{ op.fh }} forehand, {{ op.bh }} backhand{% if op.unclear %}, {{ op.unclear }} side unclear{% endif %}){% endif %}</span></div>{% endif %}
+    <div><b>{% if op.serve %}{{ op.serve.n }}{% else %}–{% endif %}</b><span>{% if op.serve %}serve{{ 's' if op.serve.n != 1 }} seen{% if op.serve.toss_cm is not none %}, toss about {{ op.serve.toss_cm }} cm{% endif %}{% else %}serves: not detected{% endif %}</span></div>
+  </div>
+  {% if op.side_hidden %}<p class="muted small">{{ op.side_why|capitalize }}.</p>{% endif %}
+  {% if op.fh_share is not none %}<div class="sharebar" role="img" aria-label="{{ op.fh_share }}% forehand, {{ 100 - op.fh_share }}% backhand"><span style="width: {{ op.fh_share }}%">FH</span><span>BH</span></div>{% endif %}
+  {% if op.by_type %}<h3>Strokes by type</h3>
+  <ul class="typelist">{% for t, n in op.by_type %}<li><span>{{ t }}</span><b>{{ n }}</b></li>{% endfor %}</ul>{% endif %}
+  {% if op.serve %}{% set known = op.serve.types|rejectattr('0', 'equalto', 'type not measured')|list %}
+  <p><b>Typical serve:</b> {% if known %}{% for t, n in known %}{{ t }} ×{{ n }}{{ ', ' if not loop.last }}{% endfor %}{% else %}stroke type not measured{% endif %}{% if op.serve.toss_cm is not none %}, toss about {{ op.serve.toss_cm }} cm{% endif %} <span class="muted small">({{ op.serve.n }} serve{{ 's' if op.serve.n != 1 }} seen)</span>.</p>{% endif %}
+  {% if not op.side_hidden %}<p class="muted small">Forehand / backhand for the opponent is less reliable than for {{ pl.who or 'you' }}: it comes from their body position alone.</p>{% endif %}
+  <p class="muted small">Hits are the opponent's movements where the ball comes to their racket; waiting at the table, picking up or throwing the ball and follow-throughs are left out.</p>
+  {% else %}
+  <p class="muted">{% if not op.marked %}No opponent marked: mark their pictures on the <a href="/matches/{{ m.id }}#opponent">match page</a> to see their stroke counts and typical serve.{% else %}{{ op.why|capitalize }}.{% endif %}</p>
+  {% endif %}
+  <h3>Scouting notes</h3>
+  <form method="post" action="/matches/{{ m.id }}/scouting" class="scoutform">
+    <label for="scout" class="sr-only">Scouting notes on this opponent</label>
+    <textarea id="scout" name="text" rows="3" maxlength="2000" placeholder="What worked against them, their favourite serve, weak side…">{{ sc.text }}</textarea>
+    <div class="row"><button>Save notes</button>
+      <span class="muted small">Kept with this match and shown on later matches against {{ sc.opponent or 'the same opponent (enter their name under Score and opponent)' }}. Never sent to the AI.</span></div>
+  </form>
+  {% if sc.earlier %}<h3>Earlier notes on {{ sc.opponent }}</h3>
+  <ul class="list">{% for e in sc.earlier %}<li><a href="/matches/{{ e.match_id }}/report#opponent">{{ e.title }}</a> <span class="muted small">{{ e.date }}</span><p class="note-body">{{ e.text }}</p></li>{% endfor %}</ul>{% endif %}
+</section>
+{% endif %}

@@ -1,0 +1,3 @@
+{# Back links on the compare pages: all matches, and the report (or training session) of each compared match. #}
+<nav class="noprint crumbs" aria-label="Back"><a href="/">← All matches</a>{% for x in back_ms %}
+  · <a href="{{ match_home(x) }}">← {{ 'Session' if x.kind == 'training' else 'Report' if x.status == 'reported' else 'Match' }}: {{ x.title }}</a>{% endfor %}</nav>

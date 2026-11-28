@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block title %}Ball tracking model · Match Analyzer{% endblock %}
+{% macro pct(x) %}{{ '%d'|format((x or 0) * 100 + 0.5) }}%{% endmacro %}
+{% block body %}
+<p class="small bm-back"><a href="/admin">&larr; People</a></p>
+<section class="card">
+  <h1>Ball tracking model</h1>
+  <p class="muted">The app finds the ball with a simple tracker that often loses it. Here you teach it a better ball finder:
+  the computer marks the ball in thousands of video frames by itself, you check some of those marks, it learns from them,
+  and then you compare it with the old tracker and switch it on.</p>
+  {% if error %}<p class="warn" role="alert">{{ error }}</p>{% endif %}
+  {% if not here %}<p class="muted small">Starting programs (adding frames, training, checking) and switching the model on only work in a
+  browser on the computer that runs the app. Checking frames works from anywhere.</p>{% endif %}
+</section>
+
+<section class="card" id="data">
+  <div class="row bm-head"><h2>Training data</h2>
+    {% if d.running %}<span class="tag s-processing" role="status">Labelling in progress</span>{% else %}<span class="tag">Not labelling right now</span>{% endif %}</div>
+  <div class="stats">
+    <div><b>{{ d.ball|num }}</b><span>frames with the ball marked</span></div>
+    <div><b>{{ d.neg|num }}</b><span>frames with no ball (they teach it what is <i>not</i> a ball)</span></div>
+    <div><b class="{{ 'ok' if d.confirmed else '' }}">{{ d.confirmed|num }}</b><span>checked by hand{% if d.skipped %}, plus {{ d.skipped|num }} skipped{% endif %}</span></div>
+    <div><b class="{{ 'ok' if d.eval >= eval_min else 'ball' }}">{{ d.eval|num }}</b><span>in the evaluation set ({{ d.eval_club|num }} from club footage); never trained on</span></div>
+  </div>
+  <div class="scroll">
+  <table class="people bm-src">
+    <tr><th>Footage</th><th>Videos</th><th>With the ball</th><th>No ball</th></tr>
+    {% for k, dset, label in (('tutorial', 'auto', 'Tutorials'), ('club', 'club', 'Club')) %}
+    <tr><td>{{ label }}</td><td>{{ d.looked_at[dset]|num }}<br><span class="muted small">{{ d.by[k].videos|num }} gave frames</span></td>
+      <td>{{ d.by[k].ball|num }}</td><td>{{ d.by[k].neg|num }}</td></tr>
+    {% endfor %}
+  </table>
+  </div>
+  <p class="muted small">Ball marks: {{ d.how.det|num }} found by the detector, {{ d.how.interp|num }} filled in between two
+  detections (the least certain ones), {{ d.how.still|num }} on a ball lying still.</p>
+  <div class="actions">
+    <a class="button primary" href="/admin/ballmodel/review">Check frames</a>
+    <a class="button" href="/admin/ballmodel/review?mode=eval">Build the evaluation set</a>
+  </div>
+  <p class="muted small">Checking means: look at a frame, fix the ball mark if it is wrong, next. A few hundred checked frames
+  already help; the evaluation set is a separate pile of checked club frames used only to measure how good the model is.</p>
+</section>
+
+<section class="card" id="club">
+  <h2>Add club footage</h2>
+  <p class="muted">Frames from your own matches teach the model what your club looks like: the lighting, the camera angle, the ball.
+  The video is only read, never changed. It can take a while per match; one match at a time.</p>
+  {% if club_busy %}<p class="tag s-processing" role="status">Adding frames from a match&hellip;</p>{% endif %}
+  {% if matches %}
+  <ul class="bm-list" role="list">
+    {% for m in matches %}
+    <li><div><b>{{ m.title }}</b> <span class="muted small ts" data-t="{{ m.created }}" data-date="1"></span></div>
+      {% if m.running %}<span class="tag s-processing">Adding frames&hellip;</span>
+      {% elif m.done %}<span class="tag s-reported">Added &middot; {{ m.frames|num }} frame{{ 's' if m.frames != 1 }} with the ball</span>
+      {% elif here %}<form method="post" action="/admin/ballmodel/club/{{ m.id }}"><button{% if club_busy %} disabled{% endif %}>Add frames from this match</button></form>
+      {% else %}<span class="muted small">not added yet</span>{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted small">None of your matches still has its video. Upload a match (or keep its video) to add frames from it.</p>
+  {% endif %}
+</section>
+
+<section class="card" id="train">
+  <h2>Training</h2>
+  {% set names = {'building': 'Preparing the frames', 'training': 'Training', 'exporting': 'Saving the model', 'done': 'Finished',
+                  'failed': 'Failed', 'stopped': 'Stopped'} %}
+  {% if st %}
+  <div class="row bm-head">
+    <span class="tag {{ 's-failed' if st.stale or st.state == 'failed' else 's-processing' if st.busy else 's-reported' if st.state == 'done' else '' }}" role="status">
+      {{ 'Not responding' if st.stale else names.get(st.state, st.state) }}</span>
+    {% if st.epochs %}<span class="muted small">round {{ st.epoch or 0 }} of {{ st.epochs }}{% if st.device == 'gpu' %} · graphics card{% elif st.device == 'cpu' %} · processor{% endif %}</span>{% endif %}
+  </div>
+  {% if st.busy or st.stale or st.state == 'done' %}<div class="bar" aria-hidden="true"><div style="width:{{ st.pct }}%"></div></div>{% endif %}
+  <p class="small">{% if st.updated %}Last update <span class="ts" data-t="{{ st.updated }}"></span>{% endif %}
+    {% if st.started %} &middot; started <span class="ts" data-t="{{ st.started }}"></span>{% endif %}</p>
+  {% if st.stale %}<p class="warn small">No news from the training program for {{ ((now - st.updated) / 60)|int }} minutes. It has probably
+  stopped (the computer slept or restarted). Start it again: it picks up the frames as they are now.</p>{% endif %}
+  {% if st.message %}<p class="muted small">{{ st.message }}</p>{% endif %}
+  {% if st.state == 'done' and not st.model_ok %}<p class="warn small">The finished model file is missing.</p>{% endif %}
+  {% elif train_starting %}
+  <p><span class="tag s-processing" role="status">Starting&hellip;</span></p>
+  {% else %}
+  <p class="muted">No model trained yet.</p>
+  {% endif %}
+  {% if here %}
+  <div class="actions">
+    {% if (st and st.busy) or train_starting %}
+    <form method="post" action="/admin/ballmodel/train/stop" onsubmit="return confirm('Stop training? The rounds done so far are lost unless it has saved a model.')">
+      <button class="danger-btn">Stop training</button></form>
+    {% else %}
+    <form method="post" action="/admin/ballmodel/train"><button class="primary">{{ 'Train again' if st else 'Start training' }}</button></form>
+    {% endif %}
+  </div>
+  {% endif %}
+  <p class="muted small">{% if gpu_ready %}Training runs on this computer's graphics card (about 1½ minutes a round, an hour or
+  less in all){% else %}Training runs on this computer's processor and takes several hours{% endif %}. Keep the computer on
+  and awake (plugged in, sleep turned off) until it finishes. The app keeps working meanwhile, but analyses will be slower.
+  It uses the frames you checked plus the automatic marks, and leaves the evaluation set out.</p>
+</section>
+
+<section class="card" id="eval">
+  <h2>How good is it</h2>
+  {% if ev and ev.model %}
+  {% set c, m = ev.classical or {}, ev.model or {} %}
+  <div class="scroll">
+  <table class="people bm-cmp">
+    <tr><th></th><th>Old tracker</th><th>Trained model</th></tr>
+    <tr><td>Found the ball<br><span class="muted small">of every 100 balls in the frames</span></td>
+      <td>{{ pct(c.recall) }}</td><td class="{{ 'okc' if (m.recall or 0) > (c.recall or 0) else '' }}"><b>{{ pct(m.recall) }}</b></td></tr>
+    {% if m.recall_in_play is not none and m.recall_in_play is defined %}
+    <tr><td>Found the ball in play<br><span class="muted small">leaving out balls held for a serve or lying on the floor ({{ m.in_play }} frames)</span></td>
+      <td>{{ pct(c.recall_in_play) }}</td><td class="{{ 'okc' if (m.recall_in_play or 0) > (c.recall_in_play or 0) else '' }}"><b>{{ pct(m.recall_in_play) }}</b></td></tr>
+    {% endif %}
+    <tr><td>False alarms<br><span class="muted small">of every 100 marks, how many were not the ball</span></td>
+      <td>{{ pct(1 - (c.precision or 0)) if c.precision is not none else '–' }}</td>
+      <td class="{{ 'okc' if (m.precision or 0) > (c.precision or 0) else '' }}"><b>{{ pct(1 - (m.precision or 0)) if m.precision is not none else '–' }}</b></td></tr>
+    <tr><td>Speed<br><span class="muted small">time per video frame</span></td>
+      <td>{{ '%.0f'|format(c.ms_per_frame) if c.ms_per_frame is not none else '–' }} ms</td>
+      <td><b>{{ '%.0f'|format(m.ms_per_frame) if m.ms_per_frame is not none else '–' }} ms</b></td></tr>
+  </table>
+  </div>
+  <p class="muted small">Checked on {{ ev.n_frames|num }} frames with {{ ev.n_balls|num }} balls{% if ev.when %}, <span class="ts" data-t="{{ ev.when }}"></span>{% endif %}.</p>
+  {% elif ev %}
+  <p class="muted">The last check ran without a trained model{% if ev.classical %} (old tracker: found {{ pct(ev.classical.recall) }} of the balls){% endif %}.</p>
+  {% else %}
+  <p class="muted">Not checked yet.</p>
+  {% endif %}
+  {% if d.eval < eval_min %}
+  <p class="warn small">Only {{ d.eval }} frame{{ 's' if d.eval != 1 }} in the evaluation set. Check at least {{ eval_min }} club frames for it so the comparison
+  means something: <a href="/admin/ballmodel/review?mode=eval">build the evaluation set</a>.</p>
+  {% endif %}
+  {% if eval_running %}<p><span class="tag s-processing" role="status">Checking&hellip;</span></p>{% endif %}
+  {% if here %}
+  <div class="actions"><form method="post" action="/admin/ballmodel/evaluate"><button{% if eval_running %} disabled{% endif %}>Check it on the evaluation frames</button></form></div>
+  {% endif %}
+  <p class="muted small">Both trackers look at the frames in the evaluation set and their marks are compared with yours. Takes a few minutes.</p>
+</section>
+
+<section class="card" id="use">
+  <h2>Use it</h2>
+  <div class="row bm-head">
+    <span class="tag {{ 's-reported' if act.on else '' }}" role="status">{{ 'The trained model finds the ball' if act.on else 'The old tracker finds the ball' }}</span>
+    {% if act.on and act.since %}<span class="muted small">since <span class="ts" data-t="{{ act.since }}"></span></span>{% endif %}
+  </div>
+  {% set ready = st and st.model_ok %}
+  {% if here %}
+  <form method="post" action="/admin/ballmodel/use" class="actions">
+    <input type="hidden" name="on" value="{{ 0 if act.on else 1 }}">
+    <button class="bm-switch{{ ' on' if act.on }}" role="switch" aria-checked="{{ 'true' if act.on else 'false' }}"{% if not act.on and not ready %} disabled{% endif %}>
+      <span class="knob" aria-hidden="true"></span>Use the trained model for ball tracking</button>
+  </form>
+  {% macro score(m) %}{% if m.found is not none and m.found is defined %}found {{ pct(m.found) }} of the balls, {{ pct(m.in_play) }} in play{% if m.unseen_found is not none %} ({{ pct(m.unseen_found) }} on videos it never saw){% endif %}{% else %}not checked yet{% endif %}{% endmacro %}
+  {% if in_use %}<p class="small">In use: <b>{{ in_use.name }}</b> <span class="muted">· {{ score(in_use) }}</span></p>{% endif %}
+  {% if act.on and newest %}
+  <p class="small">Newer: <b>{{ newest.name }}</b> <span class="muted">· {{ score(newest) }}</span>
+    {% if not newest_better and newest.in_play is defined %}<br><span class="muted">It did not do better in the check, so the one in use stays.</span>{% endif %}</p>
+  <form method="post" action="/admin/ballmodel/use" class="actions"><input type="hidden" name="on" value="1"><input type="hidden" name="newest" value="1">
+    <button class="{{ 'primary' if newest_better }}">{{ 'Switch to the newer model' if newest_better else 'Use the newer model anyway' }}</button></form>{% endif %}
+  {% endif %}
+  {% if not ready %}<p class="muted small">Train a model first; then it can be switched on.</p>{% endif %}
+  <p class="muted small">It applies to new analyses, and to an older match when you press "Run ball tracking again" on its page.
+  Matches already analysed keep their ball positions until then. Switch it off to go back to the old tracker.</p>
+</section>
+
+<p class="muted small bm-note">The frames come from your own match videos and from tutorial videos downloaded to this computer.
+They stay on this computer and are used only to train this local model.</p>
+{% endblock %}
+{% block scripts %}
+<script>document.querySelectorAll('.ts').forEach(e=>{const d=new Date(parseFloat(e.dataset.t)*1000);e.textContent=e.dataset.date?d.toLocaleDateString():d.toLocaleString()})</script>
+{% endblock %}

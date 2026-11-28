@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Shared with me · Match Analyzer{% endblock %}
+{% block body %}
+<section class="card">
+  <h1>Shared with me</h1>
+  {% if rows %}
+  <ul class="list">
+    {% for r in rows %}
+    <li><a href="/coach/matches/{{ r.id }}">{{ r.title }}</a> <span class="muted">· {{ r.name or r.email }}</span>
+      {% if r.status != 'reported' %}<span class="tag">{{ r.status|replace('_', ' ') }}</span>{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="muted">Nothing shared with you yet. When a player shares a match with you, it appears here with their
+    report, clips and a place for your verdicts and drills.</p>{% endif %}
+  <p class="muted small">Want feedback on your own game too? <a href="/?own=1">Upload a video of yourself</a>.</p>
+</section>
+{% endblock %}

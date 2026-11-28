@@ -1,0 +1,5592 @@
+{
+ "version": "1.0",
+ "how_to_use": "Look up the stroke by name or alias, then open its file and read the whole rule (evidence, view, look-alikes, confidence ceiling) before applying it. This map only locates rules; the Markdown files are authoritative.",
+ "fundamentals": [
+  {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "weight transfer",
+    "body rotation",
+    "waist",
+    "free arm",
+    "non-playing arm",
+    "recovery",
+    "balance"
+   ],
+   "situations": [
+    "all_strokes"
+   ],
+   "rule_ids": [
+    "BRR-01",
+    "BRR-02",
+    "BRR-03",
+    "BRR-04",
+    "BRR-05",
+    "BRR-06",
+    "BRR-07",
+    "BRR-08",
+    "BRR-09",
+    "BRR-10",
+    "BRR-11",
+    "BRR-12",
+    "BRR-13",
+    "BRR-14",
+    "BRR-15",
+    "BRR-16",
+    "BRR-17",
+    "BRR-18",
+    "BRR-19",
+    "BRR-D1",
+    "BRR-D2",
+    "BRR-D3",
+    "BRR-D4",
+    "BRR-D5",
+    "BRR-G1",
+    "BRR-G2",
+    "BRR-G3",
+    "BRR-G4",
+    "BRR-G5",
+    "BRR-G6",
+    "BRR-G7",
+    "BRR-G8",
+    "BRR-G9",
+    "BRR-G10",
+    "BRR-G11",
+    "BRR-G12",
+    "BRR-G13"
+   ]
+  },
+  {
+   "file": "fundamentals/footwork.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "movement",
+    "side step",
+    "crossover",
+    "pivot",
+    "step-around",
+    "in-out"
+   ],
+   "situations": [
+    "rally",
+    "wide_ball",
+    "short_ball",
+    "transition"
+   ],
+   "rule_ids": [
+    "FW-01",
+    "FW-02",
+    "FW-03",
+    "FW-04",
+    "FW-05",
+    "FW-06",
+    "FW-07",
+    "FW-08",
+    "FW-09",
+    "FW-10",
+    "FW-11",
+    "FW-12",
+    "FW-13",
+    "FW-14",
+    "FW-15",
+    "FW-16",
+    "FW-17",
+    "FW-18",
+    "FW-19",
+    "FW-20",
+    "FW-D1",
+    "FW-D2",
+    "FW-D3",
+    "FW-D4",
+    "FW-D5",
+    "FW-G1",
+    "FW-G2",
+    "FW-G3",
+    "FW-G4",
+    "FW-G5",
+    "FW-G6",
+    "FW-G7",
+    "FW-G8",
+    "FW-G9",
+    "FW-G10"
+   ]
+  },
+  {
+   "file": "fundamentals/grip_and_equipment.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "grip",
+    "shakehand grip",
+    "racket",
+    "rubber",
+    "blade",
+    "equipment legality"
+   ],
+   "situations": [
+    "all_strokes",
+    "equipment"
+   ],
+   "rule_ids": [
+    "GRE-01",
+    "GRE-02",
+    "GRE-03",
+    "GRE-04",
+    "GRE-05",
+    "GRE-06",
+    "GRE-07",
+    "GRE-D1",
+    "GRE-D2",
+    "GRE-D3",
+    "GRE-D4",
+    "GRE-D5",
+    "GRE-G1",
+    "GRE-G2",
+    "GRE-G3",
+    "GRE-G4",
+    "GRE-G5",
+    "GRE-G6",
+    "GRE-G7",
+    "GRE-G8"
+   ]
+  },
+  {
+   "file": "fundamentals/mental_and_practice.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "mental game",
+    "focus",
+    "nerves",
+    "practice",
+    "training method",
+    "drills",
+    "multiball"
+   ],
+   "situations": [
+    "match",
+    "training"
+   ],
+   "rule_ids": [
+    "MP-01",
+    "MP-02",
+    "MP-03",
+    "MP-04",
+    "MP-05",
+    "MP-06",
+    "MP-07",
+    "MP-08",
+    "MP-D1",
+    "MP-D2",
+    "MP-D3",
+    "MP-D4",
+    "MP-D5",
+    "MP-D6",
+    "MP-G1",
+    "MP-G2",
+    "MP-G3",
+    "MP-G4",
+    "MP-G5",
+    "MP-G6",
+    "MP-G7",
+    "MP-G8",
+    "MP-G9"
+   ]
+  },
+  {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "ready position",
+    "stance",
+    "base position",
+    "posture"
+   ],
+   "situations": [
+    "between_shots",
+    "receive",
+    "rally"
+   ],
+   "rule_ids": [
+    "RPS-01",
+    "RPS-02",
+    "RPS-03",
+    "RPS-04",
+    "RPS-05",
+    "RPS-06",
+    "RPS-07",
+    "RPS-08",
+    "RPS-09",
+    "RPS-10",
+    "RPS-11",
+    "RPS-12",
+    "RPS-13",
+    "RPS-14",
+    "RPS-D1",
+    "RPS-D2",
+    "RPS-D3",
+    "RPS-D4",
+    "RPS-D5",
+    "RPS-G1",
+    "RPS-G2",
+    "RPS-G3",
+    "RPS-G4",
+    "RPS-G5",
+    "RPS-G6",
+    "RPS-G7",
+    "RPS-G8",
+    "RPS-G9",
+    "RPS-G10",
+    "RPS-G11",
+    "RPS-G12"
+   ]
+  },
+  {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "reading spin",
+    "spin reading",
+    "contact timing",
+    "timing",
+    "rising ball",
+    "peak",
+    "falling ball"
+   ],
+   "situations": [
+    "serve",
+    "rally",
+    "receive"
+   ],
+   "rule_ids": [
+    "SRT-01",
+    "SRT-02",
+    "SRT-03",
+    "SRT-04",
+    "SRT-05",
+    "SRT-06",
+    "SRT-07",
+    "SRT-08",
+    "SRT-09",
+    "SRT-10",
+    "SRT-11",
+    "SRT-D1",
+    "SRT-D2",
+    "SRT-D3",
+    "SRT-G1",
+    "SRT-G2",
+    "SRT-G3",
+    "SRT-G4",
+    "SRT-G5",
+    "SRT-G6",
+    "SRT-G7",
+    "SRT-G8",
+    "SRT-G9",
+    "SRT-G10"
+   ]
+  }
+ ],
+ "strokes": {
+  "backhand_block": {
+   "file": "strokes/backhand_block.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "BH block",
+    "passive block",
+    "punch block",
+    "speed block",
+    "spin block",
+    "sidespin block",
+    "negative-spin block"
+   ],
+   "situations": [
+    "vs_fast_drive",
+    "vs_spinny_loop",
+    "vs_high_ball",
+    "vs_hook",
+    "vs_dead_ball"
+   ],
+   "rule_ids": [
+    "BHB-01",
+    "BHB-02",
+    "BHB-03",
+    "BHB-04",
+    "BHB-05",
+    "BHB-06",
+    "BHB-07",
+    "BHB-08",
+    "BHB-09",
+    "BHB-10",
+    "BHB-11",
+    "BHB-12",
+    "BHB-13",
+    "BHB-14",
+    "BHB-15",
+    "BHB-16",
+    "BHB-D1",
+    "BHB-D2",
+    "BHB-D3",
+    "BHB-D4",
+    "BHB-G1",
+    "BHB-G2",
+    "BHB-G3",
+    "BHB-G4",
+    "BHB-G5",
+    "BHB-G6",
+    "BHB-G7",
+    "BHB-G8",
+    "BHB-G9",
+    "BHB-G10"
+   ]
+  },
+  "backhand_drive": {
+   "file": "strokes/backhand_drive.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "BH drive",
+    "backhand counter",
+    "backhand hit",
+    "backhand punch"
+   ],
+   "situations": [
+    "vs_topspin",
+    "vs_block",
+    "warm_up_rally"
+   ],
+   "rule_ids": [
+    "BHD-01",
+    "BHD-02",
+    "BHD-03",
+    "BHD-04",
+    "BHD-05",
+    "BHD-06",
+    "BHD-07",
+    "BHD-08",
+    "BHD-09",
+    "BHD-10",
+    "BHD-11",
+    "BHD-12",
+    "BHD-13",
+    "BHD-14",
+    "BHD-15",
+    "BHD-16",
+    "BHD-17",
+    "BHD-18",
+    "BHD-19",
+    "BHD-20",
+    "BHD-21",
+    "BHD-D1",
+    "BHD-D2",
+    "BHD-D3",
+    "BHD-G1",
+    "BHD-G2",
+    "BHD-G3",
+    "BHD-G4",
+    "BHD-G5",
+    "BHD-G6",
+    "BHD-G7",
+    "BHD-G8",
+    "BHD-G9",
+    "BHD-G10",
+    "BHD-G11",
+    "BHD-G12",
+    "BHD-G13",
+    "BHD-G14"
+   ]
+  },
+  "backhand_flick": {
+   "file": "strokes/backhand_flick.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "BH flick",
+    "banana flick",
+    "chiquita",
+    "backhand flip",
+    "strawberry flick"
+   ],
+   "situations": [
+    "vs_short_serve",
+    "vs_short_push",
+    "vs_sidespin"
+   ],
+   "rule_ids": [
+    "BHF-01",
+    "BHF-02",
+    "BHF-03",
+    "BHF-04",
+    "BHF-05",
+    "BHF-06",
+    "BHF-07",
+    "BHF-08",
+    "BHF-09",
+    "BHF-10",
+    "BHF-11",
+    "BHF-12",
+    "BHF-13",
+    "BHF-14",
+    "BHF-15",
+    "BHF-D1",
+    "BHF-D2",
+    "BHF-D3",
+    "BHF-G1",
+    "BHF-G2",
+    "BHF-G3",
+    "BHF-G4",
+    "BHF-G5",
+    "BHF-G6",
+    "BHF-G7",
+    "BHF-G8"
+   ]
+  },
+  "backhand_loop": {
+   "file": "strokes/backhand_loop.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "BH loop",
+    "backhand topspin",
+    "BH opening loop",
+    "BH counter-loop"
+   ],
+   "situations": [
+    "vs_backspin",
+    "vs_topspin",
+    "vs_block",
+    "vs_long_serve"
+   ],
+   "rule_ids": [
+    "BHL-01",
+    "BHL-02",
+    "BHL-03",
+    "BHL-04",
+    "BHL-05",
+    "BHL-06",
+    "BHL-07",
+    "BHL-08",
+    "BHL-09",
+    "BHL-10",
+    "BHL-11",
+    "BHL-12",
+    "BHL-13",
+    "BHL-14",
+    "BHL-15",
+    "BHL-16",
+    "BHL-17",
+    "BHL-18",
+    "BHL-19",
+    "BHL-20",
+    "BHL-21",
+    "BHL-22",
+    "BHL-23",
+    "BHL-24",
+    "BHL-25",
+    "BHL-26",
+    "BHL-27",
+    "BHL-28",
+    "BHL-D1",
+    "BHL-D2",
+    "BHL-D3",
+    "BHL-D4",
+    "BHL-D5",
+    "BHL-D6",
+    "BHL-G1",
+    "BHL-G2",
+    "BHL-G3",
+    "BHL-G4",
+    "BHL-G5",
+    "BHL-G6",
+    "BHL-G7",
+    "BHL-G8",
+    "BHL-G9",
+    "BHL-G10",
+    "BHL-G11",
+    "BHL-G12"
+   ]
+  },
+  "backhand_push": {
+   "file": "strokes/backhand_push.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "BH push",
+    "short push",
+    "long push",
+    "receive push",
+    "safe push",
+    "chop-down push"
+   ],
+   "situations": [
+    "vs_heavy_backspin",
+    "vs_half_spin",
+    "vs_sidespin",
+    "unreadable_serve",
+    "rally_push"
+   ],
+   "rule_ids": [
+    "BHP-01",
+    "BHP-02",
+    "BHP-03",
+    "BHP-04",
+    "BHP-05",
+    "BHP-06",
+    "BHP-07",
+    "BHP-08",
+    "BHP-09",
+    "BHP-10",
+    "BHP-11",
+    "BHP-12",
+    "BHP-13",
+    "BHP-14",
+    "BHP-15",
+    "BHP-16",
+    "BHP-17",
+    "BHP-18",
+    "BHP-D1",
+    "BHP-D2",
+    "BHP-D3",
+    "BHP-D4",
+    "BHP-D5",
+    "BHP-G1",
+    "BHP-G2",
+    "BHP-G3",
+    "BHP-G4",
+    "BHP-G5",
+    "BHP-G6",
+    "BHP-G7",
+    "BHP-G8",
+    "BHP-G9",
+    "BHP-G10",
+    "BHP-G11"
+   ]
+  },
+  "counter_hit": {
+   "file": "strokes/counter_hit.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "counter",
+    "counter-drive",
+    "hit-through"
+   ],
+   "situations": [
+    "vs_topspin",
+    "close_to_table"
+   ],
+   "rule_ids": [
+    "CH-01",
+    "CH-02",
+    "CH-03",
+    "CH-04",
+    "CH-05",
+    "CH-06",
+    "CH-07",
+    "CH-08",
+    "CH-09",
+    "CH-D1",
+    "CH-G1",
+    "CH-G2",
+    "CH-G3",
+    "CH-G4",
+    "CH-G5",
+    "CH-G6",
+    "CH-G7",
+    "CH-G8"
+   ]
+  },
+  "forehand_block": {
+   "file": "strokes/forehand_block.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "FH block",
+    "forehand passive block",
+    "forehand punch block"
+   ],
+   "situations": [
+    "vs_fast_drive",
+    "vs_spinny_loop",
+    "vs_high_ball"
+   ],
+   "rule_ids": [
+    "FHB-01",
+    "FHB-02",
+    "FHB-03",
+    "FHB-04",
+    "FHB-05",
+    "FHB-D1",
+    "FHB-G1",
+    "FHB-G2",
+    "FHB-G3",
+    "FHB-G4",
+    "FHB-G5",
+    "FHB-G6",
+    "FHB-G7",
+    "FHB-G8"
+   ]
+  },
+  "forehand_drive": {
+   "file": "strokes/forehand_drive.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "FH drive",
+    "forehand counter",
+    "forehand hit",
+    "forehand topspin drive"
+   ],
+   "situations": [
+    "vs_topspin",
+    "vs_block",
+    "warm_up_rally"
+   ],
+   "rule_ids": [
+    "FHD-01",
+    "FHD-02",
+    "FHD-03",
+    "FHD-04",
+    "FHD-05",
+    "FHD-06",
+    "FHD-07",
+    "FHD-08",
+    "FHD-09",
+    "FHD-10",
+    "FHD-11",
+    "FHD-12",
+    "FHD-13",
+    "FHD-14",
+    "FHD-15",
+    "FHD-16",
+    "FHD-17",
+    "FHD-18",
+    "FHD-19",
+    "FHD-20",
+    "FHD-21",
+    "FHD-22",
+    "FHD-D1",
+    "FHD-G1",
+    "FHD-G2",
+    "FHD-G3",
+    "FHD-G4",
+    "FHD-G5",
+    "FHD-G6",
+    "FHD-G7",
+    "FHD-G8",
+    "FHD-G9",
+    "FHD-G10",
+    "FHD-G11",
+    "FHD-G12"
+   ]
+  },
+  "forehand_flick": {
+   "file": "strokes/forehand_flick.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "FH flick",
+    "forehand flip",
+    "short-ball attack"
+   ],
+   "situations": [
+    "vs_short_serve",
+    "vs_short_push"
+   ],
+   "rule_ids": [
+    "FHF-01",
+    "FHF-02",
+    "FHF-03",
+    "FHF-04",
+    "FHF-05",
+    "FHF-06",
+    "FHF-07",
+    "FHF-08",
+    "FHF-09",
+    "FHF-10",
+    "FHF-11",
+    "FHF-D1",
+    "FHF-D2",
+    "FHF-D3",
+    "FHF-G1",
+    "FHF-G2",
+    "FHF-G3",
+    "FHF-G4",
+    "FHF-G5",
+    "FHF-G6",
+    "FHF-G7",
+    "FHF-G8"
+   ]
+  },
+  "forehand_loop": {
+   "file": "strokes/forehand_loop.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "forehand topspin",
+    "FH loop",
+    "counter-loop",
+    "forehand drive-loop",
+    "loop vs topspin",
+    "forehand loop mechanics"
+   ],
+   "situations": [
+    "vs_topspin",
+    "vs_block",
+    "vs_nospin",
+    "fast_ball",
+    "counter_loop"
+   ],
+   "rule_ids": [
+    "FHL-01",
+    "FHL-02",
+    "FHL-03",
+    "FHL-04",
+    "FHL-05",
+    "FHL-06",
+    "FHL-07",
+    "FHL-08",
+    "FHL-09",
+    "FHL-10",
+    "FHL-11",
+    "FHL-12",
+    "FHL-13",
+    "FHL-14",
+    "FHL-15",
+    "FHL-16",
+    "FHL-17",
+    "FHL-18",
+    "FHL-19",
+    "FHL-20",
+    "FHL-21",
+    "FHL-22",
+    "FHL-23",
+    "FHL-24",
+    "FHL-25",
+    "FHL-26",
+    "FHL-27",
+    "FHL-28",
+    "FHL-29",
+    "FHL-30",
+    "FHL-31",
+    "FHL-32",
+    "FHL-33",
+    "FHL-34",
+    "FHL-35",
+    "FHL-36",
+    "FHL-D1",
+    "FHL-D2",
+    "FHL-D3",
+    "FHL-D4",
+    "FHL-D5",
+    "FHL-G1",
+    "FHL-G2",
+    "FHL-G3",
+    "FHL-G4",
+    "FHL-G5",
+    "FHL-G6",
+    "FHL-G7",
+    "FHL-G8",
+    "FHL-G9",
+    "FHL-G10",
+    "FHL-G11",
+    "FHL-G12",
+    "FHL-G13"
+   ]
+  },
+  "forehand_loop_vs_backspin": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "opening loop",
+    "FH opening loop",
+    "loop vs backspin",
+    "loop vs push",
+    "slow spinny loop",
+    "step-around opening"
+   ],
+   "situations": [
+    "vs_backspin",
+    "vs_heavy_backspin",
+    "vs_long_push",
+    "vs_long_serve"
+   ],
+   "rule_ids": [
+    "FLB-01",
+    "FLB-02",
+    "FLB-03",
+    "FLB-04",
+    "FLB-05",
+    "FLB-06",
+    "FLB-07",
+    "FLB-08",
+    "FLB-09",
+    "FLB-10",
+    "FLB-11",
+    "FLB-12",
+    "FLB-13",
+    "FLB-14",
+    "FLB-15",
+    "FLB-16",
+    "FLB-17",
+    "FLB-18",
+    "FLB-19",
+    "FLB-20",
+    "FLB-21",
+    "FLB-22",
+    "FLB-23",
+    "FLB-24",
+    "FLB-25",
+    "FLB-26",
+    "FLB-27",
+    "FLB-28",
+    "FLB-29",
+    "FLB-D1",
+    "FLB-D2",
+    "FLB-D3",
+    "FLB-D4",
+    "FLB-G1",
+    "FLB-G2",
+    "FLB-G3",
+    "FLB-G4",
+    "FLB-G5",
+    "FLB-G6",
+    "FLB-G7",
+    "FLB-G8",
+    "FLB-G9",
+    "FLB-G10"
+   ]
+  },
+  "forehand_push": {
+   "file": "strokes/forehand_push.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "FH push",
+    "forehand short push",
+    "forehand long push",
+    "drop shot"
+   ],
+   "situations": [
+    "vs_backspin",
+    "vs_short_serve",
+    "rally_push"
+   ],
+   "rule_ids": [
+    "FHP-01",
+    "FHP-02",
+    "FHP-03",
+    "FHP-04",
+    "FHP-05",
+    "FHP-06",
+    "FHP-07",
+    "FHP-08",
+    "FHP-D1",
+    "FHP-D2",
+    "FHP-D3",
+    "FHP-G1",
+    "FHP-G2",
+    "FHP-G3",
+    "FHP-G4",
+    "FHP-G5",
+    "FHP-G6",
+    "FHP-G7",
+    "FHP-G8",
+    "FHP-G9"
+   ]
+  },
+  "receive": {
+   "file": "strokes/receive.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "service return",
+    "return of serve",
+    "reading serve",
+    "receive position"
+   ],
+   "situations": [
+    "vs_short_serve",
+    "vs_long_serve",
+    "vs_sidespin_serve",
+    "vs_fast_serve",
+    "fourth_ball"
+   ],
+   "rule_ids": [
+    "RCV-01",
+    "RCV-02",
+    "RCV-03",
+    "RCV-04",
+    "RCV-05",
+    "RCV-06",
+    "RCV-07",
+    "RCV-08",
+    "RCV-09",
+    "RCV-10",
+    "RCV-11",
+    "RCV-12",
+    "RCV-13",
+    "RCV-14",
+    "RCV-15",
+    "RCV-16",
+    "RCV-17",
+    "RCV-18",
+    "RCV-19",
+    "RCV-20",
+    "RCV-21",
+    "RCV-22",
+    "RCV-23",
+    "RCV-24",
+    "RCV-25",
+    "RCV-26",
+    "RCV-27",
+    "RCV-28",
+    "RCV-29",
+    "RCV-30",
+    "RCV-31",
+    "RCV-D1",
+    "RCV-D2",
+    "RCV-D3",
+    "RCV-D4",
+    "RCV-D5",
+    "RCV-D6",
+    "RCV-D7",
+    "RCV-G1",
+    "RCV-G2",
+    "RCV-G3",
+    "RCV-G4",
+    "RCV-G5",
+    "RCV-G6",
+    "RCV-G7",
+    "RCV-G8",
+    "RCV-G9",
+    "RCV-G10",
+    "RCV-G11",
+    "RCV-G12",
+    "RCV-G13",
+    "RCV-G14"
+   ]
+  },
+  "serves": {
+   "file": "strokes/serves.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "serve",
+    "service",
+    "pendulum",
+    "reverse pendulum",
+    "tomahawk",
+    "backhand serve",
+    "short backspin serve",
+    "fast long serve",
+    "serve legality",
+    "toss"
+   ],
+   "situations": [
+    "short_serve",
+    "long_serve",
+    "legality",
+    "third_ball"
+   ],
+   "rule_ids": [
+    "SRV-01",
+    "SRV-02",
+    "SRV-03",
+    "SRV-04",
+    "SRV-05",
+    "SRV-06",
+    "SRV-07",
+    "SRV-08",
+    "SRV-09",
+    "SRV-10",
+    "SRV-11",
+    "SRV-12",
+    "SRV-13",
+    "SRV-14",
+    "SRV-15",
+    "SRV-16",
+    "SRV-17",
+    "SRV-18",
+    "SRV-19",
+    "SRV-20",
+    "SRV-21",
+    "SRV-22",
+    "SRV-23",
+    "SRV-24",
+    "SRV-25",
+    "SRV-26",
+    "SRV-27",
+    "SRV-28",
+    "SRV-29",
+    "SRV-30",
+    "SRV-31",
+    "SRV-32",
+    "SRV-33",
+    "SRV-34",
+    "SRV-35",
+    "SRV-50",
+    "SRV-51",
+    "SRV-52",
+    "SRV-53",
+    "SRV-54",
+    "SRV-55",
+    "SRV-56",
+    "SRV-D1",
+    "SRV-D2",
+    "SRV-D3",
+    "SRV-D4",
+    "SRV-D5",
+    "SRV-D6",
+    "SRV-D7",
+    "SRV-D8",
+    "SRV-G1",
+    "SRV-G2",
+    "SRV-G3",
+    "SRV-G4",
+    "SRV-G5",
+    "SRV-G6",
+    "SRV-G7",
+    "SRV-G8",
+    "SRV-G9",
+    "SRV-G10",
+    "SRV-G11",
+    "SRV-G12",
+    "SRV-G13",
+    "SRV-G14"
+   ]
+  },
+  "smash": {
+   "file": "strokes/smash.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "kill",
+    "put-away",
+    "flat hit",
+    "high-ball attack"
+   ],
+   "situations": [
+    "vs_high_ball",
+    "vs_lob"
+   ],
+   "rule_ids": [
+    "SM-01",
+    "SM-02",
+    "SM-03",
+    "SM-04",
+    "SM-05",
+    "SM-06",
+    "SM-07",
+    "SM-08",
+    "SM-D1",
+    "SM-D2",
+    "SM-G1",
+    "SM-G2",
+    "SM-G3",
+    "SM-G4",
+    "SM-G5",
+    "SM-G6",
+    "SM-G7",
+    "SM-G8"
+   ]
+  },
+  "tactics": {
+   "file": "strokes/tactics.md",
+   "status": "v1.0 (synthesis)",
+   "aliases": [
+    "strategy",
+    "placement",
+    "third ball",
+    "fourth ball",
+    "game plan",
+    "patterns"
+   ],
+   "situations": [
+    "serve_and_third_ball",
+    "receive_and_fourth_ball",
+    "rally",
+    "vs_style",
+    "score_situation"
+   ],
+   "rule_ids": [
+    "TAC-01",
+    "TAC-02",
+    "TAC-03",
+    "TAC-04",
+    "TAC-05",
+    "TAC-06",
+    "TAC-07",
+    "TAC-08",
+    "TAC-09",
+    "TAC-10",
+    "TAC-11",
+    "TAC-12",
+    "TAC-13",
+    "TAC-14",
+    "TAC-15",
+    "TAC-16",
+    "TAC-17",
+    "TAC-18",
+    "TAC-19",
+    "TAC-20",
+    "TAC-21",
+    "TAC-22",
+    "TAC-23",
+    "TAC-24",
+    "TAC-25",
+    "TAC-26",
+    "TAC-27",
+    "TAC-28",
+    "TAC-29",
+    "TAC-30",
+    "TAC-31",
+    "TAC-32",
+    "TAC-33",
+    "TAC-D1",
+    "TAC-D2",
+    "TAC-D3",
+    "TAC-D4",
+    "TAC-D5",
+    "TAC-D6",
+    "TAC-D7",
+    "TAC-D8",
+    "TAC-D9",
+    "TAC-G1",
+    "TAC-G2",
+    "TAC-G3",
+    "TAC-G4",
+    "TAC-G5",
+    "TAC-G6",
+    "TAC-G7",
+    "TAC-G8",
+    "TAC-G9",
+    "TAC-G10",
+    "TAC-G11",
+    "TAC-G12",
+    "TAC-G13"
+   ]
+  }
+ },
+ "rules": {
+  "BHB-01": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Racket not in front: late preparation and contact beside or behind the body [both wings]",
+   "kind": "fault"
+  },
+  "BHB-02": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Backswing or enlarged swing on the block [both wings]",
+   "kind": "fault"
+  },
+  "BHB-03": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Over-hitting the block: arm thrust, long extension or busy hands [both wings]",
+   "kind": "fault"
+  },
+  "BHB-04": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Face angle not matched to the incoming ball [both wings]",
+   "kind": "fault"
+  },
+  "BHB-05": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Racket path rises or stays level against a heavy loop (no press-down) [both wings]",
+   "kind": "fault"
+  },
+  "BHB-06": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Racket held too low before the ball arrives [both wings]",
+   "kind": "fault"
+  },
+  "BHB-07": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Reaching with the arm instead of moving the feet [both wings]",
+   "kind": "fault"
+  },
+  "BHB-08": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Loose or active wrist: the racket gives way or flicks on the block [both wings]",
+   "kind": "fault"
+  },
+  "BHB-09": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "High ball blocked late from too far back, or racket waiting back then pushing",
+   "kind": "fault"
+  },
+  "BHB-10": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Angle not adjusted on wide, jammed or hooked balls (placement errors)",
+   "kind": "fault"
+  },
+  "BHB-11": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "High, stiff or tense stance while blocking [both wings]",
+   "kind": "fault"
+  },
+  "BHB-12": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Backing away: weight going back or drifting from the table under pace [both wings]",
+   "kind": "fault"
+  },
+  "BHB-13": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Punch block played like a drive",
+   "kind": "fault"
+  },
+  "BHB-14": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Passive blocking pattern: no transition, no change of pace or placement [both wings]",
+   "kind": "fault"
+  },
+  "BHB-15": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Standing too close against smashes, roll smashes and short-pips hits [both wings]",
+   "kind": "fault"
+  },
+  "BHB-16": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Wrist strongly cocked in the backhand block (health note)",
+   "kind": "fault"
+  },
+  "BHB-D1": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "How active the arm is",
+   "kind": "disputed"
+  },
+  "BHB-D2": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Block timing against a heavy loop",
+   "kind": "disputed"
+  },
+  "BHB-D3": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Arm structure: tip direction and elbow height",
+   "kind": "disputed"
+  },
+  "BHB-D4": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "How far the arm reaches forward",
+   "kind": "disputed"
+  },
+  "BHB-G1": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Racket set in front, over or inside the end line, at or above table height, before the ball arrives",
+   "kind": "good_form"
+  },
+  "BHB-G2": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "No backswing; short forward movement; finish stops in front over the table",
+   "kind": "good_form"
+  },
+  "BHB-G3": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Face matched to the ball (closed over the top against spin, less closed against speed, open against dead balls), shown by good outcomes on all three",
+   "kind": "good_form"
+  },
+  "BHB-G4": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Path forward against speed, forward and down against heavy spin; never upward against a topspin loop",
+   "kind": "good_form"
+  },
+  "BHB-G5": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Firm hand and set wrist; arm and racket move as one unit; no flick after contact",
+   "kind": "good_form"
+  },
+  "BHB-G6": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Low, knees bent, weight forward, on the toes; feet move between blocks",
+   "kind": "good_form"
+  },
+  "BHB-G7": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Deliberate placement: wide cup, down the line against a hook, change of direction with borrowed pace",
+   "kind": "good_form"
+  },
+  "BHB-G8": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Transition: punch or counter on slow or high loops from the same posture, then back to the block",
+   "kind": "good_form"
+  },
+  "BHB-G9": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Against a smash: a step back, racket high in front of the face, short block",
+   "kind": "good_form"
+  },
+  "BHB-G10": {
+   "file": "strokes/backhand_block.md",
+   "stroke": "backhand_block",
+   "title": "Free hand relaxed in front near the racket",
+   "kind": "good_form"
+  },
+  "BHD-01": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Racket pulled into the body: no space between racket and body",
+   "kind": "fault"
+  },
+  "BHD-02": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Feet don't bring the ball into the hitting zone (reaching sideways, jammed on the middle ball)",
+   "kind": "fault"
+  },
+  "BHD-03": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Reaching forward: contact far in front with the arm nearly straight",
+   "kind": "fault"
+  },
+  "BHD-04": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Uncontrolled wrist: flicking, breaking or collapsing; face changes mid-stroke",
+   "kind": "fault"
+  },
+  "BHD-05": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Swing path not \"forward, then outward\"",
+   "kind": "fault"
+  },
+  "BHD-06": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Elbow not a stable pivot: elbow pumps back and forth, or the whole arm moves as one",
+   "kind": "fault"
+  },
+  "BHD-07": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Elbow position on the drive: raised and flared, or tucked into the ribs",
+   "kind": "fault"
+  },
+  "BHD-08": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Swing made bigger to make the ball faster",
+   "kind": "fault"
+  },
+  "BHD-09": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Follow-through too high, too long or over-extended",
+   "kind": "fault"
+  },
+  "BHD-10": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Racket height not matched to the ball: lifting from below, or chopping down from above",
+   "kind": "fault"
+  },
+  "BHD-11": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Face not matched to the incoming ball",
+   "kind": "fault"
+  },
+  "BHD-12": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Brush and hit mixed: brushed, sluggish drive, or thin brush with no forward drive",
+   "kind": "fault"
+  },
+  "BHD-13": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Late backswing: take-back starts at the bounce",
+   "kind": "fault"
+  },
+  "BHD-14": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Contact timing not matched to the ball",
+   "kind": "fault"
+  },
+  "BHD-15": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "No recovery between drives",
+   "kind": "fault"
+  },
+  "BHD-16": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Rally distance not kept: too close, drifting back or drifting wide",
+   "kind": "fault"
+  },
+  "BHD-17": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Standing tall: high centre of gravity, forearm and tip pointing down",
+   "kind": "fault"
+  },
+  "BHD-18": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Body works against the stroke: shoulder or waist turn, bobbing, swaying, or a static trunk",
+   "kind": "fault"
+  },
+  "BHD-19": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Tension: stiff arm and grip, no relax-then-explode",
+   "kind": "fault"
+  },
+  "BHD-20": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Wrong stroke for the ball: flat drive on backspin or low-spin balls, or a passive soft drive",
+   "kind": "fault"
+  },
+  "BHD-21": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Punch technique faults (punch variant)",
+   "kind": "fault"
+  },
+  "BHD-D1": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Wrist use on the drive",
+   "kind": "disputed"
+  },
+  "BHD-D2": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "What powers the drive",
+   "kind": "disputed"
+  },
+  "BHD-D3": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Wrist angle held through the stroke",
+   "kind": "disputed"
+  },
+  "BHD-G1": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Low C-posture: knees bent, trunk forward, shoulders rounded in",
+   "kind": "good_form"
+  },
+  "BHD-G2": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Racket a forearm's length in front of the navel before the stroke, forearm about level, tip to the backhand side",
+   "kind": "good_form"
+  },
+  "BHD-G3": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Elbow down in front of the trunk with a small gap to the ribs; stays as the pivot",
+   "kind": "good_form"
+  },
+  "BHD-G4": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Backswing set by the time the ball crosses the net",
+   "kind": "good_form"
+  },
+  "BHD-G5": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Contact in front of the body (triangle apex / edge of the circle), elbow and wrist still bent",
+   "kind": "good_form"
+  },
+  "BHD-G6": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Forward first, then the forearm rotates out to the front-right; down the line without rotation",
+   "kind": "good_form"
+  },
+  "BHD-G7": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Wrist angle unchanged through the stroke; face stable",
+   "kind": "good_form"
+  },
+  "BHD-G8": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Face vertical to slightly closed, more closed against more topspin",
+   "kind": "good_form"
+  },
+  "BHD-G9": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Finish front-right at chest to right-shoulder height with a clear stop",
+   "kind": "good_form"
+  },
+  "BHD-G10": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Racket returns to the same start point after every drive",
+   "kind": "good_form"
+  },
+  "BHD-G11": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Feet move so the ball comes to the same hitting zone; one step for the middle ball",
+   "kind": "good_form"
+  },
+  "BHD-G12": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Stroke size kept compact; faster, not bigger, for more speed",
+   "kind": "good_form"
+  },
+  "BHD-G13": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Relaxed backswing, firm at contact",
+   "kind": "good_form"
+  },
+  "BHD-G14": {
+   "file": "strokes/backhand_drive.md",
+   "stroke": "backhand_drive",
+   "title": "Punch: elbow down, racket upright, short straight push, early stop",
+   "kind": "good_form"
+  },
+  "BHF-01": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "No wrist loading before the banana flick: tip not dropped, wrist not curled in",
+   "kind": "fault"
+  },
+  "BHF-02": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Push set-up for a banana flick: elbow low, hand in front of the elbow",
+   "kind": "fault"
+  },
+  "BHF-03": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Elbow not a stable pivot during the brush",
+   "kind": "fault"
+  },
+  "BHF-04": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Push-shaped flick: straight forward through the back of the ball, no wrist or tip rotation",
+   "kind": "fault"
+  },
+  "BHF-05": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Straight-up lift: racket path bottom-to-top with no outward arc",
+   "kind": "fault"
+  },
+  "BHF-06": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Not in to the ball: push stance, upright trunk, too far away",
+   "kind": "fault"
+  },
+  "BHF-07": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Rushed timing: swinging while still stepping in, or contact straight off the bounce",
+   "kind": "fault"
+  },
+  "BHF-08": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Arm-sized swing over the table",
+   "kind": "fault"
+  },
+  "BHF-09": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Wrist control: stiff, or loose and rolling at contact and at the brake",
+   "kind": "fault"
+  },
+  "BHF-10": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Friction not matched to the ball: thin brush on backspin, brushing a topspin ball, or brush and drive in the wrong order",
+   "kind": "fault"
+  },
+  "BHF-11": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Open face or lift against side-topspin and topspin short balls",
+   "kind": "fault"
+  },
+  "BHF-12": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Follow-through not fitted to the target: too long on straight and half-long flicks, or no push-through",
+   "kind": "fault"
+  },
+  "BHF-13": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Placement only cross-court: face aimed diagonally, straight flick hit on the back of the ball",
+   "kind": "fault"
+  },
+  "BHF-14": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Wrong depth for the banana flick: a long ball flicked, or a half-long ball played like a short one",
+   "kind": "fault"
+  },
+  "BHF-15": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Pulling back after the flick",
+   "kind": "fault"
+  },
+  "BHF-D1": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Should an intermediate use the banana flick (chiquita) as a regular receive?",
+   "kind": "disputed"
+  },
+  "BHF-D2": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Face angle against heavy short backspin",
+   "kind": "disputed"
+  },
+  "BHF-D3": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "How active the wrist is at contact",
+   "kind": "disputed"
+  },
+  "BHF-G1": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Right foot deep under the table, right shoulder leads, trunk low over the table at contact",
+   "kind": "good_form"
+  },
+  "BHF-G2": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Banana set-up: elbow up and in front of the hand, wrist curled in, tip down toward the body",
+   "kind": "good_form"
+  },
+  "BHF-G3": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Body and racket set before the forward swing starts (no swinging while still travelling)",
+   "kind": "good_form"
+  },
+  "BHF-G4": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Racket head arcs out to the side: tip from down or sideways to up; elbow height steady",
+   "kind": "good_form"
+  },
+  "BHF-G5": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Finish fits the spin and target: held out at chest height vs backspin, pressed forward-down vs topspin; stop at 12 / 1 / 2 o'clock for line / middle / cross",
+   "kind": "good_form"
+  },
+  "BHF-G6": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Compact on short balls (about a third of a full backhand), bigger as the ball gets longer",
+   "kind": "good_form"
+  },
+  "BHF-G7": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "Same preparation for every direction; body and face turned to the target corner",
+   "kind": "good_form"
+  },
+  "BHF-G8": {
+   "file": "strokes/backhand_flick.md",
+   "stroke": "backhand_flick",
+   "title": "After the flick: right leg stays forward, racket in front, ready for a fast follow-up",
+   "kind": "good_form"
+  },
+  "BHL-01": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Lift instead of loop against backspin",
+   "kind": "fault"
+  },
+  "BHL-02": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Tense, locked arm and wrist: no whip",
+   "kind": "fault"
+  },
+  "BHL-03": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Reaching: contact far in front with the arm (nearly) straight",
+   "kind": "fault"
+  },
+  "BHL-04": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Contact timing not matched to the ball",
+   "kind": "fault"
+  },
+  "BHL-05": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Standing tall against backspin: legs straight, racket not below the ball",
+   "kind": "fault"
+  },
+  "BHL-06": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Elbow not a stable pivot",
+   "kind": "fault"
+  },
+  "BHL-07": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Racket tip not dropped / wrist not cocked before the stroke",
+   "kind": "fault"
+  },
+  "BHL-08": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Big backswing or swing against a fast ball or close to the table",
+   "kind": "fault"
+  },
+  "BHL-09": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Jammed: no space between body and ball",
+   "kind": "fault"
+  },
+  "BHL-10": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Finish cut short: no outward rotation, stroke stops or decelerates",
+   "kind": "fault"
+  },
+  "BHL-11": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Linear swing: straight push or punch with no racket-head rotation or arc",
+   "kind": "fault"
+  },
+  "BHL-12": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Drive arm shape used for the loop (elbow down, hand above the elbow)",
+   "kind": "fault"
+  },
+  "BHL-13": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Centred backswing: no outer arc against backspin",
+   "kind": "fault"
+  },
+  "BHL-14": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Elbow pinned to the body or flared sideways",
+   "kind": "fault"
+  },
+  "BHL-15": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Same stroke for every ball: lift and face not adjusted to the spin",
+   "kind": "fault"
+  },
+  "BHL-16": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Uncontrolled wrist: flapping, collapsing or changing the face through contact",
+   "kind": "fault"
+  },
+  "BHL-17": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Open face against topspin (drive contact on a rip)",
+   "kind": "fault"
+  },
+  "BHL-18": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Leaning back or moving back during the stroke",
+   "kind": "fault"
+  },
+  "BHL-19": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Ball not brought into the hitting zone with the feet",
+   "kind": "fault"
+  },
+  "BHL-20": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Backswing timing: started late, or parked early with a dead pause",
+   "kind": "fault"
+  },
+  "BHL-21": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Racket height not matched to the incoming ball",
+   "kind": "fault"
+  },
+  "BHL-22": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Lowering the racket with the arm instead of the legs",
+   "kind": "fault"
+  },
+  "BHL-23": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Body works against the stroke (sinks while lifting, bobs, reverse bow, or stays still)",
+   "kind": "fault"
+  },
+  "BHL-24": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Sideways wipe or thin brush with no forward drive",
+   "kind": "fault"
+  },
+  "BHL-25": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Follow-through not braked (ball long)",
+   "kind": "fault"
+  },
+  "BHL-26": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Forcing power at the expense of spin",
+   "kind": "fault"
+  },
+  "BHL-27": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Down-the-line loop forced with the arm",
+   "kind": "fault"
+  },
+  "BHL-28": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Free hand inactive or drifting back",
+   "kind": "fault"
+  },
+  "BHL-D1": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Wrist after the brush: whip or firm",
+   "kind": "disputed"
+  },
+  "BHL-D2": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Elbow height",
+   "kind": "disputed"
+  },
+  "BHL-D3": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Contact timing against backspin with time",
+   "kind": "disputed"
+  },
+  "BHL-D4": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Racket start height against backspin",
+   "kind": "disputed"
+  },
+  "BHL-D5": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Face angle against backspin (backswing and contact)",
+   "kind": "disputed"
+  },
+  "BHL-D6": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Stance: which foot forward, which leg carries the weight",
+   "kind": "disputed"
+  },
+  "BHL-G1": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Against backspin: knees bent, racket starts below the ball",
+   "kind": "good_form"
+  },
+  "BHL-G2": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Wrist cocked back, tip dropped (down against backspin, down-inward on rips) before the forward swing",
+   "kind": "good_form"
+  },
+  "BHL-G3": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Elbow in front of the trunk with a gap; stays as the pivot through contact",
+   "kind": "good_form"
+  },
+  "BHL-G4": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Contact in front of the stomach, slightly left of centre, arm not fully extended",
+   "kind": "good_form"
+  },
+  "BHL-G5": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Face not open at contact; brush, then forward drive (up and forward against backspin, over the ball against topspin)",
+   "kind": "good_form"
+  },
+  "BHL-G6": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Relaxed arm and grip; racket visibly accelerates at contact",
+   "kind": "good_form"
+  },
+  "BHL-G7": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Full finish forward-up and to the right, tip up, elbow still slightly bent",
+   "kind": "good_form"
+  },
+  "BHL-G8": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Stroke size matched to the incoming pace: compact against fast, bigger against slow",
+   "kind": "good_form"
+  },
+  "BHL-G9": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Weight goes forward into the shot; no lean back",
+   "kind": "good_form"
+  },
+  "BHL-G10": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Feet bring the ball into the hitting zone; right foot steps in for middle and short balls",
+   "kind": "good_form"
+  },
+  "BHL-G11": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Against topspin: hand higher, face closed over the ball, compact",
+   "kind": "good_form"
+  },
+  "BHL-G12": {
+   "file": "strokes/backhand_loop.md",
+   "stroke": "backhand_loop",
+   "title": "Free hand relaxed in front",
+   "kind": "good_form"
+  },
+  "BHP-01": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Racket below the ball on a light, half-spin or no-spin ball: push pops up [both wings]",
+   "kind": "fault"
+  },
+  "BHP-02": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Open-face scoop: face very open and the racket comes up under the bottom of the ball [both wings]",
+   "kind": "fault"
+  },
+  "BHP-03": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Heavy backspin met with a too-upright face or a straight-down chop: no forward part, push nets [both wings]",
+   "kind": "fault"
+  },
+  "BHP-04": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Push stopped at contact: bump, brake or passive poke [both wings]",
+   "kind": "fault"
+  },
+  "BHP-05": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Arm shove: upper arm or whole arm drives the push, racket tip passive, ball long [both wings]",
+   "kind": "fault"
+  },
+  "BHP-06": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Loose or wobbling wrist; wrist steering the push on its own [both wings]",
+   "kind": "fault"
+  },
+  "BHP-07": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "No friction: passive touch, slow drawn-out brush or a hacking chop; push floats or sits up [both wings]",
+   "kind": "fault"
+  },
+  "BHP-08": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Racket far from the ball: big backswing or second backswing on a short ball [both wings]",
+   "kind": "fault"
+  },
+  "BHP-09": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Acceleration mistimed: speed spent before contact, or a sudden burst against heavy spin [both wings]",
+   "kind": "fault"
+  },
+  "BHP-10": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Follow-through not matched to the push: runs on after a short or light-spin push [both wings]",
+   "kind": "fault"
+  },
+  "BHP-11": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Pushing straight through the back of a sidespin, half-spin or unread ball [both wings]",
+   "kind": "fault"
+  },
+  "BHP-12": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Contact timing not matched to the push type [both wings]",
+   "kind": "fault"
+  },
+  "BHP-13": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Long push that is neither fast nor heavy: wrong contact for the chosen long push [both wings]",
+   "kind": "fault"
+  },
+  "BHP-14": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "One push for every ball: no adjustment of height, face or pace to the spin (pattern) [both wings]",
+   "kind": "fault"
+  },
+  "BHP-15": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Push outcome too high or too long (outcome count) [both wings]",
+   "kind": "fault"
+  },
+  "BHP-16": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Rally pushing: same push every time, plain placement, or a readable float push [both wings]",
+   "kind": "fault"
+  },
+  "BHP-17": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Hand tension at contact: clenched, squeezed or gone soft [both wings]",
+   "kind": "fault"
+  },
+  "BHP-18": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Backhand sideways, sidespin and down-the-line push: frame or force direction wrong",
+   "kind": "fault"
+  },
+  "BHP-D1": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "What drives the push: finger/wrist snap or forearm/body with a quiet wrist",
+   "kind": "disputed"
+  },
+  "BHP-D2": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Against very heavy backspin: guide it, or brush it",
+   "kind": "disputed"
+  },
+  "BHP-D3": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Default contact phase for a routine push (not a short touch or fast push)",
+   "kind": "disputed"
+  },
+  "BHP-D4": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Default face angle on an ordinary backspin push",
+   "kind": "disputed"
+  },
+  "BHP-D5": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Light or half-spin short ball: chop down from above, or rub sideways",
+   "kind": "disputed"
+  },
+  "BHP-G1": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Racket height set for the spin: above the ball on light spin, level on heavy; pushes stay low",
+   "kind": "good_form"
+  },
+  "BHP-G2": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Racket already near the ball, small or no backswing on short balls",
+   "kind": "good_form"
+  },
+  "BHP-G3": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Short, concentrated brush; the ball checks or skids after its bounce",
+   "kind": "good_form"
+  },
+  "BHP-G4": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Forward component every time; the racket keeps moving through contact on heavy backspin and long pushes",
+   "kind": "good_form"
+  },
+  "BHP-G5": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Braked, short finish on short and light-spin pushes",
+   "kind": "good_form"
+  },
+  "BHP-G6": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Wrist quiet and in line with the forearm; no wobbling face",
+   "kind": "good_form"
+  },
+  "BHP-G7": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Fast push: racket at the ball, taken early, short redirecting stroke, ball fast and low",
+   "kind": "good_form"
+  },
+  "BHP-G8": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Long push lands deep and low; finish low toward the target",
+   "kind": "good_form"
+  },
+  "BHP-G9": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Short pushes bounce twice or skim the net",
+   "kind": "good_form"
+  },
+  "BHP-G10": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Pushes varied in spin, length and placement in push rallies",
+   "kind": "good_form"
+  },
+  "BHP-G11": {
+   "file": "strokes/backhand_push.md",
+   "stroke": "backhand_push",
+   "title": "Unread serve: slow, even \"safe\" push toward the middle, face opening slightly through contact",
+   "kind": "good_form"
+  },
+  "CH-01": {
+   "file": "strokes/counter_hit.md",
+   "stroke": "counter_hit",
+   "title": "Swing too big or too hard for a counter [both wings]",
+   "kind": "fault"
+  },
+  "CH-02": {
+   "file": "strokes/counter_hit.md",
+   "stroke": "counter_hit",
+   "title": "Face not closed, or changed during the stroke",
+   "kind": "fault"
+  },
+  "CH-03": {
+   "file": "strokes/counter_hit.md",
+   "stroke": "counter_hit",
+   "title": "Rushing: accelerating early or stepping in to meet the ball [both wings]",
+   "kind": "fault"
+  },
+  "CH-04": {
+   "file": "strokes/counter_hit.md",
+   "stroke": "counter_hit",
+   "title": "Reaching: contact far from the body",
+   "kind": "fault"
+  },
+  "CH-05": {
+   "file": "strokes/counter_hit.md",
+   "stroke": "counter_hit",
+   "title": "Position: wrong distance, or a rotated stance pre-set with no time",
+   "kind": "fault"
+  },
+  "CH-06": {
+   "file": "strokes/counter_hit.md",
+   "stroke": "counter_hit",
+   "title": "Slow wing switch: bat drops or the whole arm swings round [both wings]",
+   "kind": "fault"
+  },
+  "CH-07": {
+   "file": "strokes/counter_hit.md",
+   "stroke": "counter_hit",
+   "title": "Tension against faster balls [both wings]",
+   "kind": "fault"
+  },
+  "CH-08": {
+   "file": "strokes/counter_hit.md",
+   "stroke": "counter_hit",
+   "title": "Loop or drive path instead of the counter path",
+   "kind": "fault"
+  },
+  "CH-09": {
+   "file": "strokes/counter_hit.md",
+   "stroke": "counter_hit",
+   "title": "Upper arm drives the stroke; forearm not used on its own [both wings]",
+   "kind": "fault"
+  },
+  "CH-D1": {
+   "file": "strokes/counter_hit.md",
+   "stroke": "counter_hit",
+   "title": "Left-foot step toward the table during a forehand counter",
+   "kind": "disputed"
+  },
+  "CH-G1": {
+   "file": "strokes/counter_hit.md",
+   "stroke": "counter_hit",
+   "title": "Racket in front, minimal backswing, elbow in front of the trunk; block-like compactness",
+   "kind": "good_form"
+  },
+  "CH-G2": {
+   "file": "strokes/counter_hit.md",
+   "stroke": "counter_hit",
+   "title": "Contact close to the body, slightly in front and to the side, same distance each time",
+   "kind": "good_form"
+  },
+  "CH-G3": {
+   "file": "strokes/counter_hit.md",
+   "stroke": "counter_hit",
+   "title": "Closed, stable face covering the ball; no hand changes on fast balls",
+   "kind": "good_form"
+  },
+  "CH-G4": {
+   "file": "strokes/counter_hit.md",
+   "stroke": "counter_hit",
+   "title": "Forward path driven by the forearm, reusing the incoming pace",
+   "kind": "good_form"
+  },
+  "CH-G5": {
+   "file": "strokes/counter_hit.md",
+   "stroke": "counter_hit",
+   "title": "Short finish at about face height; inward close against high loops",
+   "kind": "good_form"
+  },
+  "CH-G6": {
+   "file": "strokes/counter_hit.md",
+   "stroke": "counter_hit",
+   "title": "Approaches slowly, waits for the ball, accelerates late",
+   "kind": "good_form"
+  },
+  "CH-G7": {
+   "file": "strokes/counter_hit.md",
+   "stroke": "counter_hit",
+   "title": "About an arm's length from the table, neutral feet",
+   "kind": "good_form"
+  },
+  "CH-G8": {
+   "file": "strokes/counter_hit.md",
+   "stroke": "counter_hit",
+   "title": "Relaxed; recovers at once, bat above the table, switches wings by turning the face",
+   "kind": "good_form"
+  },
+  "FHB-01": {
+   "file": "strokes/forehand_block.md",
+   "stroke": "forehand_block",
+   "title": "Forehand block taken in the drive or loop zone (contact beside or behind the right hip)",
+   "kind": "fault"
+  },
+  "FHB-02": {
+   "file": "strokes/forehand_block.md",
+   "stroke": "forehand_block",
+   "title": "Drive backswing on the forehand block",
+   "kind": "fault"
+  },
+  "FHB-03": {
+   "file": "strokes/forehand_block.md",
+   "stroke": "forehand_block",
+   "title": "Racket dropped low, then an upward drive path on the forehand block",
+   "kind": "fault"
+  },
+  "FHB-04": {
+   "file": "strokes/forehand_block.md",
+   "stroke": "forehand_block",
+   "title": "Upper arm pushes, or the arm opens away from the body, on the forehand block",
+   "kind": "fault"
+  },
+  "FHB-05": {
+   "file": "strokes/forehand_block.md",
+   "stroke": "forehand_block",
+   "title": "Fast switch to the forehand: racket out to the side, face vertical or open, backing away",
+   "kind": "fault"
+  },
+  "FHB-D1": {
+   "file": "strokes/forehand_block.md",
+   "stroke": "forehand_block",
+   "title": "Forehand-side attack: block or counter-loop?",
+   "kind": "disputed"
+  },
+  "FHB-G1": {
+   "file": "strokes/forehand_block.md",
+   "stroke": "forehand_block",
+   "title": "Racket held high in front (mid-point of the forehand stroke, hand above the table) before the opponent strikes",
+   "kind": "good_form"
+  },
+  "FHB-G2": {
+   "file": "strokes/forehand_block.md",
+   "stroke": "forehand_block",
+   "title": "No backswing; racket goes straight to a contact point in front and to the right",
+   "kind": "good_form"
+  },
+  "FHB-G3": {
+   "file": "strokes/forehand_block.md",
+   "stroke": "forehand_block",
+   "title": "Upper arm near the trunk; forearm forward (speed) or forward and down (spin); never upward",
+   "kind": "good_form"
+  },
+  "FHB-G4": {
+   "file": "strokes/forehand_block.md",
+   "stroke": "forehand_block",
+   "title": "Face closed against heavy topspin, shown by low blocks that land",
+   "kind": "good_form"
+  },
+  "FHB-G5": {
+   "file": "strokes/forehand_block.md",
+   "stroke": "forehand_block",
+   "title": "On a switch, face closed and racket on the forehand side as the foot lands",
+   "kind": "good_form"
+  },
+  "FHB-G6": {
+   "file": "strokes/forehand_block.md",
+   "stroke": "forehand_block",
+   "title": "Arm retracted fast; racket back to the high ready point",
+   "kind": "good_form"
+  },
+  "FHB-G7": {
+   "file": "strokes/forehand_block.md",
+   "stroke": "forehand_block",
+   "title": "Feet keep moving between forehand and backhand blocks",
+   "kind": "good_form"
+  },
+  "FHB-G8": {
+   "file": "strokes/forehand_block.md",
+   "stroke": "forehand_block",
+   "title": "Short spin block that brings a deep opponent in",
+   "kind": "good_form"
+  },
+  "FHD-01": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Arm-only drive: the body does not drive the arm",
+   "kind": "fault"
+  },
+  "FHD-02": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Pulling arm: racket and elbow pulled back behind the body",
+   "kind": "fault"
+  },
+  "FHD-03": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Drive turned into a brush: forearm dropped, racket starts below the ball",
+   "kind": "fault"
+  },
+  "FHD-04": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "No forward phase: the force goes up, or the arm folds or retracts at contact",
+   "kind": "fault"
+  },
+  "FHD-05": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Rigid arm: upper arm and forearm swing as one stick",
+   "kind": "fault"
+  },
+  "FHD-06": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Even-paced or tense swing: no burst at contact",
+   "kind": "fault"
+  },
+  "FHD-07": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Joints not braced: elbow and shoulder move with the forearm",
+   "kind": "fault"
+  },
+  "FHD-08": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Raised elbow and shrugged shoulder (\"chicken wing\"); elbow tip turned back",
+   "kind": "fault"
+  },
+  "FHD-09": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Upper arm not braked: finish over the head or across to the left shoulder",
+   "kind": "fault"
+  },
+  "FHD-10": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Cramped arm: forearm not opened, elbow tucked, no space before contact",
+   "kind": "fault"
+  },
+  "FHD-11": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Face angle not matched to power and spin",
+   "kind": "fault"
+  },
+  "FHD-12": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Wrist not locked: wobble, flick, droop or cocked tip",
+   "kind": "fault"
+  },
+  "FHD-13": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Swing too big for the ball, the distance or the movement",
+   "kind": "fault"
+  },
+  "FHD-14": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Push drive: straight-line push with no forearm close, or a front-to-back path",
+   "kind": "fault"
+  },
+  "FHD-15": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Backswing height not matched to the ball",
+   "kind": "fault"
+  },
+  "FHD-16": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Timing: swing started too early, or the ball allowed to arrive",
+   "kind": "fault"
+  },
+  "FHD-17": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Contact point: on top of the body, beside it, or reached for with the hand",
+   "kind": "fault"
+  },
+  "FHD-18": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Wrong distance: too close to the table or the ball, or not stepping in",
+   "kind": "fault"
+  },
+  "FHD-19": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Upright or rising: high centre of gravity, standing up or bobbing through the drive",
+   "kind": "fault"
+  },
+  "FHD-20": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Weight transfer wrong: legs stuck, or a sideways sway",
+   "kind": "fault"
+  },
+  "FHD-21": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Backhand-to-forehand switch: whole arm swung round, shoulder not opened",
+   "kind": "fault"
+  },
+  "FHD-22": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Half-high backspin ball hit wrongly: chopping down, face too closed, backswing or lifting elbow",
+   "kind": "fault"
+  },
+  "FHD-D1": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "How much topspin the rally forehand should carry (flat drive vs topspin)",
+   "kind": "disputed"
+  },
+  "FHD-G1": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Low, wide base, knees bent, left foot slightly ahead, about a forearm from the table",
+   "kind": "good_form"
+  },
+  "FHD-G2": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Body-led take-back: trunk turned about 45°, weight on the right leg, hand stays in front and stops at the side of the hip",
+   "kind": "good_form"
+  },
+  "FHD-G3": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Arm frame: upper arm down, elbow tip down a hand's width from the waist, forearm level, tip pointing sideways, wrist in line",
+   "kind": "good_form"
+  },
+  "FHD-G4": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Racket at the ball's height at the start of the forward swing, contact from behind on the upper-middle",
+   "kind": "good_form"
+  },
+  "FHD-G5": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Forward first, then a short forearm close up and inward",
+   "kind": "good_form"
+  },
+  "FHD-G6": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Relaxed approach and a visible burst at contact; same stroke shape for soft and hard balls",
+   "kind": "good_form"
+  },
+  "FHD-G7": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Upper arm stops in front-right at about chest height; braked finish in front of the face; elbow below the hand",
+   "kind": "good_form"
+  },
+  "FHD-G8": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Face closed in proportion to power and topspin, held through contact",
+   "kind": "good_form"
+  },
+  "FHD-G9": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Contact at the top of the bounce, in front and right of the turned body",
+   "kind": "good_form"
+  },
+  "FHD-G10": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Stroke size matched to the ball: compact and pace-borrowing close in or when moving, bigger only on slow balls in position",
+   "kind": "good_form"
+  },
+  "FHD-G11": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Small back-to-front weight shift with the right heel lifting; level shoulders, no bobbing",
+   "kind": "good_form"
+  },
+  "FHD-G12": {
+   "file": "strokes/forehand_drive.md",
+   "stroke": "forehand_drive",
+   "title": "Quick recovery to the front; on a switch, the racket face turns over in front of the chest",
+   "kind": "good_form"
+  },
+  "FHF-01": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "Face and path not matched to the incoming spin",
+   "kind": "fault"
+  },
+  "FHF-02": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "Drive-sized swing or big pull-back over the table",
+   "kind": "fault"
+  },
+  "FHF-03": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "Arm lifts instead of going forward: raised elbow, vertical forearm, upward path",
+   "kind": "fault"
+  },
+  "FHF-04": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "Rushing: contact before the top of the bounce, reaching anxiously",
+   "kind": "fault"
+  },
+  "FHF-05": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "No space before the ball: cramped, tucked arm",
+   "kind": "fault"
+  },
+  "FHF-06": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "Reaching from too far: feet back, arm straight",
+   "kind": "fault"
+  },
+  "FHF-07": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "Wrist tension wrong: stiff whole-arm flick, or a floppy wrist at contact",
+   "kind": "fault"
+  },
+  "FHF-08": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "Powerless flick: grazing the ball, or stopping at contact",
+   "kind": "fault"
+  },
+  "FHF-09": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "Push flick played with a moving wrist, a forearm snap or a diagonal forearm",
+   "kind": "fault"
+  },
+  "FHF-10": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "Placement not set: face and tip not aimed, or the angle changes in the stroke",
+   "kind": "fault"
+  },
+  "FHF-11": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "Staying in at the net after the flick",
+   "kind": "fault"
+  },
+  "FHF-D1": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "Flicking short (heavy) backspin with the forehand",
+   "kind": "disputed"
+  },
+  "FHF-D2": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "How late the flick can be taken",
+   "kind": "disputed"
+  },
+  "FHF-D3": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "Step-in and stroke: separate or together",
+   "kind": "disputed"
+  },
+  "FHF-G1": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "Right foot steps in low, racket at table height in front, body over the table before contact",
+   "kind": "good_form"
+  },
+  "FHF-G2": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "Elbow down, forearm level and opened out to the side; small space before the ball",
+   "kind": "good_form"
+  },
+  "FHF-G3": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "Compact stroke: finish about chest height, roughly half a drive",
+   "kind": "good_form"
+  },
+  "FHF-G4": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "Finish height follows the spin: higher vs backspin, low and pressing vs side-top, forward vs no-spin",
+   "kind": "good_form"
+  },
+  "FHF-G5": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "Face and tip at the target after contact; flicks spread over cross, middle and line",
+   "kind": "good_form"
+  },
+  "FHF-G6": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "Push flick against kicking serves: close, face fixed and closed, forearm forward, low fast ball",
+   "kind": "good_form"
+  },
+  "FHF-G7": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "Back out of the table as the racket returns",
+   "kind": "good_form"
+  },
+  "FHF-G8": {
+   "file": "strokes/forehand_flick.md",
+   "stroke": "forehand_flick",
+   "title": "Short topspin serves stepped in on and flicked, including a fading sidespin flick for surprise [zs5UmUdX7K8 @ 7:10-7:16, 10:22-10:35]; relaxed hand against a hook serve [qSo3EWWvkzY @ 3:14-3:42]",
+   "kind": "good_form"
+  },
+  "FHL-01": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Arm-only stroke: the body does not load or drive",
+   "kind": "fault"
+  },
+  "FHL-02": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Rigid arm: racket, forearm and upper arm swing as one lever (no release)",
+   "kind": "fault"
+  },
+  "FHL-03": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Even-paced or tense swing: no burst at contact",
+   "kind": "fault"
+  },
+  "FHL-04": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Flat, linear hit: pushing through the ball with no brush or arc",
+   "kind": "fault"
+  },
+  "FHL-05": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Brush without drive: thin, upward-only contact",
+   "kind": "fault"
+  },
+  "FHL-06": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Face angle not matched to the topspin ball",
+   "kind": "fault"
+  },
+  "FHL-07": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Topspin ball played like backspin: low start and steep lift on the follow-up ball",
+   "kind": "fault"
+  },
+  "FHL-08": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Face angle changes at contact: rolling, flipping, wobbling or opening after contact",
+   "kind": "fault"
+  },
+  "FHL-09": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Early release: wrist flicked or forearm folded before or at first contact",
+   "kind": "fault"
+  },
+  "FHL-10": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Racket held up: tip and forearm not dropped in the loop backswing",
+   "kind": "fault"
+  },
+  "FHL-11": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Backswing taken straight back or wide, away from the body",
+   "kind": "fault"
+  },
+  "FHL-12": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Swing too big for the ball: big backswing or forced power on a fast, close or rushed ball",
+   "kind": "fault"
+  },
+  "FHL-13": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Too small or passive on a slow or loopable ball",
+   "kind": "fault"
+  },
+  "FHL-14": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "One stroke for every ball (pattern)",
+   "kind": "fault"
+  },
+  "FHL-15": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Elbow pinned to the side: cramped stroke, no space before the ball",
+   "kind": "fault"
+  },
+  "FHL-16": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Elbow flared, lifting or wandering during the stroke",
+   "kind": "fault"
+  },
+  "FHL-17": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Reaching: contact out in front of a square body (the poke)",
+   "kind": "fault"
+  },
+  "FHL-18": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Late contact: ball beside or behind the hip, jammed",
+   "kind": "fault"
+  },
+  "FHL-19": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Contact timing not matched to distance: rushed on the rise, or let drop too low",
+   "kind": "fault"
+  },
+  "FHL-20": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Late preparation: turn and backswing start only when the ball bounces",
+   "kind": "fault"
+  },
+  "FHL-21": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Swinging while still moving, or the hand moving before the feet",
+   "kind": "fault"
+  },
+  "FHL-22": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Wrong distance to the ball: crowding (jammed) or reaching",
+   "kind": "fault"
+  },
+  "FHL-23": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Middle ball or backhand-corner forehand: no room made, stance too square",
+   "kind": "fault"
+  },
+  "FHL-24": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Upright, unloaded posture: legs straight, centre of gravity high",
+   "kind": "fault"
+  },
+  "FHL-25": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Body rises, bobs or jumps through the loop",
+   "kind": "fault"
+  },
+  "FHL-26": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Weight stays back: no transfer to the front foot",
+   "kind": "fault"
+  },
+  "FHL-27": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Rotation without drive: the body turns but the ball is not driven",
+   "kind": "fault"
+  },
+  "FHL-28": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Over-rotation and trunk sway: loose frame",
+   "kind": "fault"
+  },
+  "FHL-29": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Loose or undefined finish: racket collapses or ends in a different place each time",
+   "kind": "fault"
+  },
+  "FHL-30": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Finish height that matches the error direction (symptom)",
+   "kind": "fault"
+  },
+  "FHL-31": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Swiping the inside of the ball: finish across the face to the left shoulder",
+   "kind": "fault"
+  },
+  "FHL-32": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Losing control on consecutive loops: no reload or rebalance",
+   "kind": "fault"
+  },
+  "FHL-33": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Counter-loop against a fast or heavy topspin: loose hand, ball not covered",
+   "kind": "fault"
+  },
+  "FHL-34": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "No-spin or light ball misread: deep lift (long) or flat press (net)",
+   "kind": "fault"
+  },
+  "FHL-35": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Swing path fighting the sidespin",
+   "kind": "fault"
+  },
+  "FHL-36": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Steering the loop: aiming with the face or a guided swing",
+   "kind": "fault"
+  },
+  "FHL-D1": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "How far back the elbow goes in the backswing",
+   "kind": "disputed"
+  },
+  "FHL-D2": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Wrist position before the forward swing",
+   "kind": "disputed"
+  },
+  "FHL-D3": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Default timing for a standard loop vs topspin",
+   "kind": "disputed"
+  },
+  "FHL-D4": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Face angle at the end of the backswing",
+   "kind": "disputed"
+  },
+  "FHL-D5": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Finish length of the loop",
+   "kind": "disputed"
+  },
+  "FHL-G1": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Body-led backswing: trunk turned, weight loaded on the bent right leg, arm moving with the turn",
+   "kind": "good_form"
+  },
+  "FHL-G2": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Turn and backswing complete by the bounce; the direction read before turning",
+   "kind": "good_form"
+  },
+  "FHL-G3": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Racket relaxed beside the right thigh, tip down, forearm sloping down; back at ball height by contact against topspin",
+   "kind": "good_form"
+  },
+  "FHL-G4": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Elbow near the body (not pinned, not flared), stable pivot through the stroke",
+   "kind": "good_form"
+  },
+  "FHL-G5": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Visible change of speed: relaxed approach, burst at contact, forearm closing fast",
+   "kind": "good_form"
+  },
+  "FHL-G6": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Brush plus forward drive: racket moves into and through the ball on a curved arc; ball has arc and depth",
+   "kind": "good_form"
+  },
+  "FHL-G7": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Contact right-front of the turned body, neither reaching nor jammed",
+   "kind": "good_form"
+  },
+  "FHL-G8": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Face held through contact; more closed against topspin, over the top of the ball",
+   "kind": "good_form"
+  },
+  "FHL-G9": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Stroke size and timing adapted: compact vs fast balls close in, bigger vs slow balls from further back",
+   "kind": "good_form"
+  },
+  "FHL-G10": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Defined, repeatable finish (short braked or long controlled, FHL-D5), elbow below the hand, weight over the front foot",
+   "kind": "good_form"
+  },
+  "FHL-G11": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Balanced finish and quick reload for consecutive loops",
+   "kind": "good_form"
+  },
+  "FHL-G12": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Second ball after an opening loop played with a topspin set-up (higher start, more forward)",
+   "kind": "good_form"
+  },
+  "FHL-G13": {
+   "file": "strokes/forehand_loop.md",
+   "stroke": "forehand_loop",
+   "title": "Body angle and space created on middle and backhand-corner forehands",
+   "kind": "good_form"
+  },
+  "FLB-01": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Racket not below the ball at the start of the forward swing",
+   "kind": "fault"
+  },
+  "FLB-02": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Upright body: centre of gravity not lowered for the backspin ball",
+   "kind": "fault"
+  },
+  "FLB-03": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Path too forward and flat: hitting or pushing the backspin ball",
+   "kind": "fault"
+  },
+  "FLB-04": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Purely upward brush: no forward drive",
+   "kind": "fault"
+  },
+  "FLB-05": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Contact too early: rushed topspin timing against backspin",
+   "kind": "fault"
+  },
+  "FLB-06": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Face too closed for the backspin (ball nets)",
+   "kind": "fault"
+  },
+  "FLB-07": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Face open toward the ceiling: scooping under the ball",
+   "kind": "fault"
+  },
+  "FLB-08": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Arm-only lift: the body does not drive the opener",
+   "kind": "fault"
+  },
+  "FLB-09": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "One loop for every push: stroke not matched to the backspin",
+   "kind": "fault"
+  },
+  "FLB-10": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Wrong opener for the ball: power where spin was needed (or the reverse)",
+   "kind": "fault"
+  },
+  "FLB-11": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Wrong distance from the ball: jammed or reaching",
+   "kind": "fault"
+  },
+  "FLB-12": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Backswing out of sync with the push",
+   "kind": "fault"
+  },
+  "FLB-13": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Shoulder and upper arm heave the ball up",
+   "kind": "fault"
+  },
+  "FLB-14": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Backswing too big for a fast or long push (jammed)",
+   "kind": "fault"
+  },
+  "FLB-15": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Racket height not matched to ball height (half-high or light balls)",
+   "kind": "fault"
+  },
+  "FLB-16": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Rising early: body pops up before contact",
+   "kind": "fault"
+  },
+  "FLB-17": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Backswing pulled wide and away from the body",
+   "kind": "fault"
+  },
+  "FLB-18": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Legs: square squat or sitting back instead of loading the right leg",
+   "kind": "fault"
+  },
+  "FLB-19": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Side bend instead of legs and hip turn",
+   "kind": "fault"
+  },
+  "FLB-20": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Racket tip not hanging down / wrist cocked up through contact",
+   "kind": "fault"
+  },
+  "FLB-21": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Lift doesn't stop: still lifting after the ball is brushed (long)",
+   "kind": "fault"
+  },
+  "FLB-22": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Soft, slow or stopping at contact against backspin",
+   "kind": "fault"
+  },
+  "FLB-23": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Third-ball preparation after own serve",
+   "kind": "fault"
+  },
+  "FLB-24": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Footwork into the opener: shuffle, reach, or ball inside the body line (incl. step-around)",
+   "kind": "fault"
+  },
+  "FLB-25": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Half-long ball played like a long ball",
+   "kind": "fault"
+  },
+  "FLB-26": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Sideways wipe across the body instead of forward-up",
+   "kind": "fault"
+  },
+  "FLB-27": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Leaning or falling back during the opener",
+   "kind": "fault"
+  },
+  "FLB-28": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Opener with no length or pressure",
+   "kind": "fault"
+  },
+  "FLB-29": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Transition: still in backspin mode for the next ball",
+   "kind": "fault"
+  },
+  "FLB-D1": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "How vertical the default path is against a normal-to-heavy push",
+   "kind": "disputed"
+  },
+  "FLB-D2": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "How the racket gets below the ball",
+   "kind": "disputed"
+  },
+  "FLB-D3": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Trunk tilt / dropping the right shoulder",
+   "kind": "disputed"
+  },
+  "FLB-D4": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Contact timing against a heavy push",
+   "kind": "disputed"
+  },
+  "FLB-G1": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Low before the push arrives; racket below the ball at the start of the forward swing",
+   "kind": "good_form"
+  },
+  "FLB-G2": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Feet set first, racket drops as the ball crosses the net, visible wait",
+   "kind": "good_form"
+  },
+  "FLB-G3": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Contact at the peak or just after it (not on the rise), later for heavier spin (FLB-D4)",
+   "kind": "good_form"
+  },
+  "FLB-G4": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Forward-and-up brush with acceleration, path adjusted to the spin",
+   "kind": "good_form"
+  },
+  "FLB-G5": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Face suited to the spin and held; no open scoop, no over-closed net balls",
+   "kind": "good_form"
+  },
+  "FLB-G6": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Legs and hips drive the lift; body rises with the arm after contact",
+   "kind": "good_form"
+  },
+  "FLB-G7": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Racket close to the body by the right hip, not stretched wide",
+   "kind": "good_form"
+  },
+  "FLB-G8": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Spacing matched to push length; pivot step for middle balls",
+   "kind": "good_form"
+  },
+  "FLB-G9": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Opener choice fits the ball (spin vs power) and lands deep",
+   "kind": "good_form"
+  },
+  "FLB-G10": {
+   "file": "strokes/forehand_loop_vs_backspin.md",
+   "stroke": "forehand_loop_vs_backspin",
+   "title": "Balanced finish and quick switch to the topspin second ball",
+   "kind": "good_form"
+  },
+  "FHP-01": {
+   "file": "strokes/forehand_push.md",
+   "stroke": "forehand_push",
+   "title": "Reaching: no step-in, arm straight, body back, head far from the racket [both wings]",
+   "kind": "fault"
+  },
+  "FHP-02": {
+   "file": "strokes/forehand_push.md",
+   "stroke": "forehand_push",
+   "title": "Forehand step-in depth or direction wrong: under-step, over-step, straight step, left shoulder forward",
+   "kind": "fault"
+  },
+  "FHP-03": {
+   "file": "strokes/forehand_push.md",
+   "stroke": "forehand_push",
+   "title": "Forehand frame: elbow lifted and arm swinging as one unit, or hand far from the body",
+   "kind": "fault"
+  },
+  "FHP-04": {
+   "file": "strokes/forehand_push.md",
+   "stroke": "forehand_push",
+   "title": "Forehand face too open: forearm rotated so the inside of the wrist faces up",
+   "kind": "fault"
+  },
+  "FHP-05": {
+   "file": "strokes/forehand_push.md",
+   "stroke": "forehand_push",
+   "title": "Forehand touch / drop shot played like a push: too much forward travel, chop, forearm, late or telegraphed",
+   "kind": "fault"
+  },
+  "FHP-06": {
+   "file": "strokes/forehand_push.md",
+   "stroke": "forehand_push",
+   "title": "Short topspin or no-spin serve pushed from a low hand, late, or with the blade upright",
+   "kind": "fault"
+  },
+  "FHP-07": {
+   "file": "strokes/forehand_push.md",
+   "stroke": "forehand_push",
+   "title": "Forehand sideways, hook or sidespin push: closed face, forward force, opened forearm or a linear stroke",
+   "kind": "fault"
+  },
+  "FHP-08": {
+   "file": "strokes/forehand_push.md",
+   "stroke": "forehand_push",
+   "title": "Wide or down-the-line forehand push steered with the wrist or a forward shove",
+   "kind": "fault"
+  },
+  "FHP-D1": {
+   "file": "strokes/forehand_push.md",
+   "stroke": "forehand_push",
+   "title": "Forehand touch / drop shot: face and timing",
+   "kind": "disputed"
+  },
+  "FHP-D2": {
+   "file": "strokes/forehand_push.md",
+   "stroke": "forehand_push",
+   "title": "Wrist in the forehand sideways push",
+   "kind": "disputed"
+  },
+  "FHP-D3": {
+   "file": "strokes/forehand_push.md",
+   "stroke": "forehand_push",
+   "title": "Face in the forehand sideways push",
+   "kind": "disputed"
+  },
+  "FHP-G1": {
+   "file": "strokes/forehand_push.md",
+   "stroke": "forehand_push",
+   "title": "Right foot under the table, trunk over the step, head near the racket on short balls",
+   "kind": "good_form"
+  },
+  "FHP-G2": {
+   "file": "strokes/forehand_push.md",
+   "stroke": "forehand_push",
+   "title": "Hand in front of the trunk, arm bent, elbow down as a pivot",
+   "kind": "good_form"
+  },
+  "FHP-G3": {
+   "file": "strokes/forehand_push.md",
+   "stroke": "forehand_push",
+   "title": "Forehand face a little more vertical than the backhand; low pushes",
+   "kind": "good_form"
+  },
+  "FHP-G4": {
+   "file": "strokes/forehand_push.md",
+   "stroke": "forehand_push",
+   "title": "Short touch: early, tiny movement down and slightly around the ball, racket stays near the bounce point",
+   "kind": "good_form"
+  },
+  "FHP-G5": {
+   "file": "strokes/forehand_push.md",
+   "stroke": "forehand_push",
+   "title": "Short topspin or no-spin serve: hand up first, ball covered, taken at the bounce",
+   "kind": "good_form"
+  },
+  "FHP-G6": {
+   "file": "strokes/forehand_push.md",
+   "stroke": "forehand_push",
+   "title": "Long push with body weight behind it, deep and low",
+   "kind": "good_form"
+  },
+  "FHP-G7": {
+   "file": "strokes/forehand_push.md",
+   "stroke": "forehand_push",
+   "title": "Wide push: forearm draws in, then sweeps out sideways low over the table; ball angled to the sideline",
+   "kind": "good_form"
+  },
+  "FHP-G8": {
+   "file": "strokes/forehand_push.md",
+   "stroke": "forehand_push",
+   "title": "Grey-area serve: near-vertical face, forearm forward and inward, ball stays low",
+   "kind": "good_form"
+  },
+  "FHP-G9": {
+   "file": "strokes/forehand_push.md",
+   "stroke": "forehand_push",
+   "title": "Recover from the lunge with one push-off",
+   "kind": "good_form"
+  },
+  "RCV-01": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Not stepping in to a short serve: reaching with the arm while the body stays back",
+   "kind": "fault"
+  },
+  "RCV-02": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Big backswing or full rally stroke against a fast or deep long serve (jammed)",
+   "kind": "fault"
+  },
+  "RCV-03": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Reaching for a wide or curving serve instead of moving the feet",
+   "kind": "fault"
+  },
+  "RCV-04": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Receive pops up or floats long",
+   "kind": "fault"
+  },
+  "RCV-05": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Stiff hand or sudden burst on the receive",
+   "kind": "fault"
+  },
+  "RCV-06": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Topspin or side-top serve met from below, level, or straight forward-up: return flies long",
+   "kind": "fault"
+  },
+  "RCV-07": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Pushing a short topspin or side-top serve like backspin",
+   "kind": "fault"
+  },
+  "RCV-08": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Late start: no movement until the ball reaches the player's side",
+   "kind": "fault"
+  },
+  "RCV-09": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Receive distance at an extreme: too far back for short serves, or so close that long serves jam",
+   "kind": "fault"
+  },
+  "RCV-10": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Racket face not set for the sidespin: ball goes off the side",
+   "kind": "fault"
+  },
+  "RCV-11": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Passive pat: stroke stopped at contact, no forward motion or friction",
+   "kind": "fault"
+  },
+  "RCV-12": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Pushing a long or half-long serve that could be attacked",
+   "kind": "fault"
+  },
+  "RCV-13": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Over-working the receive: extra spin, power or a swing across that the serve does not need",
+   "kind": "fault"
+  },
+  "RCV-14": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Jammed by a serve into the body: no room made",
+   "kind": "fault"
+  },
+  "RCV-15": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Wrong stepping foot on a short ball in front, to the middle or to the standard backhand (consensus: right foot)",
+   "kind": "fault"
+  },
+  "RCV-16": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Backing away from the table on fast or long serves",
+   "kind": "fault"
+  },
+  "RCV-17": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Topspin or side-top serve taken late, beside or behind the body",
+   "kind": "fault"
+  },
+  "RCV-18": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Light backspin, half-spin or a floaty serve read as no-spin or topspin: return into the net",
+   "kind": "fault"
+  },
+  "RCV-19": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Over-reading spin on a light-spin or no-spin serve: return goes long",
+   "kind": "fault"
+  },
+  "RCV-20": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Committing to an extreme stroke or face angle on a serve the player cannot read",
+   "kind": "fault"
+  },
+  "RCV-21": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Racket held low or set in a push position before the serve is read",
+   "kind": "fault"
+  },
+  "RCV-22": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Upright, high receive posture",
+   "kind": "fault"
+  },
+  "RCV-23": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Short non-backspin serve received from below the ball (low-to-high path)",
+   "kind": "fault"
+  },
+  "RCV-24": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Same swing tempo for fast and slow serves",
+   "kind": "fault"
+  },
+  "RCV-25": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Waiting flat-footed for heavy pure backspin (no half step in)",
+   "kind": "fault"
+  },
+  "RCV-26": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Second backswing after stepping in (1-2-3 rhythm)",
+   "kind": "fault"
+  },
+  "RCV-27": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Upper-arm-driven receive: elbow drifts, hand far from the body",
+   "kind": "fault"
+  },
+  "RCV-28": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Predictable receive or no plan",
+   "kind": "fault"
+  },
+  "RCV-29": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Risk level out of line: passive dunk-over or all-out first ball",
+   "kind": "fault"
+  },
+  "RCV-30": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Watching the receive land; slow recovery",
+   "kind": "fault"
+  },
+  "RCV-31": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Short serve from a pips opponent pushed with backspin or flicked",
+   "kind": "fault"
+  },
+  "RCV-D1": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Receive distance and what to prepare for first",
+   "kind": "disputed"
+  },
+  "RCV-D2": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Stance angle, lateral position, weight split",
+   "kind": "disputed"
+  },
+  "RCV-D3": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Stepping foot for a short ball **wide in the backhand corner**",
+   "kind": "disputed"
+  },
+  "RCV-D4": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Pause between stepping in and the stroke",
+   "kind": "disputed"
+  },
+  "RCV-D5": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Contact timing on backspin, heavy sidespin and unread serves",
+   "kind": "disputed"
+  },
+  "RCV-D6": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Stroke path against sidespin",
+   "kind": "disputed"
+  },
+  "RCV-D7": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Main reply to a short backspin serve for an intermediate",
+   "kind": "disputed"
+  },
+  "RCV-G1": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Low, wide ready stance, racket in front at or above table height before the serve",
+   "kind": "good_form"
+  },
+  "RCV-G2": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "First movement before the ball reaches the player's half (step on the server's contact or decision on the server's bounce)",
+   "kind": "good_form"
+  },
+  "RCV-G3": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Right foot under the table on short balls, trunk over the step, arm bent",
+   "kind": "good_form"
+  },
+  "RCV-G4": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Body moved to the ball: ball in front of the stomach, not reached with the arm",
+   "kind": "good_form"
+  },
+  "RCV-G5": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Compact stroke on fast or deep serves, racket starting in front, force at contact",
+   "kind": "good_form"
+  },
+  "RCV-G6": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Soft, even contact; stroke completed",
+   "kind": "good_form"
+  },
+  "RCV-G7": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Face visibly set for sidespin (no sideways misses on the same serve)",
+   "kind": "good_form"
+  },
+  "RCV-G8": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Topspin/side-top serves taken early in front with a closed, pressing face",
+   "kind": "good_form"
+  },
+  "RCV-G9": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Return choice fits the serve: flick or press topspin, push or loop backspin, topspin long and half-long serves",
+   "kind": "good_form"
+  },
+  "RCV-G10": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Pushes low over the net; short ones bounce twice on the server's side",
+   "kind": "good_form"
+  },
+  "RCV-G11": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Room made on body serves (foot back or hip turn), playing shoulder level or lower",
+   "kind": "good_form"
+  },
+  "RCV-G12": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Varied receives (short, long, angled) that force the server to move or come in late",
+   "kind": "good_form"
+  },
+  "RCV-G13": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Immediate recovery to the ready position after the receive",
+   "kind": "good_form"
+  },
+  "RCV-G14": {
+   "file": "strokes/receive.md",
+   "stroke": "receive",
+   "title": "Unread serve: neutral face, constant speed, toward the middle, ball landed",
+   "kind": "good_form"
+  },
+  "SRV-01": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Upright, high serving posture",
+   "kind": "fault"
+  },
+  "SRV-02": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Standing too far from the table",
+   "kind": "fault"
+  },
+  "SRV-03": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Elbow without a stable pivot, or in the wrong place for the serve family",
+   "kind": "fault"
+  },
+  "SRV-04": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "No acceleration distance: cramped or missing backswing",
+   "kind": "fault"
+  },
+  "SRV-05": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Toss in the wrong place for the serve type",
+   "kind": "fault"
+  },
+  "SRV-06": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Unstable or inconsistent toss",
+   "kind": "fault"
+  },
+  "SRV-07": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Toss and swing out of sync; ball struck before it has dropped",
+   "kind": "fault"
+  },
+  "SRV-08": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "High serve: contact too high, ball crosses the net high",
+   "kind": "fault"
+  },
+  "SRV-09": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Thick contact: pushing or hitting through the back of the ball",
+   "kind": "fault"
+  },
+  "SRV-10": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "No racket-head acceleration at contact: even-speed, arm-driven swing",
+   "kind": "fault"
+  },
+  "SRV-11": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Long, drawn-out brush instead of a short concentrated contact",
+   "kind": "fault"
+  },
+  "SRV-12": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Arm-only serve: static body",
+   "kind": "fault"
+  },
+  "SRV-13": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Sidespin without sideways force",
+   "kind": "fault"
+  },
+  "SRV-14": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Weak backspin: back of the ball cut with an upright or closed face",
+   "kind": "fault"
+  },
+  "SRV-15": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Topspin serve that comes out dead or backspin",
+   "kind": "fault"
+  },
+  "SRV-16": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Hook serve: hook not held, or hooking forward or inward",
+   "kind": "fault"
+  },
+  "SRV-17": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Backhand serve set-up faults",
+   "kind": "fault"
+  },
+  "SRV-18": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Set-ups that remove spin options (tomahawk, lollipop, straight serve)",
+   "kind": "fault"
+  },
+  "SRV-19": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "No brake on short and spin serves",
+   "kind": "fault"
+  },
+  "SRV-20": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Long serve cut off at contact",
+   "kind": "fault"
+  },
+  "SRV-21": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Length telegraphed: long and short serves start differently",
+   "kind": "fault"
+  },
+  "SRV-22": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Spin telegraphed: racket angle or path shows the spin early",
+   "kind": "fault"
+  },
+  "SRV-23": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Direction telegraphed",
+   "kind": "fault"
+  },
+  "SRV-24": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Disguise before substance: a hidden motion with only half the spin",
+   "kind": "fault"
+  },
+  "SRV-25": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Long serve: first bounce too far from the server's end line",
+   "kind": "fault"
+  },
+  "SRV-26": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Long serve too slow: spin chased instead of speed",
+   "kind": "fault"
+  },
+  "SRV-27": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Short serve: first bounce right at the net",
+   "kind": "fault"
+  },
+  "SRV-28": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Unintended half-long (\"no man's land\") serve",
+   "kind": "fault"
+  },
+  "SRV-29": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "No target: predictable placement and length",
+   "kind": "fault"
+  },
+  "SRV-30": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Placed within the receiver's easy reach",
+   "kind": "fault"
+  },
+  "SRV-31": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Serve choice ignores the opponent",
+   "kind": "fault"
+  },
+  "SRV-32": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Serve not matched to the planned third ball",
+   "kind": "fault"
+  },
+  "SRV-33": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Not knowing the spin you actually served",
+   "kind": "fault"
+  },
+  "SRV-34": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "No recovery: finish spread open or jammed at the table",
+   "kind": "fault"
+  },
+  "SRV-35": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Recovering before the serve is complete",
+   "kind": "fault"
+  },
+  "SRV-50": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Legality: no toss (ball struck from the palm) or struck while rising",
+   "kind": "fault"
+  },
+  "SRV-51": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Legality: toss lower than 16 cm",
+   "kind": "fault"
+  },
+  "SRV-52": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Legality: toss not near-vertical",
+   "kind": "fault"
+  },
+  "SRV-53": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Legality: ball not resting on the open, flat, stationary palm",
+   "kind": "fault"
+  },
+  "SRV-54": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Legality: ball hidden from the receiver, or free arm left between ball and net",
+   "kind": "fault"
+  },
+  "SRV-55": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Legality: ball over the table (in front of the end line) at the toss or contact",
+   "kind": "fault"
+  },
+  "SRV-56": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Legality: ball below the level of the playing surface before it is struck",
+   "kind": "fault"
+  },
+  "SRV-D1": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Toss height",
+   "kind": "disputed"
+  },
+  "SRV-D2": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Pendulum elbow",
+   "kind": "disputed"
+  },
+  "SRV-D3": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Source of racket-head speed",
+   "kind": "disputed"
+  },
+  "SRV-D4": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Serving grip",
+   "kind": "disputed"
+  },
+  "SRV-D5": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Spin amount on serves before a third-ball loop",
+   "kind": "disputed"
+  },
+  "SRV-D6": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Repeating a serve that works",
+   "kind": "disputed"
+  },
+  "SRV-D7": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Deliberate half-long serve",
+   "kind": "disputed"
+  },
+  "SRV-D8": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Stance for forehand serves",
+   "kind": "disputed"
+  },
+  "SRV-G1": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Low, set serving position: knees bent, trunk over the end line, front foot near the table, pause before the toss",
+   "kind": "good_form"
+  },
+  "SRV-G2": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Legal toss: one ball on a flat open palm, near-vertical, clearly above 16 cm, struck on the way down",
+   "kind": "good_form"
+  },
+  "SRV-G3": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Contact low (about net height) behind the end line",
+   "kind": "good_form"
+  },
+  "SRV-G4": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Ball crosses low over the net",
+   "kind": "good_form"
+  },
+  "SRV-G5": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Relaxed backswing, visible burst of racket-head speed at contact",
+   "kind": "good_form"
+  },
+  "SRV-G6": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Thin, brushing contact; sharp contact sound",
+   "kind": "good_form"
+  },
+  "SRV-G7": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Elbow position matching the family (close for pendulum and hook, out for reverse pendulum)",
+   "kind": "good_form"
+  },
+  "SRV-G8": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Abrupt stop on short and spin serves; drive-through on long serves",
+   "kind": "good_form"
+  },
+  "SRV-G9": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Long serve's first bounce near own end line; fast and low",
+   "kind": "good_form"
+  },
+  "SRV-G10": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Short serves that bounce twice (or more) and break wide toward the sideline",
+   "kind": "good_form"
+  },
+  "SRV-G11": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Same set-up and start for long and short, and for different spins; changes made late",
+   "kind": "good_form"
+  },
+  "SRV-G12": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Varied placement and length from one motion",
+   "kind": "good_form"
+  },
+  "SRV-G13": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Body drops with the arm; balanced finish",
+   "kind": "good_form"
+  },
+  "SRV-G14": {
+   "file": "strokes/serves.md",
+   "stroke": "serves",
+   "title": "Compact, coiled finish and recovery ready for the third ball",
+   "kind": "good_form"
+  },
+  "SM-01": {
+   "file": "strokes/smash.md",
+   "stroke": "smash",
+   "title": "Not moving into position for the high ball: static, square, arm first",
+   "kind": "fault"
+  },
+  "SM-02": {
+   "file": "strokes/smash.md",
+   "stroke": "smash",
+   "title": "Hesitant, tense or half-committed put-away",
+   "kind": "fault"
+  },
+  "SM-03": {
+   "file": "strokes/smash.md",
+   "stroke": "smash",
+   "title": "Power on the wrong ball, or the wrong smash for the ball",
+   "kind": "fault"
+  },
+  "SM-04": {
+   "file": "strokes/smash.md",
+   "stroke": "smash",
+   "title": "Loop arm shape on a flat hit: standing tall, hand dropped, swinging up",
+   "kind": "fault"
+  },
+  "SM-05": {
+   "file": "strokes/smash.md",
+   "stroke": "smash",
+   "title": "Swing too big, loose or unbraked at the table",
+   "kind": "fault"
+  },
+  "SM-06": {
+   "file": "strokes/smash.md",
+   "stroke": "smash",
+   "title": "Open face or forward-up finish on a ball that carries your own topspin",
+   "kind": "fault"
+  },
+  "SM-07": {
+   "file": "strokes/smash.md",
+   "stroke": "smash",
+   "title": "Straight-arm push from the shoulder: forearm does not fold",
+   "kind": "fault"
+  },
+  "SM-08": {
+   "file": "strokes/smash.md",
+   "stroke": "smash",
+   "title": "High-risk smash variant mistimed (slam, off-the-bounce, jump)",
+   "kind": "fault"
+  },
+  "SM-D1": {
+   "file": "strokes/smash.md",
+   "stroke": "smash",
+   "title": "Path and contact height on a high lob",
+   "kind": "disputed"
+  },
+  "SM-D2": {
+   "file": "strokes/smash.md",
+   "stroke": "smash",
+   "title": "Both feet leaving the floor on a smash",
+   "kind": "disputed"
+  },
+  "SM-G1": {
+   "file": "strokes/smash.md",
+   "stroke": "smash",
+   "title": "Moves while the ball is in the air; side-on or staggered before the hit",
+   "kind": "good_form"
+  },
+  "SM-G2": {
+   "file": "strokes/smash.md",
+   "stroke": "smash",
+   "title": "Hand in front until the ball's path settles; backswing as it drops",
+   "kind": "good_form"
+  },
+  "SM-G3": {
+   "file": "strokes/smash.md",
+   "stroke": "smash",
+   "title": "Raised-hand structure, hand level with the ball (legs lowered on mid-height balls)",
+   "kind": "good_form"
+  },
+  "SM-G4": {
+   "file": "strokes/smash.md",
+   "stroke": "smash",
+   "title": "Contact height and path matched to the ball; weight forward and down into it",
+   "kind": "good_form"
+  },
+  "SM-G5": {
+   "file": "strokes/smash.md",
+   "stroke": "smash",
+   "title": "Solid, compact contact with a stable, slightly closed face; forearm folds",
+   "kind": "good_form"
+  },
+  "SM-G6": {
+   "file": "strokes/smash.md",
+   "stroke": "smash",
+   "title": "Short, braked finish at the table; inward snap on a kicking ball",
+   "kind": "good_form"
+  },
+  "SM-G7": {
+   "file": "strokes/smash.md",
+   "stroke": "smash",
+   "title": "Smashes only real smash balls; brushes moderate lobs; smash type fits height and depth",
+   "kind": "good_form"
+  },
+  "SM-G8": {
+   "file": "strokes/smash.md",
+   "stroke": "smash",
+   "title": "Full commitment on the chance ball",
+   "kind": "good_form"
+  },
+  "TAC-01": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Serve and hope: no plan or readiness for the third ball",
+   "kind": "fault"
+  },
+  "TAC-02": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Attacks aimed into the \"buckets\" (central, mid-depth) instead of lines, corners and crossover",
+   "kind": "fault"
+  },
+  "TAC-03": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Predictable direction: the same spot or the same line every time",
+   "kind": "fault"
+  },
+  "TAC-04": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Full power on neutral balls: going for one-shot winners",
+   "kind": "fault"
+  },
+  "TAC-05": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "No change of pace, spin, arc or length: a single rhythm",
+   "kind": "fault"
+  },
+  "TAC-06": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Pushing an attackable long ball; staying in the push rally",
+   "kind": "fault"
+  },
+  "TAC-07": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Passive third or fifth ball after a serve that forced a weak return",
+   "kind": "fault"
+  },
+  "TAC-08": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Power into the opponent's racket; more power to the same spot after a block",
+   "kind": "fault"
+  },
+  "TAC-09": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Power from a bad position or on a difficult ball",
+   "kind": "fault"
+  },
+  "TAC-10": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Serve placed into the receiver's hitting zone",
+   "kind": "fault"
+  },
+  "TAC-11": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Predictable serving after the receiver has adapted",
+   "kind": "fault"
+  },
+  "TAC-12": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Serve length mix wrong: only short, or long serves overused",
+   "kind": "fault"
+  },
+  "TAC-13": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Serve spin contradicts the planned third ball (\"eating your own spin\")",
+   "kind": "fault"
+  },
+  "TAC-14": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Passive, loose receive with no plan",
+   "kind": "fault"
+  },
+  "TAC-15": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Over-ambitious receive: low-percentage attack on the serve",
+   "kind": "fault"
+  },
+  "TAC-16": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Predictable receive placement and action",
+   "kind": "fault"
+  },
+  "TAC-17": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Receive aimed against unread spin",
+   "kind": "fault"
+  },
+  "TAC-18": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Pushes placed into the opponent's set position",
+   "kind": "fault"
+  },
+  "TAC-19": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Length and pace not matched to the opponent's distance",
+   "kind": "fault"
+  },
+  "TAC-20": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Push type that hands a looper what they want",
+   "kind": "fault"
+  },
+  "TAC-21": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Wrong target from an exposed position (the open corner)",
+   "kind": "fault"
+  },
+  "TAC-22": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Late on the high-percentage return: no anticipation",
+   "kind": "fault"
+  },
+  "TAC-23": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Distance from the table wrong for the style, or never adjusted",
+   "kind": "fault"
+  },
+  "TAC-24": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Stroke choice not matched to the incoming ball",
+   "kind": "fault"
+  },
+  "TAC-25": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Indecision: hovering between two options",
+   "kind": "fault"
+  },
+  "TAC-26": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "The crossover (pocket) almost never used",
+   "kind": "fault"
+  },
+  "TAC-27": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Forcing before reading the opponent (start of match, awkward opponents)",
+   "kind": "fault"
+  },
+  "TAC-28": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Abandoning a winning pattern",
+   "kind": "fault"
+  },
+  "TAC-29": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Repeating a losing choice without adjusting",
+   "kind": "fault"
+  },
+  "TAC-30": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "High-risk rally or receive choice at tight scores",
+   "kind": "fault"
+  },
+  "TAC-31": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Against a chopper: every ball hard, same depth",
+   "kind": "fault"
+  },
+  "TAC-32": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Against pips: backing off, medium loops, reading the return as normal spin",
+   "kind": "fault"
+  },
+  "TAC-33": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Push-rally management: spin contest, magic pushes, opening unprepared",
+   "kind": "fault"
+  },
+  "TAC-D1": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Same serve twice in a row",
+   "kind": "disputed"
+  },
+  "TAC-D2": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Best serve: save or use",
+   "kind": "disputed"
+  },
+  "TAC-D3": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Heavy spin as the default serve",
+   "kind": "disputed"
+  },
+  "TAC-D4": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Block or counter-attack when the opponent opens",
+   "kind": "disputed"
+  },
+  "TAC-D5": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Opening when one's own loop is weak",
+   "kind": "disputed"
+  },
+  "TAC-D6": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Speed of balls to the middle",
+   "kind": "disputed"
+  },
+  "TAC-D7": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Disguise at club level",
+   "kind": "disputed"
+  },
+  "TAC-D8": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "How often to attack a pips player",
+   "kind": "disputed"
+  },
+  "TAC-D9": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Target of a slow, heavy opening loop",
+   "kind": "disputed"
+  },
+  "TAC-G1": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Server ready and moving for the third ball as the receiver contacts; distance set by own serve spin",
+   "kind": "good_form"
+  },
+  "TAC-G2": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Attacks bounce near the lines, deep corners, wide angles and the crossover, spread across a rally [9gwy_2pvuns @ 2:20-6:58; OneGU1WZtsg @ 1:05-3:20]",
+   "kind": "good_form"
+  },
+  "TAC-G3": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Opponent forced to lunge or move laterally by controlled-power balls [c71vt6byGuw @ 0:29-0:58]",
+   "kind": "good_form"
+  },
+  "TAC-G4": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Short, low serves as the base, long fast serves mixed in to wide targets",
+   "kind": "good_form"
+  },
+  "TAC-G5": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Long attackable balls topspun; first topspin lands with heavy spin",
+   "kind": "good_form"
+  },
+  "TAC-G6": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Visible variation of pace, arc and length within rallies",
+   "kind": "good_form"
+  },
+  "TAC-G7": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Power used on chance balls; brush and placement when stretched or moving",
+   "kind": "good_form"
+  },
+  "TAC-G8": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Receives low with bite, placement varied, server rarely gets a free third ball",
+   "kind": "good_form"
+  },
+  "TAC-G9": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Pushes move the opponent (wide, middle, short-long) before the opening",
+   "kind": "good_form"
+  },
+  "TAC-G10": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "From a wide forehand, reply wide cross-court; after an opponent's attack, block wide to their backhand",
+   "kind": "good_form"
+  },
+  "TAC-G11": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Winning patterns kept; one variation added when read; losing choices changed",
+   "kind": "good_form"
+  },
+  "TAC-G12": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Against a tricky spin player: more balls on the table with decent spin, extra quality once chances come [sHVuf2eYr6c @ 2:29-4:57]",
+   "kind": "good_form"
+  },
+  "TAC-G13": {
+   "file": "strokes/tactics.md",
+   "stroke": "tactics",
+   "title": "Change of forehand direction, disguised, used regularly [sHVuf2eYr6c @ 11:29-11:55]",
+   "kind": "good_form"
+  },
+  "BRR-01": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Freezing at the finish: no recovery after the stroke [both wings]",
+   "kind": "fault"
+  },
+  "BRR-02": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Late or passive recovery after the serve",
+   "kind": "fault"
+  },
+  "BRR-03": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Hand-only recovery: body and feet stay in the finish [both wings]",
+   "kind": "fault"
+  },
+  "BRR-04": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Off balance at contact: lurching, reaching, hitting on the move [both wings]",
+   "kind": "fault"
+  },
+  "BRR-05": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Centre of gravity rises or bobs: standing up after the serve or first ball, or playing tall [both wings]",
+   "kind": "fault"
+  },
+  "BRR-06": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Disconnected chain: arm-only or upper-body-only stroke [both wings]",
+   "kind": "fault"
+  },
+  "BRR-07": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Racket dropped below the table between shots [both wings]",
+   "kind": "fault"
+  },
+  "BRR-08": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "No recovery out of a short-ball step-in (push, flick, short receive)",
+   "kind": "fault"
+  },
+  "BRR-09": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Post-serve position or distance not matched to the serve",
+   "kind": "fault"
+  },
+  "BRR-10": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Pre-committing: turning or moving to one side before the opponent's contact [both wings]",
+   "kind": "fault"
+  },
+  "BRR-11": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Loose frame: core not braced, trunk keeps turning, arms fly open [both wings]",
+   "kind": "fault"
+  },
+  "BRR-12": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Free arm dead, tucked or flailing [both wings]",
+   "kind": "fault"
+  },
+  "BRR-13": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Drifting off the rally distance (pushed back, or creeping in)",
+   "kind": "fault"
+  },
+  "BRR-14": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Rotation too big for the time available [both wings]",
+   "kind": "fault"
+  },
+  "BRR-15": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Sideways weight sway or rocking instead of back-to-front transfer",
+   "kind": "fault"
+  },
+  "BRR-16": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Late body turn: square until the ball bounces, or turning only after arriving",
+   "kind": "fault"
+  },
+  "BRR-17": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Weight parked on the right leg in backhand play or the receive stance",
+   "kind": "fault"
+  },
+  "BRR-18": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Tense recovery: shoulders shrug, arm snaps back stiffly [both wings]",
+   "kind": "fault"
+  },
+  "BRR-19": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Leaving before the stroke is finished",
+   "kind": "fault"
+  },
+  "BRR-D1": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Where the racket and body go between rally shots",
+   "kind": "disputed"
+  },
+  "BRR-D2": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Racket path on recovery",
+   "kind": "disputed"
+  },
+  "BRR-D3": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "How much the free arm does",
+   "kind": "disputed"
+  },
+  "BRR-D4": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Feet leaving the floor on recovery (after the serve or a step-in)",
+   "kind": "disputed"
+  },
+  "BRR-D5": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Weight split in the receive/ready stance",
+   "kind": "disputed"
+  },
+  "BRR-G1": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Knees, hips and shoulders turn together; the body drives the arm",
+   "kind": "good_form"
+  },
+  "BRR-G2": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Low, grounded base with near-constant head height on fast balls",
+   "kind": "good_form"
+  },
+  "BRR-G3": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Weight loaded on the right leg in the forehand take-back, then forward and braked",
+   "kind": "good_form"
+  },
+  "BRR-G4": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Reaches slightly wide balls with the arm while the hips stay over the base",
+   "kind": "good_form"
+  },
+  "BRR-G5": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Free arm up in front, bent, turning with the trunk; near the left hip on the backhand",
+   "kind": "good_form"
+  },
+  "BRR-G6": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Finish flows straight into recovery; set before the opponent's contact",
+   "kind": "good_form"
+  },
+  "BRR-G7": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Racket kept at chest height in front between shots; wing change made up high",
+   "kind": "good_form"
+  },
+  "BRR-G8": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "In random play, racket moves straight from the finish toward the next ball after reading it",
+   "kind": "good_form"
+  },
+  "BRR-G9": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Within about a second of the serve: low, square, racket in front",
+   "kind": "good_form"
+  },
+  "BRR-G10": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Post-serve position covers the angles the serve created; distance suits the likely return",
+   "kind": "good_form"
+  },
+  "BRR-G11": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "One push-off back after a short-ball step-in, to the same loop-ready distance",
+   "kind": "good_form"
+  },
+  "BRR-G12": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "After a wide ball, balance regained and both feet back under the body",
+   "kind": "good_form"
+  },
+  "BRR-G13": {
+   "file": "fundamentals/balance_rotation_recovery.md",
+   "stroke": "balance_rotation_recovery",
+   "title": "Shorter finish on fast rallies so recovery is unhurried",
+   "kind": "good_form"
+  },
+  "FW-01": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Reaching instead of moving: the arm adjusts, the feet stay [both wings]",
+   "kind": "fault"
+  },
+  "FW-02": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Hand leads the feet: backswing or reach before the feet move [both wings]",
+   "kind": "fault"
+  },
+  "FW-03": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Late start: the feet begin only after the ball is on its way [both wings]",
+   "kind": "fault"
+  },
+  "FW-04": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Flat-footed and stiff between shots: no leg rhythm [both wings]",
+   "kind": "fault"
+  },
+  "FW-05": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Under-moving: the step is too short, or only one foot travels [both wings]",
+   "kind": "fault"
+  },
+  "FW-06": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Extra, chaotic or hesitant steps: still stepping when the ball arrives [both wings]",
+   "kind": "fault"
+  },
+  "FW-07": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Bobbing and heavy landings: the body rises and falls while moving [both wings]",
+   "kind": "fault"
+  },
+  "FW-08": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Overrunning or misjudging distance [both wings]",
+   "kind": "fault"
+  },
+  "FW-09": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Cross-step on a ball that a step or shuffle would reach",
+   "kind": "fault"
+  },
+  "FW-10": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Not stepping in to a short or half-long ball in the rally (in-and-out) [both wings]",
+   "kind": "fault"
+  },
+  "FW-11": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "No recovery: staying forward, staying wide, or stopping after the shot [both wings]",
+   "kind": "fault"
+  },
+  "FW-12": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "No space made for the middle ball (playing elbow)",
+   "kind": "fault"
+  },
+  "FW-13": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "No step back for a deep, kicking or body ball: jammed at the table [both wings]",
+   "kind": "fault"
+  },
+  "FW-14": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Wrong direction on a lateral move: backing away, or stepping into the table",
+   "kind": "fault"
+  },
+  "FW-15": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Pivot (step-around) done badly",
+   "kind": "fault"
+  },
+  "FW-16": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Stance narrows during the move: the feet come together [both wings]",
+   "kind": "fault"
+  },
+  "FW-17": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Post-serve footwork: no recovery to a neutral position, or the wrong distance for the expected return",
+   "kind": "fault"
+  },
+  "FW-18": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "No push-off: the feet move without the weight leading [both wings]",
+   "kind": "fault"
+  },
+  "FW-19": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Swinging while still travelling: off balance at contact [both wings]",
+   "kind": "fault"
+  },
+  "FW-20": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Guessing: leaving position before the opponent strikes [both wings]",
+   "kind": "fault"
+  },
+  "FW-D1": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Pattern for the big lateral move (backhand corner to forehand)",
+   "kind": "disputed"
+  },
+  "FW-D2": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Feet set first, or land and swing together",
+   "kind": "disputed"
+  },
+  "FW-D3": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Pre-movement: may both feet leave the floor?",
+   "kind": "disputed"
+  },
+  "FW-D4": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Small adjusting steps on every ball vs not moving unless needed",
+   "kind": "disputed"
+  },
+  "FW-D5": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Stepping foot when attacking a half-long or half-high ball with the forehand",
+   "kind": "disputed"
+  },
+  "FW-G1": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Low, wide, springy base between shots; small rhythm; pre-movement neutral at the opponent's contact",
+   "kind": "good_form"
+  },
+  "FW-G2": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "First step starts at the opponent's contact, not after the bounce",
+   "kind": "good_form"
+  },
+  "FW-G3": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Racket held in front while the feet move; backswing on or after landing; feet never trail the hand",
+   "kind": "good_form"
+  },
+  "FW-G4": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "One decisive movement matched to the distance; balanced on arrival; contact at a constant distance from the body",
+   "kind": "good_form"
+  },
+  "FW-G5": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Stance width constant through the move; head and shoulder height constant (glide)",
+   "kind": "good_form"
+  },
+  "FW-G6": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Short ball: step in with the weight over the step, chest over the table, then straight back out",
+   "kind": "good_form"
+  },
+  "FW-G7": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Middle ball: right foot back and out to make space (or a body turn on fast balls)",
+   "kind": "good_form"
+  },
+  "FW-G8": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Deep or body ball: step back first, then forward into the shot",
+   "kind": "good_form"
+  },
+  "FW-G9": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "Recovery after every shot: the trailing foot follows; feet reset after a push; recovery toward the likely next ball",
+   "kind": "good_form"
+  },
+  "FW-G10": {
+   "file": "fundamentals/footwork.md",
+   "stroke": "footwork",
+   "title": "The same stroke shape from every position on the table",
+   "kind": "good_form"
+  },
+  "GRE-01": {
+   "file": "fundamentals/grip_and_equipment.md",
+   "stroke": "grip_and_equipment",
+   "title": "Tense grip before contact (death grip, early squeeze) [both wings]",
+   "kind": "fault"
+  },
+  "GRE-02": {
+   "file": "fundamentals/grip_and_equipment.md",
+   "stroke": "grip_and_equipment",
+   "title": "Racket tip held up by the grip: curled index finger, fist grip, cocked wrist",
+   "kind": "fault"
+  },
+  "GRE-03": {
+   "file": "fundamentals/grip_and_equipment.md",
+   "stroke": "grip_and_equipment",
+   "title": "Loose or hollow grip at contact: racket face unstable [both wings]",
+   "kind": "fault"
+  },
+  "GRE-04": {
+   "file": "fundamentals/grip_and_equipment.md",
+   "stroke": "grip_and_equipment",
+   "title": "Thumb and index finger misplaced on the blade",
+   "kind": "fault"
+  },
+  "GRE-05": {
+   "file": "fundamentals/grip_and_equipment.md",
+   "stroke": "grip_and_equipment",
+   "title": "Grip rotated off-centre: forehand- or backhand-dominant grip",
+   "kind": "fault"
+  },
+  "GRE-06": {
+   "file": "fundamentals/grip_and_equipment.md",
+   "stroke": "grip_and_equipment",
+   "title": "Free hand used to regrip after the serve",
+   "kind": "fault"
+  },
+  "GRE-07": {
+   "file": "fundamentals/grip_and_equipment.md",
+   "stroke": "grip_and_equipment",
+   "title": "Serving grip clamped tight",
+   "kind": "fault"
+  },
+  "GRE-D1": {
+   "file": "fundamentals/grip_and_equipment.md",
+   "stroke": "grip_and_equipment",
+   "title": "Grip depth",
+   "kind": "disputed"
+  },
+  "GRE-D2": {
+   "file": "fundamentals/grip_and_equipment.md",
+   "stroke": "grip_and_equipment",
+   "title": "Changing grip between forehand and backhand",
+   "kind": "disputed"
+  },
+  "GRE-D3": {
+   "file": "fundamentals/grip_and_equipment.md",
+   "stroke": "grip_and_equipment",
+   "title": "Thumb on the backhand",
+   "kind": "disputed"
+  },
+  "GRE-D4": {
+   "file": "fundamentals/grip_and_equipment.md",
+   "stroke": "grip_and_equipment",
+   "title": "Serving grip",
+   "kind": "disputed"
+  },
+  "GRE-D5": {
+   "file": "fundamentals/grip_and_equipment.md",
+   "stroke": "grip_and_equipment",
+   "title": "Tacky forehand rubber",
+   "kind": "disputed"
+  },
+  "GRE-G1": {
+   "file": "fundamentals/grip_and_equipment.md",
+   "stroke": "grip_and_equipment",
+   "title": "Light hold between shots and in the backswing; firm only for an instant at contact",
+   "kind": "good_form"
+  },
+  "GRE-G2": {
+   "file": "fundamentals/grip_and_equipment.md",
+   "stroke": "grip_and_equipment",
+   "title": "Thumb and index finger in contact with the blade, no gaps; a thumb-index pinch kept",
+   "kind": "good_form"
+  },
+  "GRE-G3": {
+   "file": "fundamentals/grip_and_equipment.md",
+   "stroke": "grip_and_equipment",
+   "title": "Index finger along the lower part of the backhand face; thumb on the forehand face",
+   "kind": "good_form"
+  },
+  "GRE-G4": {
+   "file": "fundamentals/grip_and_equipment.md",
+   "stroke": "grip_and_equipment",
+   "title": "Ready position: tip level or slightly down, wrist not cocked up, racket roughly in line with the forearm",
+   "kind": "good_form"
+  },
+  "GRE-G5": {
+   "file": "fundamentals/grip_and_equipment.md",
+   "stroke": "grip_and_equipment",
+   "title": "Racket angle turns freely between forehand and backhand",
+   "kind": "good_form"
+  },
+  "GRE-G6": {
+   "file": "fundamentals/grip_and_equipment.md",
+   "stroke": "grip_and_equipment",
+   "title": "Face stable at contact on drives and blocks (no flutter)",
+   "kind": "good_form"
+  },
+  "GRE-G7": {
+   "file": "fundamentals/grip_and_equipment.md",
+   "stroke": "grip_and_equipment",
+   "title": "After serving, back to the playing grip one-handed, free hand away from the racket",
+   "kind": "good_form"
+  },
+  "GRE-G8": {
+   "file": "fundamentals/grip_and_equipment.md",
+   "stroke": "grip_and_equipment",
+   "title": "Equipment matched to level: control and spin before speed",
+   "kind": "good_form"
+  },
+  "MP-01": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Switching off after a strong shot or own serve",
+   "kind": "fault"
+  },
+  "MP-02": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Guard down when ahead: a comfortable lead lost through own errors",
+   "kind": "fault"
+  },
+  "MP-03": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Tilt: visible frustration followed by an error run",
+   "kind": "fault"
+  },
+  "MP-04": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Rushed restart: no reset after lost points",
+   "kind": "fault"
+  },
+  "MP-05": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Fearful, static receive posture",
+   "kind": "fault"
+  },
+  "MP-06": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Tension held through the point; stiffening at tight scores",
+   "kind": "fault"
+  },
+  "MP-07": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Retreat to safe or timid choices under pressure",
+   "kind": "fault"
+  },
+  "MP-08": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Over-correcting after a miss",
+   "kind": "fault"
+  },
+  "MP-D1": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Target emotional state in matches",
+   "kind": "disputed"
+  },
+  "MP-D2": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Pressure breakdowns: skill or mind?",
+   "kind": "disputed"
+  },
+  "MP-D3": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Real matches as a practice ground",
+   "kind": "disputed"
+  },
+  "MP-D4": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Training into fatigue",
+   "kind": "disputed"
+  },
+  "MP-D5": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Session warm-up",
+   "kind": "disputed"
+  },
+  "MP-D6": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Adult amateurs: rebuild or adjust a stroke",
+   "kind": "disputed"
+  },
+  "MP-G1": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Holds a low ready posture after own attack and serve until the ball is dead [hi0AJuu60eE @ 8:52-9:29]",
+   "kind": "good_form"
+  },
+  "MP-G2": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Calm, consistent between-point routine; slows down after lost points; settled before the server tosses [YkvbeMi7tr8 @ 3:12-3:46]",
+   "kind": "good_form"
+  },
+  "MP-G3": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Neutral or respectful reaction to the opponent's lucky balls and shouts, then straight back to routine [AQdn5-yiKnQ @ 5:50-5:54]",
+   "kind": "good_form"
+  },
+  "MP-G4": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Loose shoulders and hands between balls; tension only during the stroke [C2JRWsTGOZw @ 4:16-4:22]",
+   "kind": "good_form"
+  },
+  "MP-G5": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Uses the timeout or a stoppage to break a run: stays active, walks, resets tactics [sHVuf2eYr6c @ 6:43-6:59]",
+   "kind": "good_form"
+  },
+  "MP-G6": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Same shot choices at tight scores as earlier when they were working",
+   "kind": "good_form"
+  },
+  "MP-G7": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "After a miss, the next stroke keeps its shape with a small adjustment [P_Jjj3Bmfow @ 10:30-10:45]",
+   "kind": "good_form"
+  },
+  "MP-G8": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Active receive stance: low, feet moving during the toss, eyes on the server's racket [VOX-e4IR2xg @ 11:12-11:30]",
+   "kind": "good_form"
+  },
+  "MP-G9": {
+   "file": "fundamentals/mental_and_practice.md",
+   "stroke": "mental_and_practice",
+   "title": "Lead kept: the same intensity and error rate at 8-3 as at 8-8",
+   "kind": "good_form"
+  },
+  "RPS-01": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Standing up: high centre of gravity with straight legs between shots",
+   "kind": "fault"
+  },
+  "RPS-02": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Weight back: sitting on the heels, hips behind the feet",
+   "kind": "fault"
+  },
+  "RPS-03": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Feet too narrow (or, less often, far too wide)",
+   "kind": "fault"
+  },
+  "RPS-04": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Wrong distance from the table: hugging the end line (or standing too far)",
+   "kind": "fault"
+  },
+  "RPS-05": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Racket dropped low, arm slack between shots [both wings]",
+   "kind": "fault"
+  },
+  "RPS-06": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Dead legs: still, straight legs while waiting, then a sudden start",
+   "kind": "fault"
+  },
+  "RPS-07": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Turned forehand stance held while the ball's direction is still unknown",
+   "kind": "fault"
+  },
+  "RPS-08": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Right foot or right shoulder pushed well forward through backhand exchanges",
+   "kind": "fault"
+  },
+  "RPS-09": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Lateral base position off: backhand corner left open, or forehand left open",
+   "kind": "fault"
+  },
+  "RPS-10": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Low the wrong way: hip hinge with straight legs, folded waist, or a frozen deep squat",
+   "kind": "fault"
+  },
+  "RPS-11": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Pigeon-toed stance: toes and knees turned in",
+   "kind": "fault"
+  },
+  "RPS-12": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Exaggerated hopping: big vertical bounces and head bobbing while waiting",
+   "kind": "fault"
+  },
+  "RPS-13": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Guessing: weight or body committed to one side before the opponent's contact",
+   "kind": "fault"
+  },
+  "RPS-14": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Racket not compact or not centred: parked on one wing, arms spread, elbows out",
+   "kind": "fault"
+  },
+  "RPS-D1": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Base stance of a forehand-dominant player (right-hander)",
+   "kind": "disputed"
+  },
+  "RPS-D2": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Racket and body right after the player's own serve",
+   "kind": "disputed"
+  },
+  "RPS-D3": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Visible bounce between shots",
+   "kind": "disputed"
+  },
+  "RPS-D4": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Knee direction in the stance",
+   "kind": "disputed"
+  },
+  "RPS-D5": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Weight split between the legs while waiting (right-hander)",
+   "kind": "disputed"
+  },
+  "RPS-G1": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Feet wider than the shoulders (about 1.25-1.5 shoulder widths), same width for both wings",
+   "kind": "good_form"
+  },
+  "RPS-G2": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Knees moderately bent, trunk inclined forward, chest over the knees; navel near table height",
+   "kind": "good_form"
+  },
+  "RPS-G3": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Weight on the front of the feet, not the heels, not up on the toes",
+   "kind": "good_form"
+  },
+  "RPS-G4": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Core braced, hips not sitting behind the heels, no hip hinge with straight legs",
+   "kind": "good_form"
+  },
+  "RPS-G5": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Racket in front, roughly centred, at or above table height; elbow in front of the trunk, close to the body; free hand up",
+   "kind": "good_form"
+  },
+  "RPS-G6": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "A gap to the table, still within touching distance (about 50 cm to an arm's length; more for loopers and tall players)",
+   "kind": "good_form"
+  },
+  "RPS-G7": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Neutral rally stance square or slightly staggered (right foot up to half a foot back); turned only once the forehand is chosen",
+   "kind": "good_form"
+  },
+  "RPS-G8": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Lateral base slightly toward the backhand: right shoulder near the centre line, left foot near the backhand sideline",
+   "kind": "good_form"
+  },
+  "RPS-G9": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Low and active straight after the serve, racket up in front",
+   "kind": "good_form"
+  },
+  "RPS-G10": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Legs loaded and ready to move, with at most a small rhythm and a steady head",
+   "kind": "good_form"
+  },
+  "RPS-G11": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Toes slightly turned out, knees over the feet",
+   "kind": "good_form"
+  },
+  "RPS-G12": {
+   "file": "fundamentals/ready_position_and_stance.md",
+   "stroke": "ready_position_and_stance",
+   "title": "Head up, eyes and chest toward the opponent",
+   "kind": "good_form"
+  },
+  "SRT-01": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "Late read in rallies: first move starts after the ball crosses the net [both wings]",
+   "kind": "fault"
+  },
+  "SRT-02": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "Rushing: contact too early for the ball and the stroke [both wings]",
+   "kind": "fault"
+  },
+  "SRT-03": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "Not reading the reply to the player's own serve or attack [both wings]",
+   "kind": "fault"
+  },
+  "SRT-04": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "Committing before the read: moving, swinging or guessing before the opponent's contact [both wings]",
+   "kind": "fault"
+  },
+  "SRT-05": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "Late preparation: backswing starts at or after the bounce [both wings]",
+   "kind": "fault"
+  },
+  "SRT-06": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "Backspin amount misread on pushes and chops [both wings]",
+   "kind": "fault"
+  },
+  "SRT-07": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "Topspin amount misread when blocking or countering a loop [both wings]",
+   "kind": "fault"
+  },
+  "SRT-08": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "One response for every spin: errors that follow the incoming ball type (pattern) [both wings]",
+   "kind": "fault"
+  },
+  "SRT-09": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "Fast ball allowed to drop: waiting on a ball that should be met early [both wings]",
+   "kind": "fault"
+  },
+  "SRT-10": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "Tense hand: no relax-then-accelerate at contact (feel and spin lost) [both wings]",
+   "kind": "fault"
+  },
+  "SRT-11": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "Not watching the ball to the end: no feedback after an error [both wings]",
+   "kind": "fault"
+  },
+  "SRT-D1": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "Default contact phase in a neutral topspin rally (no pace to borrow, no chance ball)",
+   "kind": "disputed"
+  },
+  "SRT-D2": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "Block timing against a heavy loop",
+   "kind": "disputed"
+  },
+  "SRT-D3": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "When the backswing starts",
+   "kind": "disputed"
+  },
+  "SRT-G1": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "Head and eyes back on the opponent before their contact, after every own shot",
+   "kind": "good_form"
+  },
+  "SRT-G2": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "Still and balanced until the opponent's contact, then a smooth first move (no pre-commit)",
+   "kind": "good_form"
+  },
+  "SRT-G3": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "First move toward a switched ball starts at about the opponent's contact",
+   "kind": "good_form"
+  },
+  "SRT-G4": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "Backswing finished before the bounce; forward swing starts about at the bounce (peak timing)",
+   "kind": "good_form"
+  },
+  "SRT-G5": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "Ball allowed into the hitting zone: contact in front with the elbow bent, not at arm's length",
+   "kind": "good_form"
+  },
+  "SRT-G6": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "Phase matched to the pace: compact and early on fast balls, fuller and later on slow balls and backspin",
+   "kind": "good_form"
+  },
+  "SRT-G7": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "Racket path and finish visibly differ with the incoming spin, with good outcomes on each",
+   "kind": "good_form"
+  },
+  "SRT-G8": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "After the player's own loop against backspin, racket height and face reset for the topspin reply",
+   "kind": "good_form"
+  },
+  "SRT-G9": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "After serving, head up to the receiver; steps back on flicks, stays in on pushes",
+   "kind": "good_form"
+  },
+  "SRT-G10": {
+   "file": "fundamentals/spin_reading_and_timing.md",
+   "stroke": "spin_reading_and_timing",
+   "title": "Watches the ball until it lands, also after an error",
+   "kind": "good_form"
+  }
+ }
+}

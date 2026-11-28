@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Review for training · Match Analyzer{% endblock %}
+{% block body %}
+<section class="card">
+  <p class="eyebrow">Admin · temporary</p>
+  <h1>Review for training</h1>
+  <p class="lead">Check what the analysis found, one short clip at a time: approve it, or say what it really is. Your answers
+    train the models and measure them. They never change a match, its report or its statistics.</p>
+  {% if request.query_params.get('msg') %}<p class="ok-msg" role="status">{{ request.query_params.get('msg') }}</p>{% endif %}
+  {% if error %}<p class="warn" role="alert">{{ error }}</p>{% endif %}
+  <div class="rvh-stats">
+    <div><b>{{ (tot.done or 0)|num }}</b><span>of {{ (tot.n or 0)|num }} checked</span></div>
+    <div><b>{{ (tot.ok or 0)|num }}</b><span>right as proposed</span></div>
+    <div><b>{{ (tot.fixed or 0)|num }}</b><span>corrected</span></div>
+    <div><b>{{ '%d%%'|format(100 * (tot.ok or 0) / ((tot.ok or 0) + (tot.fixed or 0))) if (tot.ok or 0) + (tot.fixed or 0) else '–' }}</b><span>the analysis was right</span></div>
+  </div>
+  <div class="actions">
+    <a class="button primary" href="/admin/review/check">Start checking (most useful first)</a>
+    <a class="button" href="/admin/review/check?kind=serve">Serves</a>
+    <a class="button" href="/admin/review/check?kind=toss">Tosses</a>
+    <a class="button" href="/admin/review/check?kind=non">Proposed non-strokes</a>
+    <a class="button" href="/admin/review/check?split=test">Test set</a>
+  </div>
+</section>
+
+<section class="card">
+  <h2 class="section">Training videos</h2>
+  {% if not corpus %}
+  <p class="muted">None yet. Put the videos in a folder (for example <code>matches_training</code> next to <code>matches</code>), then:</p>
+  <pre class="small">python eval/corpus.py add "..\matches_training"
+python eval/corpus.py prep        (people and table: about 4 min per 10 min of video)
+  -> confirm the two players of each video here
+python eval/corpus.py run         (the analysis)
+python eval/corpus.py ai          (the AI stroke check: real AI usage)</pre>
+  {% else %}
+  <p class="small">{% for s, n in states.items() %}<span class="tag">{{ {'new': 'waiting to start', 'prepped': 'players to confirm', 'picked': 'players confirmed', 'analysed': 'analysed', 'checked': 'AI-checked', 'skipped': 'left out', 'removed': 'removed'}.get(s, s) }}: {{ n }}</span> {% endfor %}</p>
+  {% set todo = corpus|selectattr('state', 'equalto', 'prepped')|rejectattr('error')|list %}
+  {% if todo %}<p><a class="button primary" href="/admin/review/pick/{{ todo[0].cid }}">Confirm the players ({{ todo|length }} videos waiting)</a></p>{% endif %}
+  <details><summary>All {{ corpus|length }} videos</summary>
+    <table class="small rvh-table"><thead><tr><th>Video</th><th>State</th><th>Set</th><th></th></tr></thead><tbody>
+    {% for c in corpus %}<tr><td>{{ c.title[:80] }}</td><td>{{ c.state }}{% if c.error %} <span class="warn">· {{ c.error[:80] }}</span>{% endif %}</td>
+      <td>{{ c.split }}</td><td>{% if c.state in ('prepped', 'picked') %}<a href="/admin/review/pick/{{ c.cid }}">players</a>{% endif %}</td></tr>{% endfor %}
+    </tbody></table></details>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2 class="section">The queue</h2>
+  {% if waiting %}<form method="post" action="/admin/review/build"><p>{{ waiting }} finished {{ 'run is' if waiting == 1 else 'runs are' }} not in the queue yet.
+    <button class="primary">Add {{ 'it' if waiting == 1 else 'them' }} to the queue</button></p></form>{% endif %}
+  {% if per %}
+  <table class="small rvh-table"><thead><tr><th>Video</th><th>Set</th><th>Checked</th><th>Right as proposed</th><th></th></tr></thead><tbody>
+  {% for p in per %}<tr><td>{{ p.title[:70] }}</td><td>{{ p.split }}</td><td>{{ p.done or 0 }} / {{ p.n }}</td>
+    <td>{{ '%d%%'|format(100 * (p.ok or 0) / ((p.ok or 0) + (p.fixed or 0))) if (p.ok or 0) + (p.fixed or 0) else '–' }}</td>
+    <td><a href="/admin/review/check?src={{ p.src }}&amp;key={{ p.key }}&amp;order=time">check</a></td></tr>{% endfor %}
+  </tbody></table>
+  {% else %}<p class="muted">Empty.</p>{% endif %}
+  <p class="muted small">Test set (never trained on): matches {{ splits.test_matches|join(', ') }} and about {{ (100 * splits.test_corpus_share)|int }}% of the
+    training videos (chosen by their id, so a video always stays on the same side). Set in <code>eval/splits.json</code>.</p>
+  <form method="post" action="/admin/review/export"><p><button>Write the checked labels to eval/labels/review_labels.json</button>
+    {% if exported.n %}<span class="muted small">last written: {{ exported.n }} items</span>{% endif %}</p></form>
+</section>
+<style>
+  .rvh-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+  .rvh-stats div { background: var(--raise); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .rvh-stats b { display: block; font-size: 24px; }
+  .rvh-stats span { color: var(--muted); font-size: 13px; }
+  .rvh-table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  .rvh-table th, .rvh-table td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .ok-msg { background: var(--ok-bg); border-radius: 8px; padding: 6px 10px; }
+  pre { white-space: pre-wrap; background: var(--raise); padding: 10px; border-radius: 8px; }
+  @media (max-width: 700px) { .rvh-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+{% endblock %}

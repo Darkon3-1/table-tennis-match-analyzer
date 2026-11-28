@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Strokes · {{ m.title }}{% endblock %}
+{% block body %}
+{% set vn = viewer_notes(m, u) %}{% set vis = vision_strokes(m) %}
+{% macro mc(lv) %}<span class="mc {{ lv or 'none' }}">{% if lv %}{{ lv }}<span class="mc-x"> confidence</span>{% else %}not detected{% endif %}</span>{% endmacro %}
+<section class="card">
+  <h1>{{ m.title }}: measurements</h1>
+  <p class="muted">Corrections here (not a stroke, not me, stroke type) are used when the report is updated or re-analysed.</p>
+  <p class="muted">Measured from your body position in the video. These are measurements, not verdicts: the AI check
+  against the rulebook decides what counts as an issue.</p>
+  <div class="stats">
+    <div><b>{{ meas.strokes }}</b><span>strokes found{% if meas.sent_to_ai %} ({{ meas.sent_to_ai }} unclear ones go to the AI to sort){% endif %}</span></div>
+    <div><b>{{ ((meas.ready_posture.share_tall * 100)|round|int ~ '%') if meas.ready_posture.share_tall is not none else '–' }}</b>
+      <span>of waiting positions standing too upright ({{ meas.ready_posture.tall }} of {{ meas.ready_posture.judged }})</span></div>
+    <div><b>{{ (meas.backhand_drive_arm.median_elbow_contact ~ '°') if meas.backhand_drive_arm.median_elbow_contact else '–' }}</b>
+      <span>elbow angle at contact on backhand drives (180° = straight arm; {{ meas.backhand_drive_arm.strokes }} drive{{ 's' if meas.backhand_drive_arm.strokes != 1 }})</span></div>
+    <div><b>{{ ((meas.free_arm.share_low * 100)|round|int ~ '%') if meas.free_arm.share_low is not none else '–' }}</b>
+      <span>of strokes with the free hand at hip height or lower at contact (on backhands a hand near the waist is fine)</span></div>
+  </div>
+</section>
+
+<section class="card" id="player">
+  <video id="vid" aria-label="Clip player" controls playsinline muted preload="none" class="clip hidden"></video>
+  <div class="row">
+    <span class="muted" id="now" role="status">Pick a stroke to play its clip.</span>
+    <label class="muted">Speed
+      <select id="rate"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option></select>
+    </label>
+  </div>
+</section>
+
+<section class="card">
+  {% if vis %}<details class="vhelp"><summary>Ball and racket: what the numbers mean</summary>
+    <ul class="small">
+      <li><b>Contact</b>: where the ball met the racket, as a share of your height (ankles 0%, top of the head 100%) and the
+        body level that is. Centimetres above the table are shown only when the table itself gave the scale.</li>
+      <li><b>Racket</b>: its path at contact. <i>Under</i> the ball = push or chop; <i>through</i> it = drive or block;
+        <i>over</i> it = topspin or loop.</li>
+      <li><b>Ball after</b>: whether the ball went up or down in the picture after contact.</li>
+      <li>Each value has a confidence. <span class="mc none">not detected</span> means the ball or racket wasn't found well
+        enough at that stroke: no guess is made.</li>
+    </ul></details>
+  {% else %}<p class="muted small">Ball tracking hasn't run for this {{ 'session' if m.kind == 'training' else 'match' }}: contact
+    height and racket path appear here once it has (<a href="/matches/{{ m.id }}#ball">match page</a>).</p>{% endif %}
+  <div class="scroll">
+  <table class="strokes measure">
+    <tr><th>Time</th><th>Stroke</th><th>Elbow contact / finish</th><th>Waiting (thigh / trunk)</th>{% if vis %}<th>Ball and racket</th>{% endif %}<th><span class="sr-only">Clip</span></th><th>Correct it</th></tr>
+    {% for r in rows %}{% set rt = '%d:%05.2f'|format(r.t // 60, r.t % 60) %}
+    {% set side_ok = r.side and r.side != 'unclear' %}{% set fam_ok = r.family and r.family != 'unclear' %}
+    <tr>
+      <td class="t">{{ rt }}</td>
+      <td>{% if r.fixed %}<b>{{ r.fixed }}</b> <span class="muted small">(your correction)</span>{% else %}{% if side_ok and fam_ok %}{{ r.side }} {{ r.family }}{% elif fam_ok %}{{ r.family|capitalize }} <span class="muted small">(side unclear)</span>{% elif side_ok %}{{ r.side }} <span class="muted small">(type unclear)</span>{% else %}Unclear{% endif %}{% if r.needs_ai %} <span class="tag" title="The AI sorts this one">AI check</span>{% endif %}{% endif %}
+        {% if r.corr in ('not_stroke', 'not_me') %}<span class="tag">{{ 'not a stroke' if r.corr == 'not_stroke' else 'not me' }}</span>{% endif %}</td>
+      <td class="t">{% if r.elbow_c or r.elbow_f %}{{ (r.elbow_c|round|int ~ '°') if r.elbow_c else '–' }} / {{ (r.elbow_f|round|int ~ '°') if r.elbow_f else '–' }}{% else %}–{% endif %}</td>
+      <td class="t">{% if r.thigh_r is not none or r.trunk_r is not none %}{{ (r.thigh_r|round|int ~ '°') if r.thigh_r is not none else '–' }} / {{ (r.trunk_r|round|int ~ '°') if r.trunk_r is not none else '–' }}{% else %}–{% endif %}</td>
+      {% if vis %}{% set v = vis.get('%.2f'|format(r.t)) or {} %}
+      <td class="ballcell">
+        <div><span class="bk">Contact</span> {% if v.height %}{{ v.height.pct }}% of height ({{ v.height.body }}){% if v.height.cm is not none %}, {{ v.height.cm }} cm above the table{% endif %} {{ mc(v.height.level) }}{% else %}{{ mc(none) }}{% endif %}</div>
+        <div><span class="bk">Racket</span> {% if v.path and v.path.label != 'unknown' %}{{ v.path.label }} the ball {{ mc(v.path.level) }}{% else %}{{ mc(none) }}{% endif %}</div>
+        <div><span class="bk">Ball after</span> {% if v.ball_out %}{{ v.ball_out.vertical }} {{ mc(v.ball_out.level) }}{% else %}{{ mc(none) }}{% endif %}</div>
+      </td>{% endif %}
+      <td><button class="play" data-t="{{ r.t }}" aria-label="Play stroke at {{ rt }}">Play</button>
+          {% if r.corr not in ('not_stroke', 'not_me') %}{% set nn = vn.count(r.t) %}<a class="vwlink" href="/matches/{{ m.id }}/view?t={{ r.t }}" aria-label="Open the stroke at {{ rt }} in the viewer{{ (' (' ~ nn ~ ' notes)') if nn }}">Viewer{{ (' (' ~ nn ~ ')') if nn }}</a>
+          <a class="vwlink" href="/compare/strokes?a={{ m.id }}&amp;ta={{ '%.2f'|format(r.t) }}" aria-label="Compare the stroke at {{ rt }} side by side with another stroke">Compare</a>{% endif %}
+          <a class="muted" href="/matches/{{ m.id }}/file/s_{{ '%.2f'|format(r.t) }}.jpg" target="_blank" aria-label="Frame sheet for stroke at {{ rt }} (opens in new tab)">frames</a></td>
+      <td class="fix" data-t="{{ r.t }}">
+        {% if r.corr %}<button data-kind="{{ r.corr }}" data-value="__undo__" aria-label="Undo correction for stroke at {{ rt }}">Undo</button>
+        {% else %}<button data-kind="not_stroke" aria-label="Stroke at {{ rt }} is not a stroke">Not a stroke</button> <button data-kind="not_me" aria-label="Stroke at {{ rt }} is not me">Not me</button>
+        <select data-kind="type" aria-label="Correct stroke type at {{ rt }}"><option value="">type…</option>
+          {% for sd in ['FH', 'BH'] %}{% for f in ['serve', 'push', 'flick', 'drive', 'loop', 'block', 'counter', 'smash'] %}<option>{{ sd }} {{ f }}</option>{% endfor %}{% endfor %}
+        </select> <button type="button" class="settype" aria-label="Set stroke type at {{ rt }}">Set</button>{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  async function send(t,kind,value){
+    const fd=new FormData();fd.append('kind',kind);fd.append('t',t);fd.append('value',value||'');
+    const r=await fetch('/matches/{{ m.id }}/correct',{method:'POST',body:fd,headers:{'x-requested-with':'fetch'}});
+    if(r.ok)location.reload();else alert('Could not save the correction');
+  }
+  document.querySelectorAll('td.fix button:not(.settype)').forEach(b=>b.onclick=()=>send(b.closest('td').dataset.t,b.dataset.kind,b.dataset.value));
+  // stroke type is sent only on an explicit "Set", so arrowing through the list never saves a wrong type
+  document.querySelectorAll('td.fix button.settype').forEach(b=>b.onclick=()=>{
+    const s=b.closest('td').querySelector('select'); if(s.value)send(b.closest('td').dataset.t,'type',s.value); else s.focus();
+  });
+})();
+(function(){
+  const v=document.getElementById('vid'), rate=document.getElementById('rate'), now=document.getElementById('now');
+  rate.onchange=()=>{v.playbackRate=+rate.value};
+  document.querySelectorAll('button.play').forEach(b=>b.onclick=()=>{
+    v.classList.remove('hidden'); now.textContent='Loading clip at '+b.closest('tr').cells[0].textContent+'…';
+    v.src='/matches/{{ m.id }}/clip?t='+b.dataset.t; v.playbackRate=+rate.value;
+    now.textContent='Stroke at '+b.closest('tr').cells[0].textContent+' (contact about 1.2 s in)';
+    v.defaultPlaybackRate=+rate.value; v.playbackRate=+rate.value; v.play().catch(()=>{});   // play() loads the clip (preload is 'none')
+    document.getElementById('player').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });
+})();
+</script>
+{% endblock %}

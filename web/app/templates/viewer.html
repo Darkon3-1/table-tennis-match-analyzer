@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Stroke {{ ts }} · {{ m.title }} · Match Analyzer{% endblock %}
+{% macro tfmt(x) %}{{ '%d:%05.2f'|format(x // 60, x % 60) }}{% endmacro %}
+{% block body %}
+<p class="crumbs"><a href="{{ back[0] }}">← {{ back[1] }}</a>{% if role == 'owner' and back[0].endswith('/report') %} · <a href="/matches/{{ m.id }}/strokes">All strokes</a>{% endif %}</p>
+<section class="card vw-head">
+  <div>
+    <p class="eyebrow">{{ m.title }}{% if idx %} · stroke {{ idx }} of {{ n_strokes }}{% endif %}</p>
+    <h1>Stroke at {{ ts }}{% if kind %} <span class="tag">{{ kind }}</span>{% endif %}</h1>
+    <p class="muted small">{% if blur %}Other people in this clip are blurred. {% endif %}Step through the stroke frame by frame, draw on a paused frame and leave notes{% if role == 'coach' %} for the player{% endif %}.</p>
+  </div>
+  <nav class="vw-nav" aria-label="Other strokes">
+    {% if prev is not none %}<a class="button" href="/matches/{{ m.id }}/view?t={{ prev }}" aria-label="Previous stroke, at {{ tfmt(prev) }}">← {{ tfmt(prev) }}</a>{% endif %}
+    {% if next is not none %}<a class="button" href="/matches/{{ m.id }}/view?t={{ next }}" aria-label="Next stroke, at {{ tfmt(next) }}">{{ tfmt(next) }} →</a>{% endif %}
+    {% if role == 'owner' %}<a class="button" href="/matches/{{ m.id }}/watch?t={{ t }}&amp;back=/matches/{{ m.id }}/view%3Ft%3D{{ t }}" aria-label="Watch the whole picture around {{ tfmt(t) }}">Wider view ±3 s</a>{% endif %}
+  </nav>
+</section>
+
+<div class="vw" id="viewer" data-mid="{{ m.id }}" data-t="{{ t }}" data-open="{{ open_note or '' }}">
+  <section class="card vw-main" aria-label="Stroke player">
+    <div class="vw-stage" id="stage">
+      <video id="vv" playsinline muted preload="auto" src="/matches/{{ m.id }}/clip?t={{ t }}" aria-label="Stroke clip"></video>
+      <canvas id="vc" aria-hidden="true"></canvas>
+      <p class="vw-msg" id="vmsg">Loading the clip…</p>
+    </div>
+    <div class="vw-time">
+      <div class="vw-scrub" id="scrubbox">
+        <input type="range" id="scrub" min="0" max="2" step="any" value="0" aria-label="Position in the clip">
+        <span class="vw-cmark" id="cmark" hidden><span>contact</span></span>
+      </div>
+      <span class="vw-clock" id="clock" aria-live="off">{{ ts }}</span>
+    </div>
+    <div class="vw-controls">
+      <button type="button" id="bprev" title="Previous frame (,)" aria-label="Previous frame">‹ Frame</button>
+      <button type="button" id="bplay" class="primary vw-play">Play</button>
+      <button type="button" id="bnext" title="Next frame (.)" aria-label="Next frame">Frame ›</button>
+      <button type="button" id="bcontact" title="Jump to the moment of contact">Contact</button>
+      <div class="seg vw-speed" role="group" aria-label="Playback speed">
+        <button type="button" data-rate="0.25" aria-pressed="false">0.25×</button>
+        <button type="button" data-rate="0.5" aria-pressed="true">0.5×</button>
+        <button type="button" data-rate="1" aria-pressed="false">1×</button>
+      </div>
+      <label class="check vw-skel"><input type="checkbox" id="skel" checked> Skeleton</label>
+      <label class="check vw-skel" id="ballbox"><input type="checkbox" id="balls" checked disabled> Ball + table</label>
+    </div>
+    <div class="vw-tools" role="toolbar" aria-label="Drawing tools">
+      <div class="seg" role="group" aria-label="Tool">
+        <button type="button" data-tool="none" aria-pressed="true" title="Watch: tap the picture to play or pause">Watch</button>
+        <button type="button" data-tool="pen" aria-pressed="false">Pen</button>
+        <button type="button" data-tool="line" aria-pressed="false">Line</button>
+        <button type="button" data-tool="circle" aria-pressed="false">Circle</button>
+        <button type="button" data-tool="angle" aria-pressed="false" title="Tap three points: end, corner, end">Angle</button>
+      </div>
+      <div class="vw-colors" role="group" aria-label="Colour">
+        {% for c in colors %}<button type="button" data-color="{{ c }}" style="--sw: {{ c }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-label="Colour {{ ['orange', 'blue', 'green', 'yellow', 'red', 'white'][loop.index0] }}"></button>{% endfor %}
+      </div>
+      <button type="button" id="bundo">Undo</button>
+      <button type="button" id="bclear">Clear</button>
+      <label class="check vw-auto" id="autobox" hidden><input type="checkbox" id="autoang"> Auto angle</label>
+    </div>
+    <p class="muted small vw-ballnote" id="ballnote" role="status"></p>
+    <p class="muted small vw-hint" id="hint">Keys: <kbd>,</kbd> and <kbd>.</kbd> step one frame, <kbd>space</kbd> plays or pauses.
+      Pick a tool to draw on the paused frame.</p>
+    <form class="vw-save" id="fsave">
+      <input type="text" id="dtext" maxlength="1000" placeholder="Comment for this drawing (optional)" aria-label="Comment for this drawing (optional)">
+      <button class="primary" id="bsave" disabled>Save drawing</button>
+    </form>
+  </section>
+
+  <aside class="card vw-side" aria-labelledby="notes-h">
+    <h2 id="notes-h">Notes on this stroke</h2>
+    <form class="vw-comment" id="fcomment">
+      <textarea id="ctext" rows="2" maxlength="1000" placeholder="Comment at this moment" aria-label="Comment at this moment"></textarea>
+      <div class="vw-row">
+        <button id="bcomment">Add comment at <span class="vw-at">{{ ts }}</span></button>
+        <button type="button" id="brec" class="vw-rec" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span id="brec-l">Record voice note</span></button>
+        <span class="muted small" id="rtime" aria-live="polite"></span>
+      </div>
+      <div class="vw-voice hidden" id="vpreview">
+        <audio id="raudio" controls preload="auto"></audio>
+        <div class="vw-row"><button type="button" class="primary" id="rsave">Save voice note</button><button type="button" id="rdiscard">Discard</button></div>
+      </div>
+    </form>
+    <p class="muted small" id="nstatus" role="status"></p>
+    <ul class="vw-notes" id="notes" aria-label="Saved notes and drawings"><li class="muted small">Loading notes…</li></ul>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('viewer.js') }}"></script>{% endblock %}

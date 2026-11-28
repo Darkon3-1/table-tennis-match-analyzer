@@ -1,0 +1,85 @@
+# Never pushed: videos, data, personal files, keys, model weights, downloads, logs.
+
+# videos and footage
+videos/
+matches/
+matches_training/
+test_analysis/
+*.mp4
+*.mkv
+*.mov
+*.webm
+*.avi
+*.m4v
+
+# working data and downloads
+archives/
+history/
+logs/
+manifests/
+rulebook_work/
+video_index.csv
+missing_videos.csv
+*.log
+download_*.sh
+ASTRA_BUILD_PROMPT.md
+SUPERSEDED_cv_pipeline_spec.md
+
+# the app's data: database, uploads, runs, corpus, eval copies, review clips
+web/data/
+*.db
+*.db-wal
+*.db-shm
+*.db.*
+
+# secrets and local settings
+.env
+.env.*
+*.key
+secret*
+web/.claude/
+.claude/
+
+# environments, third-party code, model weights
+.venv*/
+web/.venv-rocm/
+web/third_party/
+web/models/
+_downloads/
+*.onnx
+*.pt
+*.pth
+*.npz
+*.zip
+__pycache__/
+*.pyc
+
+# generated eval files and backups
+web/eval/cache/
+web/eval/results/
+web/eval/labels/*.bak
+web/eval/labels/*.vis_bak
+web/eval/labels/review_labels.json
+*.bak
+*.tmp
+
+# pictures, PDFs and exported reports (frames of real people)
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.pdf
+reports/**/*.html
+reports/**/*.svg
+
+# editor settings
+.vscode/
+
+# working notes and test analysis: kept on this computer only
+reports/
+
+# planning notes and the build diary: kept on this computer only
+web/PLAN.md
+web/BUILD_LOG.md
+web/README.md

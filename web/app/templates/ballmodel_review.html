@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Check ball positions · Match Analyzer{% endblock %}
+{% block body %}
+<section class="card bmr" id="bmr" data-mode="{{ mode }}" data-src="{{ src }}" data-how="{{ how }}" data-checked="{{ checked }}" data-total="{{ total }}">
+  <p class="small bm-back"><a href="/admin/ballmodel">&larr; Ball tracking model</a></p>
+  <div class="bmr-head">
+    <h1>{{ 'Build the evaluation set' if mode == 'eval' else 'Check ball positions' }}</h1>
+    <nav class="pswitch" aria-label="What to check">
+      <a href="/admin/ballmodel/review"{% if mode != 'eval' %} aria-current="page"{% endif %}>Check frames</a>
+      <a href="/admin/ballmodel/review?mode=eval"{% if mode == 'eval' %} aria-current="page"{% endif %}>Evaluation set</a>
+    </nav>
+  </div>
+  {% if mode == 'eval' %}<p class="muted small">Club frames only. Checked frames go into the evaluation set: they are kept apart to measure
+  the model and never used to train it. <b id="bmr-neval">{{ n_eval }}</b> so far (aim for at least {{ eval_min }}).</p>{% endif %}
+  <div class="bmr-prog"><span id="bmr-count" role="status">{{ checked|num }} of {{ total|num }} checked</span>
+    <div class="bar" aria-hidden="true"><div id="bmr-bar" style="width:{{ (100 * checked / total)|round(1) if total else 0 }}%"></div></div></div>
+  <form method="get" action="/admin/ballmodel/review" class="bmr-filter">
+    {% if mode == 'eval' %}<input type="hidden" name="mode" value="eval">{% else %}
+    <label>Footage <select name="src"><option value="">All</option><option value="club"{% if src == 'club' %} selected{% endif %}>Club</option>
+      <option value="tutorial"{% if src == 'tutorial' %} selected{% endif %}>Tutorials</option></select></label>{% endif %}
+    <label>Show <select name="how">{% for k, v in hows.items() %}<option value="{{ k }}"{% if how == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+    <button>Show</button>
+  </form>
+  {% if error %}<p class="warn" role="alert">{{ error }}</p>{% endif %}
+
+  {% if first %}
+  <div class="bmr-grid">
+    <div>
+      <div class="bmr-stage" id="bmr-stage">
+        <img id="bmr-img" src="{{ first.src }}" width="{{ first.W }}" height="{{ first.H }}" alt="Video frame to check">
+        <svg id="bmr-ov" viewBox="0 0 {{ first.W }} {{ first.H }}" preserveAspectRatio="none" aria-hidden="true">
+          {% for b in first.balls %}<circle cx="{{ b[0] }}" cy="{{ b[1] }}" r="{{ [b[2], b[3], first.H * 0.012]|max }}" class="ring"/>{% endfor %}
+          {% for b in first.maybe %}<circle cx="{{ b[0] }}" cy="{{ b[1] }}" r="{{ [b[2], b[3], first.H * 0.012]|max }}" class="ring maybe"/>{% endfor %}
+        </svg>
+      </div>
+      <p class="muted small bmr-cap" id="bmr-cap">{{ 'Club' if first.source == 'club' else 'Tutorial' }} &middot; {{ first.video }} &middot; {{ '%d:%04.1f'|format(first.t // 60, first.t % 60) }}</p>
+    </div>
+    <div class="bmr-side">
+      <p class="small bmr-help" id="bmr-help">Green rings are balls. <b>Tap a ring</b> to remove it, <b>tap the ball</b> where there is no ring
+      to add one. Yellow dashed rings are faint spots: tap one if it is the ball.</p>
+      <div class="bmr-zooms" id="bmr-zooms" aria-label="Close-ups"></div>
+    </div>
+  </div>
+  <form method="post" action="/admin/ballmodel/review" id="bmr-form" class="bmr-form">
+    <input type="hidden" name="img" value="{{ first.img }}">
+    <input type="hidden" name="balls" value="{{ first.balls|tojson|forceescape }}">
+    <input type="hidden" name="src" value="{{ src }}"><input type="hidden" name="how" value="{{ how }}"><input type="hidden" name="mode" value="{{ mode }}">
+    <label class="check bmr-eval"><input type="checkbox" name="eval" value="1" id="bmr-evalbox"{% if mode == 'eval' %} checked{% endif %}>
+      Put this frame in the evaluation set</label>
+    <div class="bmr-buttons">
+      <button class="primary" name="act" value="ok" id="bmr-ok">Looks right <kbd>Y</kbd></button>
+      <button name="act" value="none" id="bmr-none">No ball in this frame <kbd>N</kbd></button>
+      <button name="act" value="skip" id="bmr-skip">Skip / unclear <kbd>S</kbd></button>
+      <button type="button" id="bmr-undo" hidden disabled>Undo <kbd>U</kbd></button>
+    </div>
+    <p class="warn small" id="bmr-msg" role="alert"></p>
+  </form>
+  {% endif %}
+  <div id="bmr-empty"{% if first %} hidden{% endif %}>
+    <p class="lead">All frames here are checked.</p>
+    <p class="muted">Choose other footage above, or go back to <a href="/admin/ballmodel">the ball tracking model</a>.</p>
+  </div>
+  <p class="muted small bm-note">The frames come from your own match videos and from tutorial videos downloaded to this computer.
+  They stay on this computer and are used only to train this local model.</p>
+</section>
+<script type="application/json" id="bmr-items">{{ items|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('ballreview.js') }}" defer></script>{% endblock %}

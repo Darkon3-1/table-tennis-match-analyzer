@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}AI provider · Match Analyzer{% endblock %}
+{% block body %}
+<section class="card">
+  <h1>AI provider</h1>
+  <p class="muted">The analysis uses your own AI account. Only the frames each step needs are sent; videos are never uploaded.</p>
+  {% if error %}<p class="warn" id="ai-err" role="alert">{{ error }}</p>{% endif %}
+  {% if c %}
+    <p>Connected: <b>{{ 'ChatGPT plan' if c.kind == 'chatgpt_plan' else 'OpenAI API key' }}</b></p>
+    {% if c.kind == 'chatgpt_plan' %}<p class="muted">Usage counts against your ChatGPT plan's limits, like using ChatGPT itself.</p>{% endif %}
+    <form method="post" action="/settings/ai/disconnect"><button>Disconnect</button></form>
+    {% if not models and not error %}<p class="warn" role="alert">Your account didn't offer any models that accept images, so the
+    analysis can't run with it. Try disconnecting and connecting again.</p>{% endif %}
+  {% else %}
+    <h2>Use your ChatGPT plan</h2>
+    {% if loopback %}
+      <p><a class="button primary" href="/ai/chatgpt/start">Connect ChatGPT</a></p>
+    {% else %}
+      <p class="muted">For security, ChatGPT can only be connected from a browser on the computer that runs this app.
+      Get a one-time link here, then open it in a browser on that computer: it signs you in there as you.</p>
+      {% if local_link %}
+        <p role="status">Open within 5 minutes, on the computer running the app (works once):<br>
+        <code class="copy">{{ local_link }}</code></p>
+      {% else %}
+        <form method="post" action="/ai/local-link"><button>Get a link for this computer</button></form>
+      {% endif %}
+    {% endif %}
+    <h2>Or use an OpenAI API key</h2>
+    <form method="post" action="/settings/ai/key" class="inline">
+      <label for="key">OpenAI API key</label>
+      <input id="key" type="password" name="key" placeholder="sk-…" autocomplete="off" required{% if error %} aria-describedby="ai-err"{% endif %}>
+      <button>Save key</button>
+    </form>
+    <p class="muted">Stored encrypted on this computer and never shown again. Billed by OpenAI per use.</p>
+  {% endif %}
+</section>
+
+{% if c and models %}
+<section class="card" id="models">
+  <h2>Models per step</h2>
+  {% if prefilled %}<p class="tag s-awaiting_confirm" role="status">Recommended models are filled in. Check them and press Save.</p>
+  {% else %}<p class="muted">Every step sends pictures, so only models that accept images are listed.</p>{% endif %}
+  <form method="post" action="/settings/ai/models" class="models">
+    {% for s in steps %}{% set info = step_info[s] %}{% set cur = chosen.get(s) or rec.get(s) %}
+    <div class="field">
+      <label for="m-{{ s }}">{{ info[0] }}</label>
+      <select id="m-{{ s }}" name="{{ s }}" aria-describedby="h-{{ s }}">
+        <option value="">choose…</option>
+        {% for mo in models %}<option value="{{ mo.id }}"{% if cur == mo.id %} selected{% endif %}>{{ mo.name }}{% if rec.get(s) == mo.id %} (recommended){% endif %}</option>{% endfor %}
+      </select>
+      <p class="muted small" id="h-{{ s }}">{{ info[1] }}</p>
+    </div>
+    {% endfor %}
+    <button class="primary">Save</button>
+  </form>
+  {% if waiting %}
+  <div class="waiting">
+    <h3>Ready to analyse</h3>
+    {% for w in waiting %}
+    {% set wt = w.status == ai_waiting %}
+    <form method="post" action="/matches/{{ w.id }}/{{ 'retry' if w.status.startswith('failed') else 'ai-limit/run' if wt else 'rerun/analysis' }}" class="inline">
+      {% set st = w.status.split(': ')[-1] if w.status.startswith('failed') else '' %}{% set est = ai_estimate(w) if st != 'report' else none %}
+      <span>{{ w.title }} <span class="muted small">({{ 'waiting: over your monthly limit' if wt else ('stopped at the ' ~ ('report' if st == 'report' else 'AI') ~ ' step') if st else 'measured, not analysed yet' }}){% if est %} · about {{ est.approx }} tokens{% if est.over and not wt %}, <span class="over">over what's left of your monthly limit</span>{% endif %}{% endif %}</span></span>
+      <button class="primary">{{ 'Run anyway this time' if wt else ('Retry the ' ~ ('report' if st == 'report' else 'AI') ~ ' step') if st else 'Analyse with AI' }}</button></form>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <details class="about"><summary>About these models</summary>
+    <ul>{% for mo in models %}<li><b>{{ mo.name }}</b>{% if mo.desc %}: {{ mo.desc }}{% endif %}</li>{% endfor %}</ul>
+  </details>
+</section>
+{% endif %}
+{% if c or usage.any %}
+<section class="card" id="usage">
+  <h2>Usage</h2>
+  {% include "_budget_limit.html" %}
+  {% if usage.any %}
+  <div class="stats">
+    {% for label, p in usage.periods %}<div><b>{{ p.total|tok }}</b><span>tokens · {{ label|lower }} · {{ p.calls }} request{{ 's' if p.calls != 1 }}</span></div>{% endfor %}
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div><h3>By step</h3>
+      <table class="strokes"><tr><th>Step</th><th>Requests</th><th>Tokens</th></tr>
+        {% for r in usage.by_step %}<tr><td>{{ r.name }}</td><td>{{ r.calls }}</td><td>{{ r.total|num }}</td></tr>{% endfor %}</table></div>
+    <div><h3>By model</h3>
+      <table class="strokes"><tr><th>Model</th><th>Requests</th><th>Tokens</th></tr>
+        {% for r in usage.by_model %}<tr><td>{{ r.name }}</td><td>{{ r.calls }}</td><td>{{ r.total|num }}</td></tr>{% endfor %}</table></div>
+  </div>
+  {% if usage.by_match %}
+  <h3 style="margin-top:18px">By match</h3>
+  <div class="scroll"><table class="strokes stack">
+    <tr><th>Match</th><th>Requests</th><th>Sent</th><th>Written</th><th>Total</th></tr>
+    {% for r in usage.by_match %}<tr><td data-label="Match"><a href="/matches/{{ r.match_id }}#usage">{{ r.title }}</a>{% if r.dry_run %} <span class="tag dry">dry run</span>{% endif %}</td>
+      <td data-label="Requests">{{ r.calls }}</td><td data-label="Sent">{{ r.input|num }}</td><td data-label="Written">{{ r.output|num }}</td><td data-label="Total"><b>{{ r.total|num }}</b></td></tr>{% endfor %}
+  </table></div>
+  {% endif %}
+  {% if usage.deleted.calls %}<p class="muted small">Matches you have deleted: {{ usage.deleted.calls }} request{{ 's' if usage.deleted.calls != 1 }},
+    {{ usage.deleted.total|num }} tokens (still counted in the totals above).</p>{% endif %}
+  <p class="muted small">Counted by this app from what the AI reports for each request. {% if c and c.kind == 'chatgpt_plan' %}With a ChatGPT plan there is no
+  charge per token: usage counts towards your plan's limits, which OpenAI doesn't show to apps.{% else %}With an API key, OpenAI bills per token.{% endif %}</p>
+  {% else %}
+  <p class="muted">No AI requests yet. Once a match is analysed, its token usage shows here and on the match page.</p>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

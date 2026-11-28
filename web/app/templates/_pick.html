@@ -1,0 +1,25 @@
+{# The pick screens (match.html: "Which one is you?" and the look-alikes): each person's picture with its own choice.
+   One radio group per track (t<track id>), so a person is exactly one of Me / Not me / Opponent / Not sure; works
+   without JavaScript (app/picks.py). kind: 'gallery' or 'cand': both show a start / middle / end strip, because one
+   tracked "person" can switch to someone else part way (then marked "may be 2 people"). #}
+{% macro pickcards(m, people, kind, me_default=false) %}
+{% set tiles = pick_tiles(m, kind) %}
+{% if not tiles %}<img class="gallery" src="/matches/{{ m.id }}/file/{{ kind }}.jpg" alt="{{ 'Numbered pictures of the people in the video' if kind == 'gallery' else 'Numbered pictures of people who look similar to you' }}">{% endif %}
+<div class="picks wide">
+  {% for g in people %}
+  {% set cur = g.current if g.current is defined else ('me' if me_default and g.looks_like_you else '') %}
+  <fieldset class="pickcard">
+    <legend>#{{ g.n }} <span class="muted small">seen {{ '%d:%02d'|format(g.first // 60, g.first % 60) }}–{{ '%d:%02d'|format(g.last // 60, g.last % 60) }}</span></legend>
+    {% if tiles %}<img src="/matches/{{ m.id }}/pick/{{ kind }}/{{ g.n }}.jpg" alt="Person #{{ g.n }} at the start, middle and end" loading="lazy">{% endif %}
+    {% if g.mixed %}<p class="warn small">May be 2 people: the pictures don't all look alike. Choose "Me" only if all three are you, "Not me" only if none is.</p>{% endif %}
+    <div class="seg">
+      <label><input type="radio" name="t{{ g.tid }}" value="me"{% if cur == 'me' %} checked{% endif %}>Me</label>
+      <label><input type="radio" name="t{{ g.tid }}" value="notme"{% if cur == 'notme' %} checked{% endif %}>Not me</label>
+      <label><input type="radio" name="t{{ g.tid }}" value="opp"{% if cur == 'opp' %} checked{% endif %}>Opponent</label>
+      <label><input type="radio" name="t{{ g.tid }}" value=""{% if not cur %} checked{% endif %}>Not sure</label>
+      {% if g.current is defined %}<input type="hidden" name="shown" value="{{ g.tid }}">{% endif %}
+    </div>
+  </fieldset>
+  {% endfor %}
+</div>
+{% endmacro %}

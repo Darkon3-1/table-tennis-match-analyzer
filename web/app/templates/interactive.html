@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Interactive report · {{ m.title }} · Match Analyzer{% endblock %}
+{% block body %}
+<p class="noprint crumbs"><a href="/matches/{{ m.id }}/report">← Report</a></p>
+<section class="card">
+  <p class="eyebrow">Interactive report</p>
+  <h1>{{ m.title }}</h1>
+  <p>One file with the whole report and the video clip of every stroke in it. Open it in any browser, on a computer or a
+    phone, without the app. Each photo and time plays its clip in a slow-motion player with frame steps.</p>
+  <div id="ir-state" role="status" aria-live="polite">
+    {% if size %}
+    <p><b>Ready.</b> {{ (size / 1048576)|round(1) }} MB.</p>
+    {% elif state == 'failed' %}
+    <p class="warn"><b>The file couldn't be made.</b> Try again; if it keeps failing, the video may have been deleted.</p>
+    {% else %}
+    <p><b>Making the file…</b> <span id="ir-count"></span></p>
+    <div class="ir-bar" aria-hidden="true"><i id="ir-fill"></i></div>
+    <p class="muted small">Clips not played before are cut from the video now; a long match can take a few minutes. You can
+      leave this page; the file keeps being made.</p>
+    {% endif %}
+  </div>
+  <div class="actions">
+    <a class="button primary{{ '' if size else ' hidden' }}" id="ir-get" href="/matches/{{ m.id }}/interactive/file" download>Download the file</a>
+    <form method="post" action="/matches/{{ m.id }}/interactive"><button>Make it again</button></form>
+  </div>
+  <p class="muted small">The file holds the clips themselves: anyone you give it to can watch them. It stays on this
+    computer until you save or send it somewhere.</p>
+</section>
+<style>
+  .ir-bar { height: 10px; border-radius: 999px; background: var(--line-strong, #e2e6ee); overflow: hidden; max-width: 420px; }
+  .ir-bar i { display: block; height: 100%; width: 0; background: var(--ball, #ff7a1a); transition: width .3s; }
+</style>
+{% endblock %}
+{% block scripts %}
+{% if not size %}
+<script>
+(function poll(){
+  fetch('/matches/{{ m.id }}/interactive/status').then(r => r.json()).then(s => {
+    const box = document.getElementById('ir-state');
+    if (s.state === 'done') {
+      box.innerHTML = '<p><b>Ready.</b> ' + (s.size / 1048576).toFixed(1) + ' MB.</p>';
+      document.getElementById('ir-get').classList.remove('hidden'); return;
+    }
+    if (s.state === 'failed') {
+      box.innerHTML = '<p class="warn"><b>The file couldn\'t be made.</b> Try again; if it keeps failing, the video may have been deleted.</p>'; return;
+    }
+    if (s.total) {
+      document.getElementById('ir-count').textContent = s.done + ' of ' + s.total + ' clips and pictures';
+      document.getElementById('ir-fill').style.width = Math.round(100 * s.done / s.total) + '%';
+    }
+    setTimeout(poll, 1500);
+  }).catch(() => setTimeout(poll, 4000));
+})();
+</script>
+{% endif %}
+{% endblock %}

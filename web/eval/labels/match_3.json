@@ -1,0 +1,3823 @@
+{
+ "match": 3,
+ "source": "reports/test_analysis_2026-11-20/matches/match_3.md",
+ "stroke_windows": [
+  {
+   "t0": 297.5,
+   "t1": 327.5,
+   "real_times": [
+    299.4,
+    300.6,
+    306.1,
+    307.2,
+    314.2,
+    315.5,
+    316.8,
+    318.0,
+    323.9
+   ],
+   "real_count": 9,
+   "serve_times": [
+    299.4,
+    306.1,
+    323.9
+   ],
+   "followed": true,
+   "note": "Window A game2, 90% followed, found 3 of 9"
+  },
+  {
+   "t0": 793.0,
+   "t1": 823.0,
+   "real_times": [
+    795.95,
+    796.7,
+    798.4,
+    799.6,
+    806.5,
+    809.6,
+    810.75,
+    816.0,
+    817.05,
+    818.4
+   ],
+   "real_count": 10,
+   "serve_times": [
+    795.95,
+    816.0
+   ],
+   "followed": true,
+   "note": "Window B game4, followed 100%, found 6 of 10"
+  }
+ ],
+ "serves": [
+  {
+   "t": 299.4,
+   "server": "player",
+   "note": "The player serve, the opponent crouched to receive"
+  },
+  {
+   "t": 306.1,
+   "server": "player",
+   "note": "The player serve"
+  },
+  {
+   "t": 313.4,
+   "server": "opponent",
+   "note": "The opponent toss, served ~313.6"
+  },
+  {
+   "t": 323.9,
+   "server": "player",
+   "note": "The player serve, the opponent return ends point"
+  },
+  {
+   "t": 367.75,
+   "server": "player",
+   "note": "toss visible"
+  },
+  {
+   "t": 387.25,
+   "server": "player",
+   "note": "ball held then tossed"
+  },
+  {
+   "t": 779.63,
+   "server": "player",
+   "note": "toss visible"
+  },
+  {
+   "t": 826.4,
+   "server": "player",
+   "note": "toss visible above free hand"
+  },
+  {
+   "t": 795.95,
+   "server": "player",
+   "note": "window B rally1 serve"
+  },
+  {
+   "t": 805.8,
+   "server": "opponent",
+   "note": "window B rally2 serve"
+  },
+  {
+   "t": 808.7,
+   "server": "opponent",
+   "note": "window B rally3 serve; app said player at 809.6"
+  },
+  {
+   "t": 816.0,
+   "server": "player",
+   "note": "window B rally4 serve"
+  }
+ ],
+ "visibility": [
+  {
+   "t": 45.0,
+   "player_visible": true
+  },
+  {
+   "t": 110.0,
+   "player_visible": true
+  },
+  {
+   "t": 175.0,
+   "player_visible": true
+  },
+  {
+   "t": 230.0,
+   "player_visible": true
+  },
+  {
+   "t": 262.0,
+   "player_visible": true
+  },
+  {
+   "t": 425.0,
+   "player_visible": true
+  },
+  {
+   "t": 500.0,
+   "player_visible": true
+  },
+  {
+   "t": 590.0,
+   "player_visible": true
+  },
+  {
+   "t": 650.0,
+   "player_visible": true
+  },
+  {
+   "t": 730.0,
+   "player_visible": false
+  },
+  {
+   "t": 854.75,
+   "player_visible": true
+  },
+  {
+   "t": 945.0,
+   "player_visible": false
+  }
+ ],
+ "not_strokes": [
+  {
+   "t": 897.43,
+   "what": "walking"
+  },
+  {
+   "t": 770.58,
+   "what": "walking"
+  }
+ ],
+ "real_strokes_rejected": [],
+ "side_truth": [],
+ "serve_truth": [
+  {
+   "t": 299.4,
+   "is_serve": true,
+   "app_said": "FH drive"
+  },
+  {
+   "t": 324.0,
+   "is_serve": true,
+   "app_said": "FH block"
+  },
+  {
+   "t": 387.25,
+   "is_serve": true,
+   "app_said": "FH push"
+  },
+  {
+   "t": 826.4,
+   "is_serve": true,
+   "app_said": "FH drive"
+  },
+  {
+   "t": 306.03,
+   "is_serve": true,
+   "app_said": "FH topspin (unconfirmed)"
+  },
+  {
+   "t": 328.3,
+   "is_serve": true,
+   "app_said": "FH topspin (unconfirmed), probably serve"
+  },
+  {
+   "t": 935.7,
+   "is_serve": false,
+   "app_said": "FH serve"
+  },
+  {
+   "t": 367.75,
+   "is_serve": true,
+   "app_said": "FH serve"
+  },
+  {
+   "t": 779.63,
+   "is_serve": true,
+   "app_said": "FH serve"
+  }
+ ],
+ "ends": {
+  "changes_at": [],
+  "note": ""
+ },
+ "label_meta": {
+  "tool": "eval/label_app.py",
+  "schema": 1,
+  "serves_complete": false,
+  "updated": "2026-11-20 20:54:31",
+  "visibility_step_s": 5.0,
+  "prefilled": "2026-11-20 20:54"
+ },
+ "visibility_5s": [
+  {
+   "t": 20.0,
+   "player": "box",
+   "player_box": [
+    629.3,
+    267.3,
+    690.4,
+    366.7
+   ],
+   "player_tid": 90,
+   "player_end": "far",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:track"
+  },
+  {
+   "t": 25.0,
+   "player": "box",
+   "player_box": [
+    624.1,
+    270.2,
+    724.7,
+    366.6
+   ],
+   "player_tid": 90,
+   "player_end": "far",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:track"
+  },
+  {
+   "t": 50.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    608.5,
+    283.2,
+    743.3,
+    613.2
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 55.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    648.1,
+    323.9,
+    835.0,
+    647.9
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 60.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    645.3,
+    311.7,
+    850.9,
+    634.2
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 65.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    769.2,
+    276.0,
+    1059.0,
+    716.1
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 70.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    641.2,
+    254.8,
+    932.9,
+    714.5
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 75.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    589.9,
+    288.0,
+    806.4,
+    619.3
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 80.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    784.5,
+    275.6,
+    971.6,
+    591.6
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 85.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    693.1,
+    250.8,
+    882.0,
+    643.3
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 90.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    725.7,
+    247.7,
+    860.6,
+    611.4
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 95.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    757.4,
+    271.0,
+    914.1,
+    629.2
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 100.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    642.3,
+    308.2,
+    833.6,
+    644.9
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 105.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    755.8,
+    305.4,
+    982.2,
+    658.2
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 110.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    668.2,
+    267.6,
+    841.9,
+    633.6
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 115.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    598.7,
+    271.8,
+    822.8,
+    626.0
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 120.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    738.9,
+    251.4,
+    903.4,
+    607.6
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 125.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    656.6,
+    287.6,
+    843.8,
+    634.5
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 130.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    807.8,
+    277.8,
+    967.3,
+    608.1
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 135.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    630.0,
+    283.2,
+    832.2,
+    638.4
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 140.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    718.8,
+    275.0,
+    879.4,
+    645.3
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 145.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    648.2,
+    292.5,
+    863.6,
+    650.4
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 150.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    734.2,
+    253.1,
+    926.5,
+    672.1
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 155.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    682.5,
+    263.1,
+    838.7,
+    641.1
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 160.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    649.3,
+    322.9,
+    855.3,
+    645.0
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 165.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    698.3,
+    252.3,
+    911.4,
+    648.1
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 170.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    705.3,
+    248.3,
+    863.2,
+    642.0
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 175.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    768.6,
+    267.6,
+    921.5,
+    615.6
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 180.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    642.7,
+    259.8,
+    891.6,
+    669.5
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 185.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    813.3,
+    280.0,
+    957.7,
+    583.5
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 190.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    630.8,
+    273.0,
+    844.3,
+    639.2
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 195.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    677.2,
+    250.2,
+    847.4,
+    623.6
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 200.0,
+   "player": "box",
+   "player_box": [
+    626.3,
+    263.7,
+    683.8,
+    366.0
+   ],
+   "player_tid": 169,
+   "player_end": "far",
+   "opponent": "box",
+   "opponent_box": [
+    659.5,
+    294.1,
+    829.4,
+    644.5
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow+track"
+  },
+  {
+   "t": 205.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    618.0,
+    291.3,
+    900.9,
+    690.2
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 210.0,
+   "player": "box",
+   "player_box": [
+    527.4,
+    259.6,
+    589.4,
+    367.6
+   ],
+   "player_tid": 169,
+   "player_end": "far",
+   "opponent": "box",
+   "opponent_box": [
+    376.2,
+    248.9,
+    521.7,
+    528.5
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 215.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    567.7,
+    252.6,
+    625.6,
+    365.5
+   ],
+   "opponent_tid": 100,
+   "opponent_end": "far",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 285.0,
+   "player": "box",
+   "player_box": [
+    30.0,
+    349.6,
+    100.3,
+    714.1
+   ],
+   "player_tid": 239,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:track"
+  },
+  {
+   "t": 290.0,
+   "player": "box",
+   "player_box": [
+    184.2,
+    262.6,
+    353.5,
+    618.0
+   ],
+   "player_tid": 239,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 300.0,
+   "player": "box",
+   "player_box": [
+    224.9,
+    297.7,
+    365.3,
+    681.6
+   ],
+   "player_tid": 246,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 305.0,
+   "player": "box",
+   "player_box": [
+    206.3,
+    381.7,
+    347.7,
+    714.7
+   ],
+   "player_tid": 246,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 310.0,
+   "player": "box",
+   "player_box": [
+    534.3,
+    311.3,
+    803.6,
+    715.6
+   ],
+   "player_tid": 246,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 315.0,
+   "player": "box",
+   "player_box": [
+    209.1,
+    299.6,
+    424.1,
+    681.4
+   ],
+   "player_tid": 246,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 320.0,
+   "player": "box",
+   "player_box": [
+    228.8,
+    300.6,
+    449.4,
+    716.1
+   ],
+   "player_tid": 246,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 325.0,
+   "player": "box",
+   "player_box": [
+    290.2,
+    289.0,
+    496.7,
+    688.4
+   ],
+   "player_tid": 246,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 330.0,
+   "player": "box",
+   "player_box": [
+    270.2,
+    309.2,
+    442.0,
+    662.8
+   ],
+   "player_tid": 246,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 335.0,
+   "player": "box",
+   "player_box": [
+    200.9,
+    298.3,
+    390.3,
+    694.2
+   ],
+   "player_tid": 246,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 340.0,
+   "player": "box",
+   "player_box": [
+    94.8,
+    273.3,
+    266.3,
+    657.4
+   ],
+   "player_tid": 246,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 345.0,
+   "player": "box",
+   "player_box": [
+    184.3,
+    287.9,
+    407.7,
+    715.6
+   ],
+   "player_tid": 268,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 350.0,
+   "player": "box",
+   "player_box": [
+    197.1,
+    279.6,
+    399.9,
+    670.6
+   ],
+   "player_tid": 268,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 355.0,
+   "player": "box",
+   "player_box": [
+    315.9,
+    304.8,
+    512.3,
+    685.1
+   ],
+   "player_tid": 268,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 360.0,
+   "player": "box",
+   "player_box": [
+    339.3,
+    328.9,
+    537.4,
+    704.5
+   ],
+   "player_tid": 268,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 365.0,
+   "player": "box",
+   "player_box": [
+    202.2,
+    329.3,
+    381.4,
+    690.0
+   ],
+   "player_tid": 268,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 370.0,
+   "player": "box",
+   "player_box": [
+    225.7,
+    302.5,
+    442.0,
+    680.2
+   ],
+   "player_tid": 268,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 375.0,
+   "player": "box",
+   "player_box": [
+    174.6,
+    270.0,
+    370.5,
+    645.7
+   ],
+   "player_tid": 268,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 385.0,
+   "player": "box",
+   "player_box": [
+    249.6,
+    330.1,
+    343.4,
+    677.9
+   ],
+   "player_tid": 290,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 390.0,
+   "player": "box",
+   "player_box": [
+    202.0,
+    299.2,
+    413.9,
+    691.4
+   ],
+   "player_tid": 290,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 395.0,
+   "player": "box",
+   "player_box": [
+    140.8,
+    286.5,
+    312.7,
+    714.6
+   ],
+   "player_tid": 290,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 400.0,
+   "player": "box",
+   "player_box": [
+    207.2,
+    320.3,
+    411.8,
+    715.3
+   ],
+   "player_tid": 290,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 405.0,
+   "player": "box",
+   "player_box": [
+    249.8,
+    303.4,
+    455.2,
+    713.8
+   ],
+   "player_tid": 290,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 410.0,
+   "player": "box",
+   "player_box": [
+    83.3,
+    281.3,
+    297.1,
+    706.0
+   ],
+   "player_tid": 290,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 415.0,
+   "player": "box",
+   "player_box": [
+    231.6,
+    327.2,
+    395.7,
+    674.6
+   ],
+   "player_tid": 290,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 445.0,
+   "player": "box",
+   "player_box": [
+    323.9,
+    317.4,
+    507.5,
+    679.5
+   ],
+   "player_tid": 320,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 450.0,
+   "player": "box",
+   "player_box": [
+    267.6,
+    304.5,
+    469.3,
+    716.8
+   ],
+   "player_tid": 320,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 455.0,
+   "player": "box",
+   "player_box": [
+    243.4,
+    313.5,
+    458.2,
+    712.9
+   ],
+   "player_tid": 320,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 460.0,
+   "player": "box",
+   "player_box": [
+    447.1,
+    397.2,
+    629.6,
+    715.0
+   ],
+   "player_tid": 320,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 470.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    608.6,
+    116.4,
+    712.1,
+    366.9
+   ],
+   "opponent_tid": 380,
+   "opponent_end": "far",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 475.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    680.7,
+    104.8,
+    802.2,
+    398.6
+   ],
+   "opponent_tid": 380,
+   "opponent_end": "far",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 480.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    609.7,
+    97.3,
+    744.7,
+    338.5
+   ],
+   "opponent_tid": 380,
+   "opponent_end": "far",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 485.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    596.0,
+    238.2,
+    794.8,
+    591.5
+   ],
+   "opponent_tid": 380,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 490.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    635.5,
+    188.7,
+    789.4,
+    536.5
+   ],
+   "opponent_tid": 380,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 495.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    648.7,
+    231.0,
+    818.2,
+    546.6
+   ],
+   "opponent_tid": 380,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 500.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    733.5,
+    191.7,
+    897.7,
+    538.3
+   ],
+   "opponent_tid": 380,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 505.0,
+   "player": "box",
+   "player_box": [
+    555.3,
+    240.7,
+    589.3,
+    313.5
+   ],
+   "player_tid": 453,
+   "player_end": "far",
+   "opponent": "box",
+   "opponent_box": [
+    560.4,
+    246.4,
+    744.2,
+    600.6
+   ],
+   "opponent_tid": 380,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow+track"
+  },
+  {
+   "t": 510.0,
+   "player": "box",
+   "player_box": [
+    540.2,
+    202.0,
+    614.3,
+    315.2
+   ],
+   "player_tid": 453,
+   "player_end": "far",
+   "opponent": "box",
+   "opponent_box": [
+    591.1,
+    190.1,
+    742.8,
+    547.0
+   ],
+   "opponent_tid": 380,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 515.0,
+   "player": "box",
+   "player_box": [
+    473.6,
+    207.3,
+    547.0,
+    319.1
+   ],
+   "player_tid": 453,
+   "player_end": "far",
+   "opponent": "box",
+   "opponent_box": [
+    590.7,
+    256.1,
+    751.4,
+    597.5
+   ],
+   "opponent_tid": 380,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 520.0,
+   "player": "box",
+   "player_box": [
+    340.0,
+    207.3,
+    483.1,
+    399.9
+   ],
+   "player_tid": 453,
+   "player_end": "far",
+   "opponent": "box",
+   "opponent_box": [
+    635.1,
+    188.4,
+    834.3,
+    584.6
+   ],
+   "opponent_tid": 380,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 525.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    644.1,
+    187.3,
+    791.5,
+    584.1
+   ],
+   "opponent_tid": 380,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 530.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    768.0,
+    242.7,
+    898.4,
+    514.9
+   ],
+   "opponent_tid": 380,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 535.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    680.5,
+    201.4,
+    917.9,
+    717.1
+   ],
+   "opponent_tid": 380,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 540.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    508.7,
+    254.5,
+    655.1,
+    569.8
+   ],
+   "opponent_tid": 380,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 545.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    582.6,
+    195.0,
+    764.9,
+    577.1
+   ],
+   "opponent_tid": 380,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 550.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    510.3,
+    229.7,
+    758.7,
+    683.6
+   ],
+   "opponent_tid": 380,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 555.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    581.9,
+    191.9,
+    729.0,
+    544.6
+   ],
+   "opponent_tid": 380,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 560.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    568.3,
+    216.4,
+    745.2,
+    596.0
+   ],
+   "opponent_tid": 380,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 565.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    538.5,
+    184.5,
+    801.1,
+    649.3
+   ],
+   "opponent_tid": 380,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 570.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    691.6,
+    188.1,
+    835.6,
+    517.5
+   ],
+   "opponent_tid": 380,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 575.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    479.2,
+    188.6,
+    689.5,
+    615.0
+   ],
+   "opponent_tid": 479,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 580.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    659.3,
+    187.2,
+    794.8,
+    555.1
+   ],
+   "opponent_tid": 479,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:track"
+  },
+  {
+   "t": 585.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    719.3,
+    224.7,
+    857.1,
+    514.1
+   ],
+   "opponent_tid": 479,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:track"
+  },
+  {
+   "t": 590.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    765.0,
+    188.2,
+    993.0,
+    705.9
+   ],
+   "opponent_tid": 479,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:track"
+  },
+  {
+   "t": 755.0,
+   "player": "box",
+   "player_box": [
+    259.4,
+    333.1,
+    371.8,
+    715.0
+   ],
+   "player_tid": 679,
+   "player_end": "near",
+   "opponent": "box",
+   "opponent_box": [
+    663.5,
+    240.7,
+    743.3,
+    377.9
+   ],
+   "opponent_tid": 676,
+   "opponent_end": "far",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 760.0,
+   "player": "box",
+   "player_box": [
+    245.2,
+    341.7,
+    406.0,
+    717.4
+   ],
+   "player_tid": 679,
+   "player_end": "near",
+   "opponent": "box",
+   "opponent_box": [
+    747.8,
+    268.5,
+    840.8,
+    474.0
+   ],
+   "opponent_tid": 676,
+   "opponent_end": "far",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 765.0,
+   "player": "box",
+   "player_box": [
+    227.1,
+    332.9,
+    387.7,
+    715.6
+   ],
+   "player_tid": 679,
+   "player_end": "near",
+   "opponent": "box",
+   "opponent_box": [
+    634.7,
+    253.7,
+    706.6,
+    373.3
+   ],
+   "opponent_tid": 676,
+   "opponent_end": "far",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 770.0,
+   "player": "box",
+   "player_box": [
+    43.1,
+    360.7,
+    233.5,
+    715.4
+   ],
+   "player_tid": 679,
+   "player_end": "near",
+   "opponent": "box",
+   "opponent_box": [
+    717.7,
+    265.4,
+    804.3,
+    380.5
+   ],
+   "opponent_tid": 676,
+   "opponent_end": "far",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 775.0,
+   "player": null,
+   "player_box": null,
+   "player_tid": null,
+   "player_end": null,
+   "opponent": "box",
+   "opponent_box": [
+    751.5,
+    240.6,
+    820.8,
+    377.6
+   ],
+   "opponent_tid": 676,
+   "opponent_end": "near",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 780.0,
+   "player": "box",
+   "player_box": [
+    311.3,
+    346.6,
+    534.9,
+    715.4
+   ],
+   "player_tid": 679,
+   "player_end": "near",
+   "opponent": "box",
+   "opponent_box": [
+    733.7,
+    266.5,
+    840.0,
+    462.1
+   ],
+   "opponent_tid": 676,
+   "opponent_end": "far",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 785.0,
+   "player": "box",
+   "player_box": [
+    253.3,
+    317.5,
+    417.1,
+    715.7
+   ],
+   "player_tid": 679,
+   "player_end": "near",
+   "opponent": "box",
+   "opponent_box": [
+    630.9,
+    252.0,
+    742.0,
+    376.5
+   ],
+   "opponent_tid": 676,
+   "opponent_end": "far",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 790.0,
+   "player": "box",
+   "player_box": [
+    290.0,
+    344.2,
+    505.5,
+    716.5
+   ],
+   "player_tid": 679,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 795.0,
+   "player": "box",
+   "player_box": [
+    291.1,
+    395.5,
+    468.0,
+    716.3
+   ],
+   "player_tid": 679,
+   "player_end": "near",
+   "opponent": "box",
+   "opponent_box": [
+    720.2,
+    277.0,
+    826.4,
+    460.6
+   ],
+   "opponent_tid": 676,
+   "opponent_end": "far",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 800.0,
+   "player": "box",
+   "player_box": [
+    198.4,
+    323.4,
+    402.2,
+    715.2
+   ],
+   "player_tid": 679,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 805.0,
+   "player": "box",
+   "player_box": [
+    234.0,
+    347.6,
+    383.8,
+    716.9
+   ],
+   "player_tid": 679,
+   "player_end": "near",
+   "opponent": "box",
+   "opponent_box": [
+    765.1,
+    284.3,
+    849.7,
+    473.8
+   ],
+   "opponent_tid": 676,
+   "opponent_end": "far",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 810.0,
+   "player": "box",
+   "player_box": [
+    250.5,
+    351.5,
+    417.9,
+    717.3
+   ],
+   "player_tid": 679,
+   "player_end": "near",
+   "opponent": "box",
+   "opponent_box": [
+    737.8,
+    257.1,
+    824.0,
+    464.8
+   ],
+   "opponent_tid": 676,
+   "opponent_end": "far",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 815.0,
+   "player": "box",
+   "player_box": [
+    202.5,
+    400.5,
+    365.6,
+    716.6
+   ],
+   "player_tid": 679,
+   "player_end": "near",
+   "opponent": "box",
+   "opponent_box": [
+    732.0,
+    273.5,
+    831.3,
+    460.3
+   ],
+   "opponent_tid": 676,
+   "opponent_end": "far",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 820.0,
+   "player": "box",
+   "player_box": [
+    124.4,
+    343.7,
+    286.5,
+    716.9
+   ],
+   "player_tid": 679,
+   "player_end": "near",
+   "opponent": "box",
+   "opponent_box": [
+    836.5,
+    252.1,
+    967.1,
+    472.0
+   ],
+   "opponent_tid": 676,
+   "opponent_end": "far",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 825.0,
+   "player": "box",
+   "player_box": [
+    226.6,
+    377.6,
+    392.2,
+    716.3
+   ],
+   "player_tid": 679,
+   "player_end": "near",
+   "opponent": "box",
+   "opponent_box": [
+    727.9,
+    283.2,
+    829.7,
+    464.5
+   ],
+   "opponent_tid": 676,
+   "opponent_end": "far",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 830.0,
+   "player": "box",
+   "player_box": [
+    224.5,
+    323.1,
+    395.6,
+    715.7
+   ],
+   "player_tid": 679,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 835.0,
+   "player": "box",
+   "player_box": [
+    216.8,
+    333.1,
+    426.4,
+    716.9
+   ],
+   "player_tid": 679,
+   "player_end": "near",
+   "opponent": "box",
+   "opponent_box": [
+    728.3,
+    258.4,
+    840.8,
+    444.2
+   ],
+   "opponent_tid": 676,
+   "opponent_end": "far",
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 840.0,
+   "player": "box",
+   "player_box": [
+    312.1,
+    364.5,
+    466.2,
+    716.8
+   ],
+   "player_tid": 679,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 845.0,
+   "player": "box",
+   "player_box": [
+    119.1,
+    341.5,
+    302.3,
+    716.0
+   ],
+   "player_tid": 679,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 850.0,
+   "player": "box",
+   "player_box": [
+    308.2,
+    393.6,
+    492.2,
+    716.5
+   ],
+   "player_tid": 679,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 855.0,
+   "player": "box",
+   "player_box": [
+    377.6,
+    325.1,
+    491.9,
+    716.3
+   ],
+   "player_tid": 789,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 860.0,
+   "player": "box",
+   "player_box": [
+    293.2,
+    347.2,
+    484.8,
+    717.4
+   ],
+   "player_tid": 789,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 865.0,
+   "player": "box",
+   "player_box": [
+    309.8,
+    451.9,
+    479.0,
+    715.6
+   ],
+   "player_tid": 789,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:track"
+  },
+  {
+   "t": 870.0,
+   "player": "box",
+   "player_box": [
+    345.3,
+    371.1,
+    534.8,
+    717.4
+   ],
+   "player_tid": 789,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 875.0,
+   "player": "box",
+   "player_box": [
+    303.4,
+    354.9,
+    473.2,
+    716.2
+   ],
+   "player_tid": 789,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 880.0,
+   "player": "box",
+   "player_box": [
+    400.9,
+    311.2,
+    581.1,
+    715.9
+   ],
+   "player_tid": 789,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 885.0,
+   "player": "box",
+   "player_box": [
+    309.8,
+    346.0,
+    492.9,
+    714.5
+   ],
+   "player_tid": 789,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 890.0,
+   "player": "box",
+   "player_box": [
+    130.7,
+    368.2,
+    376.7,
+    713.3
+   ],
+   "player_tid": 789,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 895.0,
+   "player": "box",
+   "player_box": [
+    335.3,
+    336.8,
+    547.7,
+    716.0
+   ],
+   "player_tid": 789,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 905.0,
+   "player": "box",
+   "player_box": [
+    342.7,
+    347.8,
+    518.3,
+    716.0
+   ],
+   "player_tid": 843,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 910.0,
+   "player": "box",
+   "player_box": [
+    284.3,
+    337.0,
+    480.8,
+    716.0
+   ],
+   "player_tid": 843,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 915.0,
+   "player": "box",
+   "player_box": [
+    379.5,
+    330.1,
+    669.4,
+    714.9
+   ],
+   "player_tid": 856,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 920.0,
+   "player": "box",
+   "player_box": [
+    245.7,
+    335.8,
+    437.6,
+    716.4
+   ],
+   "player_tid": 856,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 925.0,
+   "player": "box",
+   "player_box": [
+    371.3,
+    365.0,
+    545.9,
+    717.8
+   ],
+   "player_tid": 856,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 930.0,
+   "player": "box",
+   "player_box": [
+    359.1,
+    312.1,
+    547.8,
+    715.6
+   ],
+   "player_tid": 856,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 935.0,
+   "player": "box",
+   "player_box": [
+    269.3,
+    339.3,
+    454.9,
+    715.7
+   ],
+   "player_tid": 856,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 940.0,
+   "player": "box",
+   "player_box": [
+    118.2,
+    327.1,
+    330.7,
+    715.6
+   ],
+   "player_tid": 856,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:track"
+  },
+  {
+   "t": 950.0,
+   "player": "box",
+   "player_box": [
+    343.0,
+    341.6,
+    508.3,
+    716.4
+   ],
+   "player_tid": 880,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 955.0,
+   "player": "box",
+   "player_box": [
+    306.5,
+    320.4,
+    494.5,
+    716.0
+   ],
+   "player_tid": 880,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 960.0,
+   "player": "box",
+   "player_box": [
+    215.3,
+    335.6,
+    405.9,
+    716.3
+   ],
+   "player_tid": 880,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 965.0,
+   "player": "box",
+   "player_box": [
+    468.4,
+    322.1,
+    637.2,
+    714.6
+   ],
+   "player_tid": 880,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 970.0,
+   "player": "box",
+   "player_box": [
+    322.3,
+    342.7,
+    483.2,
+    716.0
+   ],
+   "player_tid": 880,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 975.0,
+   "player": "box",
+   "player_box": [
+    390.9,
+    348.4,
+    595.2,
+    716.8
+   ],
+   "player_tid": 880,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  },
+  {
+   "t": 980.0,
+   "player": "box",
+   "player_box": [
+    885.4,
+    277.2,
+    1050.3,
+    622.2
+   ],
+   "player_tid": 880,
+   "player_end": "near",
+   "opponent": null,
+   "opponent_box": null,
+   "opponent_tid": null,
+   "opponent_end": null,
+   "confirmed": false,
+   "by": "auto:follow"
+  }
+ ],
+ "table_setups": [
+  {
+   "t0": 0.0,
+   "t1": 20.0,
+   "t_still": 10.0,
+   "table_visible": true,
+   "corners": [
+    [
+     764.0,
+     395.3
+    ],
+    [
+     754.0,
+     456.6
+    ],
+    [
+     565.3,
+     443.4
+    ],
+    [
+     509.4,
+     366.6
+    ]
+   ],
+   "net": [
+    [
+     739.8,
+     412.8
+    ],
+    [
+     551.7,
+     438.0
+    ]
+   ],
+   "confirmed": false,
+   "by": "auto",
+   "guess_from": "table.json: 2 of 3 shots agree (30% of the time)"
+  },
+  {
+   "t0": 20.0,
+   "t1": 245.0,
+   "t_still": 130.0,
+   "table_visible": true,
+   "corners": [
+    [
+     830.6,
+     427.4
+    ],
+    [
+     548.0,
+     434.6
+    ],
+    [
+     516.7,
+     366.0
+    ],
+    [
+     714.6,
+     365.3
+    ]
+   ],
+   "net": [
+    [
+     767.7,
+     428.1
+    ],
+    [
+     550.5,
+     432.0
+    ]
+   ],
+   "confirmed": false,
+   "by": "auto",
+   "guess_from": "table.json: 4 of 9 shots agree (4% of the time)"
+  },
+  {
+   "t0": 245.0,
+   "t1": 485.0,
+   "t_still": 365.0,
+   "table_visible": true,
+   "corners": [
+    [
+     80.0,
+     560.0
+    ],
+    [
+     77.3,
+     357.3
+    ],
+    [
+     818.7,
+     368.0
+    ],
+    [
+     289.3,
+     628.0
+    ]
+   ],
+   "net": [
+    [
+     736.3,
+     439.5
+    ],
+    [
+     77.2,
+     489.9
+    ]
+   ],
+   "confirmed": false,
+   "by": "auto",
+   "guess_from": "table.json: 5 of 9 shots agree (12% of the time)"
+  },
+  {
+   "t0": 485.0,
+   "t1": 720.0,
+   "t_still": 600.0,
+   "table_visible": true,
+   "corners": [
+    [
+     684.6,
+     365.4
+    ],
+    [
+     444.0,
+     389.3
+    ],
+    [
+     418.7,
+     324.0
+    ],
+    [
+     618.0,
+     309.3
+    ]
+   ],
+   "net": [
+    [
+     679.2,
+     368.9
+    ],
+    [
+     457.4,
+     389.3
+    ]
+   ],
+   "confirmed": false,
+   "by": "auto",
+   "guess_from": "table.json: 18 of 32 shots agree (31% of the time)"
+  },
+  {
+   "t0": 720.0,
+   "t1": 735.0,
+   "t_still": 730.0,
+   "table_visible": true,
+   "corners": [
+    [
+     836.0,
+     385.3
+    ],
+    [
+     302.7,
+     704.0
+    ],
+    [
+     28.0,
+     638.7
+    ],
+    [
+     244.0,
+     409.3
+    ]
+   ],
+   "net": null,
+   "confirmed": false,
+   "by": "auto",
+   "guess_from": "table.json: 1 of 1 shots agree (20% of the time)"
+  },
+  {
+   "t0": 735.0,
+   "t1": 982.2,
+   "t_still": 860.0,
+   "table_visible": true,
+   "corners": [
+    [
+     0.0,
+     406.7
+    ],
+    [
+     290.7,
+     288.0
+    ],
+    [
+     836.0,
+     384.0
+    ],
+    [
+     373.3,
+     604.0
+    ]
+   ],
+   "net": [
+    [
+     476.3,
+     301.9
+    ],
+    [
+     83.6,
+     357.8
+    ]
+   ],
+   "confirmed": false,
+   "by": "auto",
+   "guess_from": "table.json: 1 of 2 shots agree (1% of the time)"
+  }
+ ],
+ "visibility_claude": [
+  {
+   "t": 9.75,
+   "player": "nobox",
+   "player_box": null,
+   "opp": "box",
+   "opp_box": [
+    900.5,
+    507.9,
+    1033.3,
+    717.2
+   ],
+   "end": "far"
+  },
+  {
+   "t": 30.0,
+   "player": "nobox",
+   "player_box": null,
+   "opp": "box",
+   "opp_box": [
+    708.2,
+    249.3,
+    874.9,
+    652.5
+   ],
+   "end": "far"
+  },
+  {
+   "t": 50.0,
+   "player": "box",
+   "player_box": [
+    597.9,
+    262.8,
+    666.1,
+    366.6
+   ],
+   "opp": "box",
+   "opp_box": [
+    608.5,
+    283.2,
+    743.3,
+    613.2
+   ],
+   "end": "far"
+  },
+  {
+   "t": 70.0,
+   "player": "box",
+   "player_box": [
+    587.9,
+    257.3,
+    666.7,
+    366.9
+   ],
+   "opp": "box",
+   "opp_box": [
+    641.2,
+    254.8,
+    932.9,
+    714.5
+   ],
+   "end": "far"
+  },
+  {
+   "t": 90.0,
+   "player": "box",
+   "player_box": [
+    640.6,
+    258.4,
+    701.2,
+    366.3
+   ],
+   "opp": "box",
+   "opp_box": [
+    725.7,
+    247.7,
+    860.6,
+    611.4
+   ],
+   "end": "far"
+  },
+  {
+   "t": 110.0,
+   "player": "box",
+   "player_box": [
+    632.1,
+    261.8,
+    700.0,
+    367.2
+   ],
+   "opp": "box",
+   "opp_box": [
+    668.2,
+    267.6,
+    841.9,
+    633.6
+   ],
+   "end": "far"
+  },
+  {
+   "t": 130.0,
+   "player": "box",
+   "player_box": [
+    561.0,
+    262.0,
+    633.7,
+    367.6
+   ],
+   "opp": "box",
+   "opp_box": [
+    807.8,
+    277.8,
+    967.3,
+    608.1
+   ],
+   "end": "far"
+  },
+  {
+   "t": 150.0,
+   "player": "box",
+   "player_box": [
+    577.3,
+    256.1,
+    654.2,
+    366.8
+   ],
+   "opp": "box",
+   "opp_box": [
+    734.2,
+    253.1,
+    926.5,
+    672.1
+   ],
+   "end": "far"
+  },
+  {
+   "t": 170.0,
+   "player": "box",
+   "player_box": [
+    583.4,
+    254.5,
+    647.3,
+    366.3
+   ],
+   "opp": "box",
+   "opp_box": [
+    705.3,
+    248.3,
+    863.2,
+    642.0
+   ],
+   "end": "far"
+  },
+  {
+   "t": 190.0,
+   "player": "box",
+   "player_box": [
+    607.2,
+    270.8,
+    679.9,
+    366.5
+   ],
+   "opp": "box",
+   "opp_box": [
+    630.8,
+    273.0,
+    844.3,
+    639.2
+   ],
+   "end": "far"
+  },
+  {
+   "t": 210.0,
+   "player": "box",
+   "player_box": [
+    527.4,
+    259.6,
+    589.4,
+    367.6
+   ],
+   "opp": "box",
+   "opp_box": [
+    376.2,
+    248.9,
+    521.7,
+    528.5
+   ],
+   "end": "far"
+  },
+  {
+   "t": 230.0,
+   "player": "box",
+   "player_box": [
+    698.2,
+    214.9,
+    788.7,
+    352.6
+   ],
+   "opp": "box",
+   "opp_box": [
+    211.8,
+    161.2,
+    541.9,
+    712.6
+   ],
+   "end": "far"
+  },
+  {
+   "t": 250.0,
+   "player": "box",
+   "player_box": [
+    226.2,
+    290.3,
+    443.2,
+    661.0
+   ],
+   "opp": "box",
+   "opp_box": [
+    695.7,
+    224.0,
+    783.8,
+    362.0
+   ],
+   "end": "near"
+  },
+  {
+   "t": 270.0,
+   "player": "box",
+   "player_box": [
+    247.2,
+    284.5,
+    419.6,
+    713.4
+   ],
+   "opp": "box",
+   "opp_box": [
+    1114.2,
+    272.7,
+    1174.8,
+    368.0
+   ],
+   "end": "near"
+  },
+  {
+   "t": 290.0,
+   "player": "box",
+   "player_box": [
+    184.2,
+    262.6,
+    353.5,
+    618.0
+   ],
+   "opp": "box",
+   "opp_box": [
+    733.1,
+    239.9,
+    878.5,
+    454.1
+   ],
+   "end": "near"
+  },
+  {
+   "t": 310.0,
+   "player": "box",
+   "player_box": [
+    534.3,
+    311.3,
+    803.6,
+    715.6
+   ],
+   "opp": "box",
+   "opp_box": [
+    659.5,
+    225.5,
+    744.5,
+    355.4
+   ],
+   "end": "near"
+  },
+  {
+   "t": 330.0,
+   "player": "box",
+   "player_box": [
+    270.2,
+    309.2,
+    442.0,
+    662.8
+   ],
+   "opp": "box",
+   "opp_box": [
+    683.9,
+    242.5,
+    762.4,
+    359.7
+   ],
+   "end": "near"
+  },
+  {
+   "t": 350.0,
+   "player": "box",
+   "player_box": [
+    197.1,
+    279.6,
+    399.9,
+    670.6
+   ],
+   "opp": "box",
+   "opp_box": [
+    783.7,
+    238.5,
+    921.5,
+    447.1
+   ],
+   "end": "near"
+  },
+  {
+   "t": 370.0,
+   "player": "box",
+   "player_box": [
+    225.7,
+    302.5,
+    442.0,
+    680.2
+   ],
+   "opp": "box",
+   "opp_box": [
+    713.7,
+    247.6,
+    828.9,
+    447.9
+   ],
+   "end": "near"
+  },
+  {
+   "t": 390.0,
+   "player": "box",
+   "player_box": [
+    202.0,
+    299.2,
+    413.9,
+    691.4
+   ],
+   "opp": "box",
+   "opp_box": [
+    723.9,
+    245.1,
+    831.2,
+    431.2
+   ],
+   "end": "near"
+  },
+  {
+   "t": 410.0,
+   "player": "box",
+   "player_box": [
+    83.3,
+    281.3,
+    297.1,
+    706.0
+   ],
+   "opp": "box",
+   "opp_box": [
+    629.6,
+    233.0,
+    721.0,
+    355.8
+   ],
+   "end": "near"
+  },
+  {
+   "t": 430.0,
+   "player": "box",
+   "player_box": [
+    272.6,
+    305.7,
+    471.4,
+    694.9
+   ],
+   "opp": "box",
+   "opp_box": [
+    708.7,
+    247.7,
+    822.3,
+    443.7
+   ],
+   "end": "near"
+  },
+  {
+   "t": 450.0,
+   "player": "box",
+   "player_box": [
+    267.6,
+    304.5,
+    469.3,
+    716.8
+   ],
+   "opp": "box",
+   "opp_box": [
+    759.3,
+    226.8,
+    914.4,
+    420.5
+   ],
+   "end": "near"
+  },
+  {
+   "t": 470.0,
+   "player": "absent",
+   "player_box": null,
+   "opp": "box",
+   "opp_box": [
+    673.3,
+    203.6,
+    917.8,
+    713.2
+   ],
+   "end": null
+  },
+  {
+   "t": 490.0,
+   "player": "box",
+   "player_box": [
+    310.7,
+    207.2,
+    477.9,
+    414.9
+   ],
+   "opp": "box",
+   "opp_box": [
+    635.5,
+    188.7,
+    789.4,
+    536.5
+   ],
+   "end": "far"
+  },
+  {
+   "t": 510.0,
+   "player": "box",
+   "player_box": [
+    540.2,
+    202.0,
+    614.3,
+    315.2
+   ],
+   "opp": "box",
+   "opp_box": [
+    591.1,
+    190.1,
+    742.8,
+    547.0
+   ],
+   "end": "far"
+  },
+  {
+   "t": 530.0,
+   "player": "box",
+   "player_box": [
+    449.5,
+    224.1,
+    511.1,
+    320.8
+   ],
+   "opp": "box",
+   "opp_box": [
+    768.0,
+    242.7,
+    898.4,
+    514.9
+   ],
+   "end": "far"
+  },
+  {
+   "t": 550.0,
+   "player": "box",
+   "player_box": [
+    522.4,
+    210.0,
+    613.1,
+    306.9
+   ],
+   "opp": "box",
+   "opp_box": [
+    510.3,
+    229.7,
+    758.7,
+    683.6
+   ],
+   "end": "far"
+  },
+  {
+   "t": 570.0,
+   "player": "box",
+   "player_box": [
+    503.9,
+    204.9,
+    578.4,
+    317.2
+   ],
+   "opp": "box",
+   "opp_box": [
+    691.6,
+    188.1,
+    835.6,
+    517.5
+   ],
+   "end": "far"
+  },
+  {
+   "t": 590.0,
+   "player": "box",
+   "player_box": [
+    475.1,
+    200.9,
+    564.4,
+    318.6
+   ],
+   "opp": "box",
+   "opp_box": [
+    765.0,
+    188.2,
+    993.0,
+    705.9
+   ],
+   "end": "far"
+  },
+  {
+   "t": 610.0,
+   "player": "box",
+   "player_box": [
+    512.2,
+    230.6,
+    589.7,
+    318.7
+   ],
+   "opp": "box",
+   "opp_box": [
+    540.6,
+    259.6,
+    745.8,
+    597.4
+   ],
+   "end": "far"
+  },
+  {
+   "t": 630.0,
+   "player": "box",
+   "player_box": [
+    532.2,
+    216.8,
+    620.0,
+    310.6
+   ],
+   "opp": "box",
+   "opp_box": [
+    569.3,
+    229.3,
+    806.8,
+    609.0
+   ],
+   "end": "far"
+  },
+  {
+   "t": 650.0,
+   "player": "box",
+   "player_box": [
+    398.8,
+    210.3,
+    469.9,
+    322.8
+   ],
+   "opp": "box",
+   "opp_box": [
+    638.1,
+    192.0,
+    790.9,
+    595.1
+   ],
+   "end": "far"
+  },
+  {
+   "t": 670.0,
+   "player": "box",
+   "player_box": [
+    513.0,
+    261.9,
+    565.2,
+    319.8
+   ],
+   "opp": "box",
+   "opp_box": [
+    542.3,
+    256.9,
+    756.7,
+    600.4
+   ],
+   "end": "far"
+  },
+  {
+   "t": 690.0,
+   "player": "box",
+   "player_box": [
+    463.1,
+    206.2,
+    506.5,
+    319.6
+   ],
+   "opp": "box",
+   "opp_box": [
+    279.3,
+    205.4,
+    426.8,
+    431.1
+   ],
+   "end": "far"
+  },
+  {
+   "t": 710.0,
+   "player": "absent",
+   "player_box": null,
+   "opp": "box",
+   "opp_box": [
+    609.9,
+    240.5,
+    856.0,
+    713.1
+   ],
+   "end": null
+  },
+  {
+   "t": 730.0,
+   "player": "absent",
+   "player_box": null,
+   "opp": "box",
+   "opp_box": [
+    653.8,
+    217.8,
+    943.4,
+    713.5
+   ],
+   "end": null
+  },
+  {
+   "t": 750.0,
+   "player": "box",
+   "player_box": [
+    51.6,
+    357.3,
+    246.0,
+    715.1
+   ],
+   "opp": "box",
+   "opp_box": [
+    739.1,
+    270.5,
+    873.9,
+    493.0
+   ],
+   "end": "near"
+  },
+  {
+   "t": 770.0,
+   "player": "box",
+   "player_box": [
+    43.1,
+    360.7,
+    233.5,
+    715.4
+   ],
+   "opp": "box",
+   "opp_box": [
+    717.7,
+    265.4,
+    804.3,
+    380.5
+   ],
+   "end": "near"
+  },
+  {
+   "t": 790.0,
+   "player": "box",
+   "player_box": [
+    290.0,
+    344.2,
+    505.5,
+    716.5
+   ],
+   "opp": "box",
+   "opp_box": [
+    690.9,
+    266.8,
+    768.8,
+    380.5
+   ],
+   "end": "near"
+  },
+  {
+   "t": 810.0,
+   "player": "box",
+   "player_box": [
+    250.5,
+    351.5,
+    417.9,
+    717.3
+   ],
+   "opp": "box",
+   "opp_box": [
+    737.8,
+    257.1,
+    824.0,
+    464.8
+   ],
+   "end": "near"
+  },
+  {
+   "t": 830.0,
+   "player": "box",
+   "player_box": [
+    224.5,
+    323.1,
+    395.6,
+    715.7
+   ],
+   "opp": "box",
+   "opp_box": [
+    652.9,
+    251.2,
+    751.2,
+    376.6
+   ],
+   "end": "near"
+  },
+  {
+   "t": 850.0,
+   "player": "box",
+   "player_box": [
+    308.2,
+    393.6,
+    492.2,
+    716.5
+   ],
+   "opp": "box",
+   "opp_box": [
+    726.4,
+    259.7,
+    825.5,
+    462.0
+   ],
+   "end": "near"
+  },
+  {
+   "t": 870.0,
+   "player": "box",
+   "player_box": [
+    345.3,
+    371.1,
+    534.8,
+    717.4
+   ],
+   "opp": "box",
+   "opp_box": [
+    657.1,
+    265.2,
+    734.5,
+    378.1
+   ],
+   "end": "near"
+  },
+  {
+   "t": 890.0,
+   "player": "box",
+   "player_box": [
+    130.7,
+    368.2,
+    376.7,
+    713.3
+   ],
+   "opp": "box",
+   "opp_box": [
+    723.4,
+    282.9,
+    824.8,
+    465.9
+   ],
+   "end": "near"
+  },
+  {
+   "t": 910.0,
+   "player": "box",
+   "player_box": [
+    284.3,
+    337.0,
+    480.8,
+    716.0
+   ],
+   "opp": "box",
+   "opp_box": [
+    711.5,
+    274.1,
+    799.5,
+    394.7
+   ],
+   "end": "near"
+  },
+  {
+   "t": 930.0,
+   "player": "box",
+   "player_box": [
+    359.1,
+    312.1,
+    547.8,
+    715.6
+   ],
+   "opp": "box",
+   "opp_box": [
+    698.4,
+    256.0,
+    788.9,
+    379.9
+   ],
+   "end": "near"
+  },
+  {
+   "t": 950.0,
+   "player": "box",
+   "player_box": [
+    343.0,
+    341.6,
+    508.3,
+    716.4
+   ],
+   "opp": "box",
+   "opp_box": [
+    595.1,
+    252.3,
+    670.5,
+    381.9
+   ],
+   "end": "near"
+  },
+  {
+   "t": 970.0,
+   "player": "box",
+   "player_box": [
+    322.3,
+    342.7,
+    483.2,
+    716.0
+   ],
+   "opp": "box",
+   "opp_box": [
+    625.9,
+    247.7,
+    699.9,
+    374.8
+   ],
+   "end": "near"
+  }
+ ],
+ "visibility_claude_meta": {
+  "by": "claude agent",
+  "grid_s": 20,
+  "date": "2026-11-20"
+ }
+}

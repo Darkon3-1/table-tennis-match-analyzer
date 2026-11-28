@@ -1,0 +1,19 @@
+{# Token usage of one match (usage.for_match). Included by the match and report pages. #}
+{% if mu %}
+<section class="card noprint" id="usage">
+  <h2>AI usage for this match</h2>
+  <div class="stats">
+    {% if mu.latest %}<div><b class="ball">{{ mu.latest.total|tok }}</b><span>tokens for the latest analysis ({{ mu.latest.calls }} requests)</span></div>{% endif %}
+    <div><b>{{ mu.total.total|tok }}</b><span>tokens in total{% if mu.latest %}, including re-analyses and chats{% endif %}</span></div>
+    <div><b>{{ mu.total.input|tok }}</b><span>sent (pictures + text){% if mu.total.cached %}, {{ mu.total.cached|tok }} reused from cache{% endif %}</span></div>
+    <div><b>{{ mu.total.output|tok }}</b><span>written by the AI</span></div>
+    <div><b>{{ mu.total.calls }}</b><span>AI request{{ 's' if mu.total.calls != 1 }}</span></div>
+  </div>
+  <div class="scroll"><table class="strokes stack usage-table">
+    <tr><th>Step</th><th>Model</th><th>Requests</th><th>Sent</th><th>Written</th><th>Total</th></tr>
+    {% for s in mu.steps %}<tr><td data-label="Step">{{ s.name }}</td><td data-label="Model">{{ s.model_name }}</td><td data-label="Requests">{{ s.calls }}</td>
+      <td data-label="Sent">{{ s.input|num }}</td><td data-label="Written">{{ s.output|num }}</td><td data-label="Total"><b>{{ s.total|num }}</b></td></tr>{% endfor %}
+  </table></div>
+  <p class="muted small">Chats about this match are included. All usage: <a href="/settings/ai#usage">AI page</a>.</p>
+</section>
+{% endif %}

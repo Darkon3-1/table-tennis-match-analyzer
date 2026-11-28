@@ -1,0 +1,16 @@
+{# Notes and drawings saved in the stroke viewer for some stroke times (routes_viewer.NotesIndex.at). #}
+{% macro notes_box(m, items) %}
+{% if items %}
+<details class="vnotes noprint">
+  <summary>Notes and drawings ({{ items|length }})</summary>
+  <ul>
+    {% for n in items %}
+    <li><a href="/matches/{{ m.id }}/view?t={{ n.t }}&amp;n={{ n.id }}"><span class="tag">{{ n.ts }}</span>
+      <span class="vk">{{ {'drawing': 'Drawing', 'comment': 'Comment', 'voice': 'Voice'}[n.kind] }}</span>
+      {% if n.text %}<span class="vt">{{ n.text|truncate(90) }}</span>{% endif %}</a>
+      <span class="muted small">{{ n.author }}{% if n.role == 'coach' %} (coach){% endif %}</span></li>
+    {% endfor %}
+  </ul>
+</details>
+{% endif %}
+{% endmacro %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}People · Match Analyzer{% endblock %}
+{% block body %}
+<section class="card">
+  <h1>People</h1>
+  <form method="post" action="/admin/invite" class="inline">
+    <label for="inv-email" class="sr-only">Email to invite</label>
+    <input id="inv-email" type="email" name="email" placeholder="name@gmail.com" autocomplete="off" required>
+    <label for="inv-role" class="sr-only">Role</label>
+    <select id="inv-role" name="role"><option value="player">Player</option><option value="coach">Coach</option><option value="admin">Admin</option></select>
+    <button class="primary">Invite</button>
+  </form>
+  <p class="muted small">Players upload and analyse their own matches. Coaches only see matches a player shares with them.
+  Admins also manage this list. People sign in with the Google account of the email you invite.</p>
+  <div class="scroll">
+  <table class="people">
+    <tr><th>Email</th><th>Name</th><th>Role</th><th>Access</th><th><span class="sr-only">Actions</span></th></tr>
+    {% for p in users %}
+    <tr><td>{% if p.email.endswith('@localhost') %}<span class="muted">this computer (no Google account)</span>{% else %}{{ p.email }}{% endif %}{% if p.id == u.id %} <span class="tag">you</span>{% endif %}</td>
+      <td>{{ p.name or '' }}</td><td>{{ p.role|capitalize }}</td><td><span class="tag {{ 's-reported' if p.invited else 's-failed' }}">{{ 'Active' if p.invited else 'Revoked' }}</span></td>
+      <td>{% if p.id != u.id and p.invited %}<form method="post" action="/admin/revoke" onsubmit="return window.confirm('Revoke access for ' + this.dataset.who + '?')" data-who="{{ p.email }}"><input type="hidden" name="uid" value="{{ p.id }}"><button aria-label="Revoke access for {{ p.email }}">Revoke</button></form>{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+  </div>
+</section>
+
+<section class="card" id="review">
+  <div class="row bm-head"><h2>Review for training</h2><a class="button primary" href="/admin/review">Open</a></div>
+  <p class="muted small bm-last">Check what the analysis found in the training videos and the test matches, one short clip at a
+    time: approve it or say what it really is (stroke, serve, toss, ball handling…). These answers are what the stroke,
+    side and serve models will be trained and tested on. Training videos also wait here for their two players to be confirmed.</p>
+</section>
+
+<section class="card" id="ballmodel">
+  <div class="row bm-head"><h2>Ball tracking model</h2><a class="button" href="/admin/ballmodel">Open</a></div>
+  <p class="muted small bm-last">Teach the app to find the ball better: check the ball positions it found by itself, train a model on this computer and switch it on.</p>
+</section>
+
+<section class="card" id="system">
+  <h2>This computer</h2>
+  {% if error %}<p class="warn" role="alert">{{ error }}</p>{% endif %}
+  {% set sup = system.supervisor %}
+  <div class="stats">
+    <div><b class="{{ 'ok' if sup and sup.alive else 'bad' }}">{{ 'Running' if sup and sup.alive else 'Not managed' }}</b>
+      <span>{% if sup and sup.alive %}kept running since <span class="ts" data-t="{{ sup.started }}"></span>{% if sup.restarts.web or sup.restarts.worker %}; restarted {{ sup.restarts.web + sup.restarts.worker }} time{{ 's' if (sup.restarts.web + sup.restarts.worker) != 1 }}{% endif %}
+        {% else %}the app runs only while the window or session that started it is open{% endif %}</span></div>
+    <div><b class="{{ 'ok' if system.worker_lock else 'bad' }}">{{ 'Worker on' if system.worker_lock else 'Worker off' }}</b>
+      <span>{{ system.running }} step{{ 's' if system.running != 1 }} running, {{ system.queued }} waiting</span></div>
+    {% if system.windows %}<div><b class="{{ 'ok' if system.autostart else '' }}">{{ 'On' if system.autostart else 'Off' }}</b>
+      <span>start automatically when you log in to Windows</span></div>{% endif %}
+  </div>
+  {% if here %}
+  <div class="actions">
+    {% if system.windows %}
+    <form method="post" action="/admin/system/autostart?on={{ 0 if system.autostart else 1 }}">
+      <button class="{{ '' if system.autostart else 'primary' }}">{{ 'Turn off automatic start' if system.autostart else 'Start automatically when I log in' }}</button></form>
+    {% endif %}
+    {% if not (sup and sup.alive) %}
+    <form method="post" action="/admin/system/start"><button>Start the keep-running helper now</button></form>
+    {% else %}
+    <form method="post" action="/admin/system/stop" onsubmit="return confirm('Stop the app and the worker? This page will stop answering until it is started again.')">
+      <button class="danger-btn">Stop the app</button></form>
+    {% endif %}
+  </div>
+  <p class="muted small">Automatic start puts a small "Match Analyzer" launcher in your Windows Startup folder (your user only, no admin rights); it runs
+  <code>run_app.py</code>, which keeps the app and the worker running and restarts them if they stop. Logs are in
+  <code>web\logs</code>.</p>
+  {% else %}
+  <p class="muted small">These settings can only be changed in a browser on the computer that runs the app.</p>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script>document.querySelectorAll('.ts').forEach(e=>{e.textContent=new Date(parseFloat(e.dataset.t)*1000).toLocaleString()})</script>
+{% endblock %}

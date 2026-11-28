@@ -1,0 +1,7 @@
+{# Player switcher (Progress, Plan): shown only when the account has more than one player. Needs players, pl. #}
+{% if players and players|length > 1 %}
+<nav class="pswitch noprint" aria-label="Choose a player">
+  <span class="muted small">Player</span>
+  {% for p in players %}<a href="?player={{ p.id }}"{% if pl and p.id == pl.id %} aria-current="page"{% endif %}>{{ p.name }}</a>{% endfor %}
+</nav>
+{% endif %}

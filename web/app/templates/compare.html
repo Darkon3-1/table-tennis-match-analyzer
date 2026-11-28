@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Compare matches · Match Analyzer{% endblock %}
+{% macro pct(v) %}{{ (v * 100)|round|int ~ '%' if v is not none else '–' }}{% endmacro %}
+{% macro share(x) %}{% if x and x.share is not none %}{{ pct(x.share) }} <span class="muted small">({{ x.hits ~ '/' if x.hits is defined }}{{ x.judged }})</span>{% else %}<span class="muted">–</span>{% endif %}{% endmacro %}
+{% macro opt(c, sel) %}<option value="{{ c.id }}"{% if c.id|string == sel|string %} selected{% endif %}>{{ c.date }} · {{ c.title }}{{ ' · ' ~ c.player_name if any_player }}{{ ' (training)' if c.kind == 'training' }}</option>{% endmacro %}
+{% block body %}
+{% include "_compare_back.html" %}
+<section class="card">
+  <h1>Compare two matches</h1>
+  <p class="muted">Side by side: the strokes judged, the issues found, how often each issue was seen and the body measurements.
+    The earlier match is always on the left. Nothing here uses the AI.</p>
+  {% if note %}<p class="warn" role="alert">{{ note }}</p>{% endif %}
+  {% if choices|length >= 2 %}
+  <form method="get" action="/compare" class="cmppick">
+    <label>Earlier <select name="a">{% if not sel_a %}<option value="">Choose…</option>{% endif %}{% for c in choices %}{{ opt(c, sel_a) }}{% endfor %}</select></label>
+    <label>Later <select name="b">{% if not sel_b %}<option value="">Choose…</option>{% endif %}{% for c in choices %}{{ opt(c, sel_b) }}{% endfor %}</select></label>
+    {% if players|length > 1 %}<label class="check"><input type="checkbox" name="all" value="1"{% if any_player %} checked{% endif %} onchange="this.form.submit()"> Any of my players</label>{% endif %}
+    <button class="primary">Compare</button>
+  </form>
+  {% if not any_player and players|length > 1 %}<p class="muted small">Showing {{ pl.name }}'s matches.</p>{% endif %}
+  {% else %}<p class="muted">{{ pl.name if not pl.is_self else 'You' }} need{{ 's' if not pl.is_self }} at least two analysed matches to compare.</p>{% endif %}
+</section>
+
+{% if d %}
+{% set A, B = d.A, d.B %}
+<section class="card cmphead">
+  {% for X, tag in ((A, 'A · earlier'), (B, 'B · later')) %}
+  <div class="cmpside">
+    <p class="eyebrow">{{ tag }}</p>
+    <h2><a href="{{ X.url }}">{{ X.m.title }}</a></h2>
+    <p class="muted small">{{ X.date }} · {{ X.player }}{% if X.training %} · <span class="tag train">Training · {{ X.drill }}</span>{% endif %}{% if X.m.dry_run %} · <span class="tag dry">dry run</span>{% endif %}</p>
+  </div>
+  {% endfor %}
+  {% if d.mixed %}<p class="notice">One of these is a training session and the other a match. Drills and match play are different, so
+    read the changes with care.</p>{% endif %}
+  {% if d.players_differ %}<p class="notice">These are two different players.</p>{% endif %}
+  {% if not d.same_view %}<p class="notice">Filmed from different angles ({{ d.views[0] }} and {{ d.views[1] }}): some things can only be judged from one of them.</p>{% endif %}
+  <p class="actions noprint"><a class="button" href="/compare/strokes?a={{ A.m.id }}&amp;b={{ B.m.id }}{{ '&amp;all=1' if d.players_differ }}">Compare strokes side by side</a></p>
+</section>
+
+<section class="card">
+  <h2>Top issues</h2>
+  {% if not A.report or not B.report %}<p class="muted">{{ 'A' if not A.report else 'B' }} has no report yet, so only one side has issues.</p>{% endif %}
+  <div class="cmp3">
+    <div><h3>In both</h3>{% for r, t in d.issues.shared %}<p class="chipline both">{{ t }}</p>{% else %}<p class="muted small">None</p>{% endfor %}</div>
+    <div><h3>Only in A <span class="muted small">(gone in B)</span></h3>{% for r, t, x in d.issues.only_a %}<p class="chipline gone">{{ t }}{% if x %} <span class="muted small">· {{ x }}</span>{% endif %}</p>{% else %}<p class="muted small">None</p>{% endfor %}</div>
+    <div><h3>Only in B <span class="muted small">(new)</span></h3>{% for r, t, x in d.issues.only_b %}<p class="chipline new">{{ t }}{% if x %} <span class="muted small">· {{ x }}</span>{% endif %}</p>{% else %}<p class="muted small">None</p>{% endfor %}</div>
+  </div>
+  <h3 class="sub2">Seen once or twice</h3>
+  <div class="cmp3">
+    <div><h4>In both</h4>{% for r, t in d.few.shared %}<p class="chipline both">{{ t }}</p>{% else %}<p class="muted small">None</p>{% endfor %}</div>
+    <div><h4>Only in A</h4>{% for r, t, x in d.few.only_a %}<p class="chipline gone">{{ t }}{% if x %} <span class="muted small">· {{ x }}</span>{% endif %}</p>{% else %}<p class="muted small">None</p>{% endfor %}</div>
+    <div><h4>Only in B</h4>{% for r, t, x in d.few.only_b %}<p class="chipline new">{{ t }}{% if x %} <span class="muted small">· {{ x }}</span>{% endif %}</p>{% else %}<p class="muted small">None</p>{% endfor %}</div>
+  </div>
+</section>
+
+{% if d.shares %}
+<section class="card">
+  <h2>How often each issue was seen</h2>
+  <table class="strokes stack cmpt">
+    <tr><th>Issue</th><th>A</th><th>B</th><th>Verdict</th></tr>
+    {% for x in d.shares %}
+    <tr><td data-label="Issue">{{ x.title }}{% if x.focus %} <span class="tag">focus</span>{% endif %}</td>
+      <td data-label="A">{{ share(x.a) }}</td><td data-label="B">{{ share(x.b) }}</td>
+      <td data-label="Verdict"><span class="verdict-tag {{ x.verdict|replace(' ', '-') }}">{{ x.verdict }}</span></td></tr>
+    {% endfor %}
+  </table>
+  <p class="muted small">Share of the judged strokes of that type where the issue was seen; lower is better. The same rules as Progress:
+    at least 5 judged strokes on each side, and a change of 15 points or more counts as improved or worse.</p>
+</section>
+{% endif %}
+
+{% if d.meas %}
+<section class="card">
+  <h2>Measurements</h2>
+  <table class="strokes stack cmpt">
+    <tr><th>Measurement</th><th>A</th><th>B</th><th>Verdict</th></tr>
+    {% for x in d.meas %}
+    <tr><td data-label="Measurement"><b>{{ x.name }}</b><br><span class="muted small">{{ x.what }}</span></td>
+      <td data-label="A">{{ share(x.a) }}{% if x.extra and x.extra[0] %}<br><span class="muted small">median {{ x.extra[0]|round|int }}°</span>{% endif %}</td>
+      <td data-label="B">{{ share(x.b) }}{% if x.extra and x.extra[1] %}<br><span class="muted small">median {{ x.extra[1]|round|int }}°</span>{% endif %}</td>
+      <td data-label="Verdict"><span class="verdict-tag {{ x.verdict|replace(' ', '-') }}">{{ x.verdict }}</span></td></tr>
+    {% endfor %}
+  </table>
+  <p class="muted small">Measured from the video, no AI. Lower is better for all three.</p>
+</section>
+{% endif %}
+
+{% if d.training %}{% set T = d.training %}
+<section class="card">
+  <h2>Training sessions</h2>
+  {% if not T.same_drill %}<p class="notice">Different drills ({{ T.a.label }} and {{ T.b.label }}): the measurements are of different strokes.</p>{% endif %}
+  <table class="strokes stack cmpt two">
+    <tr><th>Measurement</th><th>A</th><th>B</th></tr>
+    <tr><td data-label="Measurement"><b>Reps</b></td><td data-label="A">{{ T.a.n }}</td><td data-label="B">{{ T.b.n }}</td></tr>
+    {% for x in T.rows %}<tr><td data-label="Measurement"><b>{{ x.name }}</b></td>
+      <td data-label="A">{{ x.a.median_txt }} <span class="muted small">{{ x.a.spread }}</span></td>
+      <td data-label="B">{{ x.b.median_txt }} <span class="muted small">{{ x.b.spread }}</span></td></tr>{% endfor %}
+  </table>
+</section>
+{% endif %}
+
+<section class="card">
+  <h2>Strokes judged</h2>
+  {% if d.judged %}
+  <table class="strokes stack cmpt two">
+    <tr><th>Stroke type</th><th>A</th><th>B</th></tr>
+    {% for x in d.judged %}<tr><td data-label="Stroke type">{{ x.type }}</td><td data-label="A">{{ x.a if x.a is not none else '–' }}</td><td data-label="B">{{ x.b if x.b is not none else '–' }}</td></tr>{% endfor %}
+    <tr><td data-label="Stroke type"><b>All strokes judged</b></td><td data-label="A"><b>{{ A.agg.judged_strokes if A.agg else '–' }}</b></td><td data-label="B"><b>{{ B.agg.judged_strokes if B.agg else '–' }}</b></td></tr>
+  </table>
+  {% else %}<p class="muted">The AI step hasn't judged strokes in these matches yet.</p>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

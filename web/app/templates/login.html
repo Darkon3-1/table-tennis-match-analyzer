@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Match Analyzer{% endblock %}
+{% block body %}
+<section class="card narrow login-hero">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="#3b82f6"/><rect x="19" y="19" width="5" height="11" rx="2" transform="rotate(-45 21.5 24.5)" fill="#c9d6ee"/><circle cx="25" cy="7" r="4.5" fill="#ff7a1a"/></svg>
+  <p class="eyebrow">Match Analyzer</p>
+  <h1>Sign in</h1>
+  <p class="muted">Video analysis of your table tennis technique, checked against a coaching rulebook. Invite-only.</p>
+  {% if error == 'not_invited' %}<p class="warn">This Google account hasn't been invited. Ask the owner for an invite.</p>
+  {% elif error == 'unverified' %}<p class="warn">Google didn't confirm this email address.</p>
+  {% elif error %}<p class="warn">Sign-in didn't complete. Please try again.</p>{% endif %}
+  {% if google %}
+  <p><a class="button primary" href="/auth/google">Sign in with Google</a></p>
+  {% endif %}
+  {% if dev %}
+  <form method="post" action="/login/dev"><button class="primary">Continue as admin (this computer only)</button></form>
+  {% endif %}
+  {% if ts_admin %}
+  <form method="post" action="/login/tailscale"><button class="primary">Continue as admin</button></form>
+  <p class="muted small">Signed in to Tailscale as {{ ts_admin }}. This shortcut is for you until Google sign-in is set up.</p>
+  {% elif remote and not google %}<p class="warn">Signing in from another device needs Google sign-in, which isn't set up
+    yet. On the computer that runs the app, follow "Google sign-in" in SETUP.md, then sign in here with the Google account
+    of an invited email.</p>{% endif %}
+</section>
+{% endblock %}

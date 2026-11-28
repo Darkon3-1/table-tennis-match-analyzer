@@ -1,0 +1,22 @@
+{
+ "note": "Frozen test set (22 Nov 2026): never trained on. Chosen before any model was trained, to cover near and far players, different halls and camera positions. Training videos: about test_corpus_share of them by their id.",
+ "test_matches": [
+  7,
+  10,
+  11,
+  20,
+  21,
+  22
+ ],
+ "test_corpus_share": 0.15,
+ "why": "The players of matches 7, 10, 11 and 22 appear in no training match; matches 20 and 21 share one player with match 6. Three league halls. The other club hall is only in training here: the training videos' test share covers other halls.",
+ "test_corpus": [
+  "1c351692c1",
+  "80496f23ce",
+  "8f32523f93",
+  "bfb8283ece",
+  "cd4d10374d",
+  "eba3de9b2e"
+ ],
+ "test_corpus_why": "Training videos (by their own id) with a player who also plays in a test match: always test, so no test player is ever trained on."
+}

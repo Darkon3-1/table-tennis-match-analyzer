@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Progress · Match Analyzer{% endblock %}
+{% macro pct(v) %}{{ (v * 100)|round|int ~ '%' if v is not none else '–' }}{% endmacro %}
+{% macro trend_label(vals, name) %}{% set v = (vals or [])|reject('none')|list %}{% if v|length >= 2 %}Trend for {{ name }}: {{ (v[0] * 100)|round|int }}% to {{ (v[-1] * 100)|round|int }}% over {{ v|length }} matches, {{ 'improving' if v[-1] < v[0] else 'getting worse' if v[-1] > v[0] else 'no change' }}{% else %}Trend for {{ name }}{% endif %}{% endmacro %}
+{% block body %}
+{% include "_player_switch.html" %}
+<section class="card">
+  <h1>{% if pl and not pl.is_self %}{{ pl.name }}'s focus list{% else %}Focus list{% endif %}</h1>
+  <p class="muted">The {{ max_focus }} things {{ pl.name if pl and not pl.is_self else 'you' }} {{ 'is' if pl and not pl.is_self else 'are' }} working on. Every new match checks each one against the previous match.
+  Add items from a report's top issues ("Add to focus list").</p>
+  {% set active = focus|selectattr('status', 'equalto', 'active')|list %}
+  {% for f in active %}
+  <div class="focus-item">
+    <div class="fi-text"><b>{{ titles.get(f.rule, f.rule) }}</b>{% if f.note %}<br><span class="muted small">{{ f.note }}</span>{% endif %}</div>
+    <div class="actions">
+      <form method="post" action="/focus/{{ f.id }}/done"><button aria-label="Mark {{ titles.get(f.rule, f.rule) }} as achieved">Achieved</button></form>
+      <form method="post" action="/focus/{{ f.id }}/remove"><button class="link" aria-label="Remove {{ titles.get(f.rule, f.rule) }} from focus list">Remove</button></form>
+    </div>
+    {% if charts.get(f.rule) %}<figure class="chartbox" role="img" aria-label="{{ trend_label(series.get(f.rule), titles.get(f.rule, f.rule)) }}">
+      {{ charts[f.rule]|safe }}<figcaption class="muted small">Share of judged strokes with this issue, per match (lower is better)</figcaption></figure>{% endif %}
+  </div>
+  {% else %}<p class="muted">No focus items yet.</p>{% endfor %}
+  {% set done = focus|selectattr('status', 'equalto', 'achieved')|list %}
+  {% if done %}<p class="muted small">Achieved: {% for f in done %}{{ titles.get(f.rule, f.rule) }}{% if titles.get(f.rule) and titles[f.rule] != f.rule %} ({{ f.rule }}){% endif %}{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+</section>
+
+<section class="card">
+  <h2>Over time</h2>
+  {% if n_training or with_training %}<nav class="pswitch trswitch noprint" aria-label="Training sessions in the history">
+    <span class="muted small">Training sessions</span>
+    <a href="?player={{ pl.id }}&amp;training=0"{% if not with_training %} aria-current="page"{% endif %}>Left out</a>
+    <a href="?player={{ pl.id }}&amp;training=1"{% if with_training %} aria-current="page"{% endif %}>Included</a></nav>
+  <p class="muted small">{% if with_training %}Training sessions are included and marked <span class="tag train">Training</span>: drills are not match play, so read them apart from the matches.
+    {% else %}{{ n_training }} training session{{ 's are' if n_training != 1 else ' is' }} left out: only matches are shown.{% endif %}</p>{% endif %}
+  {% if hist %}
+  <p class="muted small">How often each issue was seen in the strokes that could be judged (lower is better). Dry runs are not
+  included. Different camera angles can judge different things, so compare matches filmed the same way.</p>
+  <div class="scroll">
+  {% set views = {'S': 'Side-on', 'D': 'Diagonal', 'F': 'Facing', 'B': 'Behind'} %}
+  <table class="strokes overtime">
+    <tr><th>Match</th><th>Camera</th>
+      {% for r in rules %}<th title="{{ titles[r] }}">{{ titles[r].split(':')[0]|truncate(42, True, '…') }}</th>{% endfor %}
+      <th title="Waiting positions with straight legs and an upright trunk">Upright when waiting</th>
+      <th title="Strokes with the free hand at hip height or lower at contact">Free arm low</th></tr>
+    {% for h in hist %}
+    <tr{% if h.kind == 'training' %} class="trrow"{% endif %}><td class="m"><a href="/matches/{{ h.match_id }}/report">{{ h.title }}</a>{% if h.kind == 'training' %} <span class="tag train">Training · {{ drill_short(h.drill) }}</span>{% endif %}</td><td>{{ views.get(h.data.measurements.get('view', ''), '–') }}</td>
+      {% for r in rules %}{% set x = h.data.rules.get(r) %}
+      <td>{% if x and x.judged >= 5 %}{{ pct(x.share) }} <span class="muted small">({{ x.hits }}/{{ x.judged }})</span>{% else %}<span class="muted">–</span>{% endif %}</td>
+      {% endfor %}
+      <td>{{ pct(h.data.measurements.get('share_tall')) }}</td><td>{{ pct(h.data.measurements.get('free_arm_low')) }}</td></tr>
+    {% endfor %}
+  </table>
+  </div>
+  {% else %}<p class="muted">{{ pl.name ~ "'s" if pl and not pl.is_self else 'Your' }} first reported match (not a dry run) starts the history.</p>{% endif %}
+</section>
+{% set pm = player_matches(u.id, pl)|rejectattr('dry_run')|list %}{% if pm|length >= 2 %}
+<section class="card noprint" id="compare">
+  <h2>Compare two matches</h2>
+  <p class="muted small">Side by side: issues found in both or only one, how often each was seen, and the measurements, with the same
+    improved / worse rules as above.</p>
+  <form method="get" action="/compare" class="cmppick">
+    <label>Earlier <select name="a">{% for c in pm %}<option value="{{ c.id }}"{% if loop.index == 2 %} selected{% endif %}>{{ c.date }} · {{ c.title }}{{ ' (training)' if c.kind == 'training' }}</option>{% endfor %}</select></label>
+    <label>Later <select name="b">{% for c in pm %}<option value="{{ c.id }}"{% if loop.first %} selected{% endif %}>{{ c.date }} · {{ c.title }}{{ ' (training)' if c.kind == 'training' }}</option>{% endfor %}</select></label>
+    <button class="primary">Compare</button>
+  </form>
+  <p class="small"><a href="/compare/strokes?player={{ pl.id }}">Compare two strokes side by side</a></p>
+</section>{% endif %}
+{% endblock %}

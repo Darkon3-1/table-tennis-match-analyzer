@@ -1,0 +1,74 @@
+{# Match page: ball / table / racket steps, ball colour, "Run ball tracking", serve & receive summary, opponent marking
+   (app/vision.py, app/routes_vision.py). Expects m, pl, vc = vision_card(m), vis_msg. #}
+{% macro mc(lv) %}<span class="mc {{ lv or 'none' }}">{{ conf_word(lv) }}</span>{% endmacro %}
+{% if vc and (vc.ran or vc.busy or m.status in ('measured', 'analysed', 'reported')) %}
+<section class="card" id="ball">
+  <h2>Ball, table and racket</h2>
+  <p class="muted small">Measured from the video with classical computer vision, no AI. The ball is found in roughly half of the
+    frames where it is visible, so many values are <b>not detected</b>: that is said plainly rather than guessed. Nothing here
+    can stop the analysis or the report.</p>
+  {% if vis_msg %}<p class="warn" role="alert">{{ vis_msg }}</p>{% endif %}
+  {% if vc.ran or vc.busy %}
+  <ul class="vsteps">
+    {% for s in vc.steps %}<li data-status="{{ s.status }}"><b>{{ s.label }}</b><span>{{ s.result }}</span></li>{% endfor %}
+  </ul>
+  {% else %}<p class="muted">Ball tracking hasn't run for this {{ 'session' if m.kind == 'training' else 'match' }} yet.</p>{% endif %}
+  {% if vc.rallies_split %}<p class="notice small" id="rally-split">The ball tracking ran several points together
+    (probably balls from another table in view), so {{ 'that stretch was' if vc.rallies_split == 1 else 'those stretches were' }}
+    split into rallies from your strokes instead. Those rallies get no suggested result and no serve.</p>{% endif %}
+  {% if vc.reclassified %}<p class="notice small">Stroke types were sorted again using the racket path and contact height.
+    Press <b>Re-analyse</b> on the report if you want the AI check to use them.</p>{% endif %}
+  <div class="vrow">
+    <form method="post" action="/matches/{{ m.id }}/ball" class="inline">
+      <label for="ballc">Ball colour</label>
+      <select id="ballc" name="ball">{% for c in BALL_COLOURS %}<option value="{{ c }}"{% if c == vc.colour %} selected{% endif %}>{{ {'auto': 'Find out (auto)', 'orange': 'Orange', 'white': 'White'}[c] }}</option>{% endfor %}</select>
+      <button>Save colour</button>
+    </form>
+    {% if vc.can_run %}<form method="post" action="/matches/{{ m.id }}/vision/rerun" class="inline">
+      <button class="primary">{{ 'Run ball tracking again' if vc.ran else 'Run ball tracking' }}</button></form>
+    {% elif vc.busy %}<span class="muted small">Steps in progress: ball tracking can be run again when they are done.</span>{% endif %}
+  </div>
+  <p class="muted small">The colour is remembered for {{ pl.name }}'s next upload. Run ball tracking again after changing it.</p>
+  {% set sr = vc.serves %}
+  {% if sr and m.kind != 'training' %}
+  <h3>Serve and receive</h3>
+  {% if sr.serves %}
+  <p>{{ sr.serves|length }} serve{{ 's' if sr.serves|length != 1 }} detected: {{ sr.n_you }} by {{ pl.who or 'you' }}, {{ sr.n_opp }} by the opponent{% if sr.tosses %}; toss height measured on {{ sr.tosses }}{% endif %}.
+    {% if sr.why %}<span class="muted">{{ sr.why|capitalize }}.</span>{% endif %}
+    {% if m.status == 'reported' %}<a href="/matches/{{ m.id }}/report#serves">Details in the report</a>{% endif %}</p>
+  {% else %}<p class="muted">No serves detected: {{ sr.why }}.</p>{% endif %}
+  {% endif %}
+</section>
+{% if m.kind != 'training' and vc.gallery and m.status in ('measured', 'analysed', 'reported') %}
+{% set op = vc.opp %}
+<section class="card" id="opponent">
+  <h2>Opponent</h2>
+  {% if op.marked %}
+  <p>{% if op.ran and op.n %}{{ op.n }} stroke{{ 's' if op.n != 1 }} of the opponent measured{% if op.fh_share is not none %} ({{ op.fh_share }}% forehand){% endif %}.
+     {% if m.status == 'reported' %}<a href="/matches/{{ m.id }}/report#opponent">Opponent section of the report</a>{% endif %}
+     {% else %}<span class="muted">{{ op.why|capitalize }}.</span>{% endif %}</p>
+  {% else %}<p class="muted">Mark the opponent's pictures to get their stroke counts, forehand/backhand share and typical serve
+    (counts and patterns only: the opponent's technique is never judged and nothing about them goes to the AI except counts).</p>{% endif %}
+  <details{% if not op.marked %} open{% endif %}><summary>{{ 'Change' if op.marked else 'Mark' }} the opponent</summary>
+    <form method="post" action="/matches/{{ m.id }}/opponent">
+      {% set others = vc.gallery|rejectattr('tid', 'in', vc.mine)|list %}
+      {% if not others %}<p class="muted">Nobody else was found in this video: only the people marked as you were tracked.
+        If the opponent was in frame but too far away or partly hidden, a closer or wider camera angle helps next time.</p>
+      {% else %}
+      <img class="gallery" src="/matches/{{ m.id }}/file/gallery.jpg" alt="Numbered pictures of the people in the video">
+      <table class="pick">
+        <tr><th>#</th><th>Opponent</th><th class="muted">seen</th></tr>
+        {% for g in vc.gallery if g.tid not in vc.mine %}
+        <tr><td>#{{ g.n }}</td>
+          <td><input type="checkbox" name="opp" value="{{ g.tid }}" aria-label="#{{ g.n }} is the opponent"{% if g.tid in op.tracks %} checked{% endif %}></td>
+          <td class="muted">{{ '%d:%02d'|format(g.first // 60, g.first % 60) }}–{{ '%d:%02d'|format(g.last // 60, g.last % 60) }}</td></tr>
+        {% endfor %}
+      </table>
+      <button class="primary">Save and measure the opponent</button>
+      <span class="muted small">Untick all to remove the opponent.</span>
+      {% endif %}
+    </form>
+  </details>
+</section>
+{% endif %}
+{% endif %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Compare strokes · Match Analyzer{% endblock %}
+{% macro ts(t) %}{{ '%d:%05.2f'|format(t // 60, t % 60) }}{% endmacro %}
+{% macro pane(X, key) %}
+<div class="cs-pane" id="pane-{{ key }}">
+  <div class="cs-head">
+    <p class="eyebrow">{{ 'Left' if key == 'a' else 'Right' }}</p>
+    <h2>{{ X.label }} <span class="muted small">at {{ ts(X.k) }}</span></h2>
+    <p class="muted small">{{ X.m.title }} · {{ X.date }}{% if any_player %} · {{ X.player }}{% endif %}{% if X.training %} · <span class="tag train">Training</span>{% endif %}</p>
+  </div>
+  <div class="cs-stage"><video id="cs-{{ key }}" class="cs-video" src="/matches/{{ X.m.id }}/clip?t={{ X.k }}" playsinline muted preload="auto"
+    aria-label="{{ X.label }} at {{ ts(X.k) }}, {{ X.m.title }}"></video>
+    <p class="cs-msg hidden" role="status">Loading the clip…</p></div>
+  <p class="cs-ai small">{% if X.ai %}{% if X.ai.faults %}<span class="warn">AI: {{ X.ai.faults|join('; ') }}</span>{% else %}<span class="okc">AI: no faults</span>{% endif %}
+    {% if X.ai.good %}<span class="muted"> · good: {{ X.ai.good|join('; ') }}</span>{% endif %}{% else %}<span class="muted">Not judged by the AI.</span>{% endif %}</p>
+  <p class="small"><a href="/matches/{{ X.m.id }}/view?t={{ X.k }}">Open in viewer</a></p>
+</div>
+{% endmacro %}
+{% block body %}
+{% include "_compare_back.html" %}
+{% if empty %}
+<section class="card empty"><p>No strokes to compare yet. Once a match has been measured, its strokes can be compared here.</p></section>
+{% else %}
+<section class="card">
+  <h1>Compare strokes</h1>
+  <p class="muted">Two of {{ 'your players’' if any_player else (pl.name ~ '’s' if not pl.is_self else 'your') }} strokes side by side. The buttons below play, pause, step and slow
+    down both clips together; both are lined up at the moment of contact (1.2 s in).</p>
+  {% if why %}<p class="notice">{{ why }}</p>{% endif %}
+  {% if note %}<p class="warn" role="alert">{{ note }}</p>{% endif %}
+</section>
+
+<section class="card cs" aria-label="Both strokes">
+  <div class="cs-grid">{{ pane(A, 'a') }}{{ pane(B, 'b') }}</div>
+  <div class="cs-controls" role="group" aria-label="Controls for both clips">
+    <button type="button" class="primary cs-play" id="cs-play" aria-label="Play both">▶ Play</button>
+    <button type="button" id="cs-back" aria-label="One frame back (both)">◀ Frame</button>
+    <button type="button" id="cs-fwd" aria-label="One frame forward (both)">Frame ▶</button>
+    <button type="button" id="cs-contact" aria-label="Jump both to the moment of contact">Contact</button>
+    <button type="button" id="cs-restart" aria-label="Back to the start (both)">⟲ Start</button>
+    <label class="muted cs-rate">Speed <select id="cs-rate"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option></select></label>
+  </div>
+  <div class="cs-time"><input type="range" id="cs-scrub" min="0" max="2" step="0.01" value="0" aria-label="Position in both clips">
+    <span class="cs-clock" id="cs-clock">0.00 s</span></div>
+  <p class="muted small" id="cs-status" role="status">Space: play / pause · ← → one frame · both clips stay in step.</p>
+</section>
+
+<section class="card noprint" id="pick">
+  <h2>Pick the strokes</h2>
+  <form method="get" action="/compare/strokes" class="cs-pick" id="cs-form">
+    {% for X, key in ((A, 'a'), (B, 'b')) %}
+    <fieldset><legend>{{ 'Left' if key == 'a' else 'Right' }}</legend>
+      <label>Match <select name="{{ key }}" data-clears="t{{ key }}">{% for c in choices %}<option value="{{ c.id }}"{% if c.id == X.m.id %} selected{% endif %}>{{ c.date }} · {{ c.title }}{{ ' · ' ~ c.player_name if any_player }}{{ ' (training)' if c.kind == 'training' }}</option>{% endfor %}</select></label>
+      <label>Stroke <select name="t{{ key }}" id="t{{ key }}">{% for i in X.strokes %}<option value="{{ i.k }}"{% if i.k == X.k %} selected{% endif %}>{{ i.label }}</option>{% endfor %}</select></label>
+    </fieldset>
+    {% endfor %}
+    <label class="check"><input type="checkbox" name="all" value="1"{% if any_player %} checked{% endif %}> Any of my players</label>
+    <button class="primary">Show these strokes</button>
+  </form>
+  <p class="muted small">Changing a match picks a stroke for you (on the right: the best example of the same stroke type); then choose any stroke.
+    <a href="/compare/strokes?a={{ A.m.id }}&amp;ta={{ A.k }}{{ '&amp;all=1' if any_player }}">Suggest the best example again</a></p>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}{% if not empty %}<script src="{{ asset('compare.js') }}"></script>{% endif %}{% endblock %}

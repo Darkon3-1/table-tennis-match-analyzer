@@ -1,0 +1,25 @@
+{
+ "13": {
+  "yolo": {
+   "edge_share": 0.0047,
+   "confident_per_frame": 14.95,
+   "wrist_jitter": 0.0094,
+   "candidates": 342,
+   "in_windows": 31,
+   "real": 21,
+   "found": 17,
+   "recall": 0.81
+  },
+  "rtmpose": {
+   "edge_share": 0.0103,
+   "confident_per_frame": 16.57,
+   "wrist_jitter": 0.0104,
+   "candidates": 314,
+   "in_windows": 33,
+   "real": 21,
+   "found": 16,
+   "recall": 0.762
+  },
+  "ms_per_frame": 21
+ }
+}

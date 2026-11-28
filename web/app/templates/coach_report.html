@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Coach review · {{ m.title }} · Match Analyzer{% endblock %}
+{% macro ts(t) %}{{ '%d:%05.2f'|format(t // 60, t % 60) }}{% endmacro %}
+{% macro verdict_form(rule, title='') %}
+{% set f = mine.get(rule) %}{% set what = title or rule %}
+<form method="post" action="/coach/matches/{{ m.id }}/feedback" class="verdict">
+  <input type="hidden" name="rule" value="{{ rule }}">
+  {% if rule != '_overall' %}<fieldset class="seg"><legend class="sr-only">Your verdict on {{ what }}</legend>
+    {% for v, label in [('confirm', 'Confirm'), ('reject', 'Reject'), ('unsure', 'Unsure')] %}
+    <label><input type="radio" name="verdict" value="{{ v }}"{% if f and f.verdict == v %} checked{% endif %}> {{ label }}</label>
+    {% endfor %}
+  </fieldset>{% endif %}
+  <textarea name="comment" rows="2" maxlength="2000" placeholder="Comment for the player (optional)" aria-label="{{ 'Overall note to the player (optional)' if rule == '_overall' else 'Comment for the player on ' ~ what ~ ' (optional)' }}">{{ f.comment if f and f.comment else '' }}</textarea>
+  <div class="vsave"><button aria-label="{{ 'Save overall note' if rule == '_overall' else 'Save verdict on ' ~ what }}">Save</button>{% if f %} <span class="muted small">saved</span>{% endif %}</div>
+</form>
+{% endmacro %}
+{% macro drill_box(rule, cd, hint='') %}
+{# drills this coach assigned for one finding (or overall), with what the player did; the form to assign another #}
+<div class="cdrills">
+  {% for a in cd.get(rule, []) %}
+  <div class="cdrill">
+    <p><b>Drill assigned:</b> {{ a.drill }}<br><span class="muted small">{{ a.how_often }}{% if a.sessions|length > 1 %} for {{ a.weeks }} week{{ 's' if a.weeks != 1 }}{% endif %}{% if a.target %} · target: {{ a.target }}{% endif %}</span></p>
+    <p class="small"><b class="okc">{{ a.n_done }} of {{ a.sessions|length }} session{{ 's' if a.sessions|length != 1 }} done</b>{% if a.n_skipped %} · <span class="warn">{{ a.n_skipped }} skipped</span>{% endif %}</p>
+    <ul class="sessl">{% for s in a.sessions %}<li class="st-{{ s.state|replace(' ', '-') }}"><span>{{ s.label }}</span> {{ s.state }}{% if s.note %} <span class="muted">— “{{ s.note }}”</span>{% endif %}</li>{% endfor %}</ul>
+    <form method="post" action="/coach/matches/{{ m.id }}/drills/{{ a.id }}/withdraw" class="inline-small" onsubmit="return confirm('Withdraw this drill? Sessions not done yet leave the plan.')"><button class="link">Withdraw this drill</button></form>
+  </div>
+  {% endfor %}
+  {% if role == 'coach' %}
+  <details class="assign"><summary>Assign a drill{{ ' for this' if rule != '_overall' }}</summary>
+    <form method="post" action="/coach/matches/{{ m.id }}/drills" class="assignform">
+      <input type="hidden" name="rule" value="{{ rule }}">
+      <label class="wide">Drill <textarea name="drill" rows="2" maxlength="300" required placeholder="{{ hint|truncate(150) if hint else 'e.g. 10 minutes of forehand topspin against backspin, knees bent' }}"></textarea></label>
+      <label>How often <input type="text" name="how_often" maxlength="60" list="often" value="Mon, Thu"></label>
+      <label>For <select name="weeks">{% for w in range(1, 5) %}<option value="{{ w }}"{% if w == 2 %} selected{% endif %}>{{ w }} week{{ 's' if w != 1 }}</option>{% endfor %}</select></label>
+      <label class="wide"><span>Target <span class="muted small">(optional)</span></span> <input type="text" name="target" maxlength="120" placeholder="e.g. 10 good reps in a row"></label>
+      <button class="primary">Assign to {{ player.name }}</button>
+    </form>
+    <p class="muted small">It goes on {{ player.name }}'s practice plan as dated sessions, marked “from {{ u.name or 'you' }}”. You'll see here which were done or skipped.</p></details>
+  {% endif %}
+</div>
+{% endmacro %}
+{% block body %}
+{% from "_viewer_notes.html" import notes_box %}{% set vn = viewer_notes(m, u) %}
+{% set cd = coach_drills(m, u) %}<datalist id="often">{% for o in DRILL_OFTEN %}<option value="{{ o }}">{% endfor %}</datalist>
+<section class="card">
+  <h1>{{ m.title }}</h1>
+  {% if m.kind == 'training' %}<p><span class="tag train">Training session · {{ drill_label(m.drill) }}</span></p>{% endif %}
+  <p class="muted">Player: {{ player.name or player.email }} · camera {{ {'S': 'side-on', 'D': 'diagonal', 'F': 'facing', 'B': 'from behind'}.get(r.meta.view, r.meta.view) }}
+    · strokes judged {{ r.meta.judged.values()|sum }}{% if blur %} · other people in clips are blurred{% endif %}</p>
+  <p>{{ r.summary }}</p>
+  <p class="noprint"><a class="button" href="/matches/{{ m.id }}/print">Save as PDF</a></p>
+</section>
+
+<section class="card">
+  <h2>Problem areas</h2>
+  <table class="strokes stack">
+    <tr><th>#</th><th>Finding</th><th>How often</th><th>Status</th><th>Your verdict</th></tr>
+    {% for i in r.top_issues + r.other_findings %}
+    <tr><td data-label="#">{{ loop.index }}</td><td data-label="Finding"><a href="#{{ i.rule }}">{{ i.title }}</a> <span class="muted">{{ i.rule }}</span></td>
+      <td data-label="How often">{{ i.frequency }}</td><td data-label="Status">{{ i.status }} · {{ i.confidence }}</td>
+      <td data-label="Your verdict">{{ (mine.get(i.rule) or {}).get('verdict') or '–' }}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+
+<h2 class="section">Findings</h2>
+{% for i in r.top_issues + r.other_findings %}
+{% set rf = rules.get(i.rule, {}) %}
+<article class="card issue" id="{{ i.rule }}">
+  <div class="issue-head"><h3>{{ i.title }}</h3><span class="tag {{ 'possible' if i.status == 'possible issue' }}">{{ i.status }} · {{ i.confidence }}</span></div>
+  <p class="muted">{{ i.stroke or '' }} · {{ i.frequency }} · rule {{ i.rule }}</p>
+  {% if i.times %}
+  <div class="stills">
+    {% for t in i.times[:3] %}<div class="stillwrap"><button class="still" data-t="{{ t }}" data-v="v-{{ i.rule }}" aria-label="Play clip at {{ ts(t) }}">
+      <img loading="lazy" src="/matches/{{ m.id }}/still?t={{ t }}" alt=""><span aria-hidden="true">{{ ts(t) }} ▶</span></button><a class="viewlink" href="/matches/{{ m.id }}/view?t={{ t }}" aria-label="Open the stroke at {{ ts(t) }} in the viewer">Open in viewer</a></div>{% endfor %}
+  </div>
+  <video id="v-{{ i.rule }}" aria-label="Clip player" class="clip hidden" controls playsinline muted preload="none"></video>
+  {{ notes_box(m, vn.at(i.times)) }}
+  {% endif %}
+  <dl>
+    {% if i.evidence %}<dt>Evidence</dt><dd>{{ i.evidence }}</dd>{% endif %}
+    {% if i.why %}<dt>Likely cause</dt><dd>{{ i.why }}</dd>{% endif %}
+    {% if i.fix %}<dt>Suggested fix</dt><dd>{{ i.fix }}</dd>{% endif %}
+    {% if rf.get('Not a fault when') %}<dt>Not a fault when</dt><dd class="muted">{{ rf['Not a fault when'] }}</dd>{% endif %}
+  </dl>
+  {{ verdict_form(i.rule, i.title) }}
+  {{ drill_box(i.rule, cd, rf.get('Drills', '')) }}
+</article>
+{% endfor %}
+
+{% if r.strengths %}
+<section class="card"><h2>Strengths</h2>
+  <ul>{% for s in r.strengths %}<li><b>{{ s.title }}</b>: {{ s.evidence }}</li>{% endfor %}</ul></section>
+{% endif %}
+
+<section class="card" id="_overall"><h2>Overall note to the player</h2>
+  {{ verdict_form('_overall') }}
+  {{ drill_box('_overall', cd) }}
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.querySelectorAll('.still').forEach(b=>b.onclick=()=>{
+  const v=document.getElementById(b.dataset.v); v.classList.remove('hidden');
+  v.src='/matches/{{ m.id }}/clip?t='+b.dataset.t; v.defaultPlaybackRate=0.5; v.playbackRate=0.5; v.play().catch(()=>{});   /* play() loads the clip (preload is 'none') */
+});
+</script>
+{% endblock %}

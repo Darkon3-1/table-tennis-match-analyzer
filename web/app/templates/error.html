@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · Match Analyzer{% endblock %}
+{% block body %}
+<section class="card narrow login-hero">
+  <p class="eyebrow">Error {{ code }}</p>
+  <h1>{{ text }}</h1>
+  {% if detail %}<p class="muted">{{ detail }}</p>{% endif %}
+  <p><a class="button primary" href="/">Back to your matches</a></p>
+</section>
+{% endblock %}

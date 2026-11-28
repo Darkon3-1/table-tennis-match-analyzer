@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Who are the players? · Review · Match Analyzer{% endblock %}
+{% block body %}
+<section class="card">
+  <p class="small"><a href="/admin/review">&larr; Review overview</a></p>
+  <p class="eyebrow">Training video</p>
+  <h1>Who are the two players?</h1>
+  <p class="muted">Training video #{{ i.n }}</p>
+  <p>Each person found in the video has three pictures: from the first, middle and last third of their time on camera.
+    Mark each picture <b>A</b> (one player), <b>B</b> (the other player) or <b>Neither</b>. When all three show the same
+    person, use <b>All three</b> underneath. The same player can appear as several people here (front and back, either
+    end of the table): mark them all. The analysis guessed the ones already marked.</p>
+  <p class="small muted">Pictures of one person that show different people mean the tracking jumped between them: mark each
+    picture as what it shows. Track pieces that end up with different answers are then neither used to find a player
+    nor avoided.</p>
+  {% if error %}<p class="warn" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="/admin/review/pick/{{ i.cid }}" id="pk-form">
+    <div class="pk-grid">
+      {% for p in people %}
+      <fieldset class="pk-card" data-n="{{ p.n }}">
+        <legend>#{{ p.n }}{% if p.mixed %} <span class="warn small">may be 2 people</span>{% endif %}
+          <span class="muted small">{{ p.frames }} sightings · {{ '%d:%02d'|format(p.first // 60, p.first % 60) }}–{{ '%d:%02d'|format(p.last // 60, p.last % 60) }}</span></legend>
+        <div class="pk-three">
+          {% for th in p.thirds %}
+          <div class="pk-third">
+            <img src="/admin/review/person/{{ i.cid }}/{{ p.n }}/{{ th.k }}.jpg" alt="Person {{ p.n }}, picture {{ th.k + 1 }} of 3 ({{ '%d:%02d'|format(th.t // 60, th.t % 60) }})" loading="lazy">
+            <span class="muted small pk-t">{{ '%d:%02d'|format(th.t // 60, th.t % 60) }}</span>
+            <div class="pk-choice" role="radiogroup" aria-label="Person {{ p.n }}, picture {{ th.k + 1 }}">
+              {% for v, t in (('A', 'A'), ('B', 'B'), ('', 'Neither')) %}
+              <label><input type="radio" name="p{{ p.n }}_{{ th.k }}" value="{{ v }}"{% if th.choice == v %} checked{% endif %}> {{ t }}</label>
+              {% endfor %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="pk-all" role="group" aria-label="All three pictures of person {{ p.n }}">
+          <span class="small">All three:</span>
+          {% for v, t in (('A', 'A'), ('B', 'B'), ('', 'Neither')) %}<button type="button" data-v="{{ v }}" aria-pressed="false">{{ t }}</button>{% endfor %}
+        </div>
+      </fieldset>
+      {% endfor %}
+    </div>
+    <div class="pk-hands">
+      <label>Player A plays <select name="hand_a"><option value="right">right-handed</option><option value="left"{% if picks.me_hand == 'left' %} selected{% endif %}>left-handed</option></select></label>
+      <label>Player B plays <select name="hand_b"><option value="right">right-handed</option><option value="left"{% if picks.opp_hand == 'left' %} selected{% endif %}>left-handed</option></select></label>
+    </div>
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <div class="actions">
+      <button class="primary">Save{% if next %} and go to the next video{% endif %}</button>
+      <button name="skip" value="1" class="danger-btn" formnovalidate>Leave this video out (not a usable match)</button>
+    </div>
+  </form>
+</section>
+<style>
+  .pk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; margin: 12px 0; }
+  .pk-card { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px 10px; margin: 0; background: var(--raise); }
+  .pk-card legend { font-weight: 800; padding: 0 4px; }
+  .pk-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .pk-third { display: flex; flex-direction: column; gap: 4px; }
+  .pk-third img { width: 100%; height: 170px; object-fit: contain; background: #000; border-radius: 8px; display: block; }
+  .pk-t { text-align: center; }
+  .pk-choice { display: flex; flex-direction: column; gap: 4px; }
+  .pk-choice label { display: flex; gap: 6px; align-items: center; justify-content: center; min-height: 34px; font-size: 14px;
+                     border: 1px solid var(--line-strong); border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .pk-choice label:has(input:checked) { background: var(--ball); color: var(--on-ball); border-color: var(--ball); }
+  .pk-choice input { position: absolute; opacity: 0; pointer-events: none; }
+  .pk-choice label:has(input:focus-visible) { outline: 2px solid var(--ball); outline-offset: 2px; }
+  .pk-all { display: flex; gap: 6px; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .pk-all button { flex: 1 1 0; min-height: 40px; }
+  .pk-all button[aria-pressed="true"] { background: var(--ball); color: var(--on-ball); border-color: var(--ball); }
+  .pk-hands { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 8px 0 14px; }
+</style>
+{% endblock %}
+{% block scripts %}<script>
+// "All three" sets the three pictures of a person at once, and shows which answer they share
+document.querySelectorAll('.pk-card').forEach(card => {
+  const radios = k => [...card.querySelectorAll('.pk-third')].map(t => t.querySelectorAll('input[type=radio]'));
+  const btns = card.querySelectorAll('.pk-all button');
+  const sync = () => {
+    const vals = radios().map(rs => ([...rs].find(r => r.checked) || {}).value);
+    const same = vals.length && vals.every(v => v === vals[0]) ? vals[0] : null;
+    btns.forEach(b => b.setAttribute('aria-pressed', String(same !== null && b.dataset.v === same)));
+  };
+  btns.forEach(b => b.onclick = () => { radios().forEach(rs => rs.forEach(r => r.checked = r.value === b.dataset.v)); sync(); });
+  card.addEventListener('change', sync);
+  sync();
+});
+</script>{% endblock %}

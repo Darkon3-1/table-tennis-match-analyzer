@@ -1,0 +1,52 @@
+{
+ "blurball@512x288": {
+  "recall": 0.752,
+  "precision": 0.752,
+  "f1": 0.752,
+  "recall_in_play": 0.816,
+  "recall_top3": 0.81,
+  "frames": 156,
+  "with_ball": 137,
+  "ms_per_frame": 198.8
+ },
+ "blurball@768x432": {
+  "recall": 0.562,
+  "precision": 0.531,
+  "f1": 0.546,
+  "recall_in_play": 0.57,
+  "recall_top3": 0.723,
+  "frames": 156,
+  "with_ball": 137,
+  "ms_per_frame": 407.7
+ },
+ "wasb@512x288": {
+  "recall": 0.745,
+  "precision": 0.767,
+  "f1": 0.756,
+  "recall_in_play": 0.798,
+  "recall_top3": 0.832,
+  "frames": 156,
+  "with_ball": 137,
+  "ms_per_frame": 157.5
+ },
+ "wasb@768x432": {
+  "recall": 0.474,
+  "precision": 0.516,
+  "f1": 0.494,
+  "recall_in_play": 0.474,
+  "recall_top3": 0.745,
+  "frames": 156,
+  "with_ball": 137,
+  "ms_per_frame": 307.3
+ },
+ "current": {
+  "recall": 0.27,
+  "precision": 0.266,
+  "f1": 0.268,
+  "recall_in_play": 0.237,
+  "recall_top3": 0.387,
+  "frames": 156,
+  "with_ball": 137,
+  "ms_per_frame": 321.5
+ }
+}

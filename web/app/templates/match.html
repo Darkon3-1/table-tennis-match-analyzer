@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+{% block title %}{{ m.title }} · Match Analyzer{% endblock %}
+{% block body %}
+{# "e" carries both the games-format error and the delete errors; show each next to its own form #}
+{% set games_error = error if error and error.startswith('games') else none %}
+{% set vis_msg = error if error and (error.startswith('Ball tracking') or error.startswith('Opponent')) else none %}
+{% set del_msg = error if error and not games_error and not vis_msg else none %}
+<section class="card">
+  <h1>{{ m.title }}</h1>
+  <details class="rename noprint"><summary>Rename</summary>
+    <form method="post" action="/matches/{{ m.id }}/title" class="inline"><label for="mt" class="sr-only">Match title</label>
+      <input id="mt" type="text" name="title" maxlength="120" value="{{ m.title }}" required><button>Save title</button></form></details>
+  {% set pl = player_of(m) %}{% set pls = players_of(m.user_id) %}
+  <p>Status: <span class="tag s-{{ m.status if not m.status.startswith('failed') else 'failed' }}" id="status">{{ m.status|replace('_', ' ') }}</span>{% if m.dry_run %} <span class="tag">dry run</span>{% endif %}
+    <span class="tag who" id="who">Player: {{ pl.name }}</span></p>
+  {% if pls|length > 1 %}<details class="rename noprint"><summary>Change player</summary>
+    <form method="post" action="/matches/{{ m.id }}/player" class="inline"><label for="mpl" class="sr-only">Who is playing</label>
+      <select id="mpl" name="player_id">{% for p in pls %}<option value="{{ p.id }}"{% if p.id == pl.id %} selected{% endif %}>{{ p.name }}</option>{% endfor %}</select><button>Save player</button></form>
+    {% if m.status in ('analysed', 'reported') %}<p class="muted small">The report was written for {{ pl.name }}'s profile: press Re-analyse on the report after changing the player.</p>{% endif %}</details>{% endif %}
+  <details class="rename noprint" id="kind"><summary>{% if m.kind == 'training' %}Training session · {{ drill_label(m.drill) }}{% else %}Match or training session?{% endif %}</summary>
+    <form method="post" action="/matches/{{ m.id }}/kind" class="inline"><label for="mkind" class="sr-only">This is a</label>
+      <select id="mkind" name="kind"><option value="match"{% if m.kind != 'training' %} selected{% endif %}>Match</option><option value="training"{% if m.kind == 'training' %} selected{% endif %}>Training session</option></select>
+      <label for="mdrill" class="sr-only">Drill focus (training sessions)</label>
+      <select id="mdrill" name="drill">{% for k, v in DRILLS %}<option value="{{ k }}"{% if k == m.drill %} selected{% endif %}>{{ v }}</option>{% endfor %}</select><button>Save</button></form>
+    <p class="muted small">A training session gets its own report: reps, consistency and improvement over the session, no score. The drill focus only matters for training sessions.</p></details>
+  {% if m.kind == 'training' and m.status in ('measured', 'analysed', 'reported') %}<p><a class="button primary" href="/matches/{{ m.id }}/training">Open the session report</a></p>
+  {% elif m.status == 'reported' %}<p><a class="button primary" href="/matches/{{ m.id }}/report">Open the report</a></p>{% endif %}
+  {% if m.status in ('measured', 'analysed', 'reported') %}<p><a class="button" href="/matches/{{ m.id }}/strokes">Measurements and clips</a></p>{% endif %}
+  {% set finished = m.status in ('measured', 'analysed', 'reported') and not (jobv|selectattr('status', 'in', ['queued', 'running', 'failed'])|list) %}
+  {% if finished and jobv %}<details class="stepsbox"><summary>All {{ jobv|length }} processing steps done</summary>{% endif %}
+  {% if jobv or not finished %}<ol class="steps" id="steps">
+    {% for j in jobv %}<li data-status="{{ j.status }}"><b>{{ j.label }}</b> <span class="muted">{{ j.state }}{% if j.detail %} · {{ j.detail }}{% endif %}</span></li>{% endfor %}
+  </ol>{% endif %}
+  {% if finished and jobv %}</details>{% endif %}
+  {% set failed_job = (jobs|selectattr('status', 'equalto', 'failed')|list or [none])[0] %}
+  {% if m.status.startswith('failed') and failed_job %}
+  <div class="warn" role="alert">
+    <p>The step <b>{{ (jobv|selectattr('step', 'equalto', failed_job.step)|first).label }}</b> failed. Retry carries on from that step{% if failed_job.step in ('ai', 'report') %} (check your <a href="/settings/ai">AI settings</a> first if the message below is about the AI){% endif %}.</p>
+    <pre class="small" style="white-space:pre-wrap;max-height:16em;overflow:auto">{{ (failed_job.log or '(no output)').splitlines()[-20:]|join('\n') }}</pre>
+    <form method="post" action="/matches/{{ m.id }}/retry"><button class="primary">Retry</button></form>
+    {% if failed_job.step == 'ai' %}{% include "_budget.html" %}{% endif %}
+  </div>
+  {% elif m.status == 'measured' and not (jobs|selectattr('status', 'in', ['queued', 'running'])|list) %}
+  <form method="post" action="/matches/{{ m.id }}/rerun/analysis"><button>Analyse with AI</button>
+    <span class="muted small">needs an <a href="/settings/ai">AI connection</a> with a model chosen for each step</span>
+    {% include "_budget.html" %}</form>
+  {% elif m.status == ai_waiting %}{% include "_budget.html" %}
+  {% endif %}
+  <p id="live" class="sr-only" role="status"></p>
+  <p id="changed" class="hidden"><button type="button" onclick="location.reload()">Status changed: refresh the page</button></p>
+</section>
+
+{% if gaps %}
+<section class="card" id="lost">
+  <h2>Did we lose {{ pl.who or 'you' }}?</h2>
+  <p>The analysis didn't follow {{ pl.who or 'you' }} at
+  {% for g in gaps.gaps %}{{ '%d:%02d'|format(g.t0 // 60, g.t0 % 60) }}-{{ '%d:%02d'|format(g.t1 // 60, g.t1 % 60) }}{{ ', ' if not loop.last }}{% endfor %},
+  although someone was playing then (players often change ends). If any of these pictures
+  {{ 'is ' ~ pl.who if pl.who else 'are you' }}, mark them and those parts are measured too; the report is redone afterwards.</p>
+  <form method="post" action="/matches/{{ m.id }}/add-pictures">
+    {% from "_pick.html" import pickcards %}{{ pickcards(m, gaps.cards, 'gallery') }}
+    <button class="primary">Measure again with these</button>
+  </form>
+</section>
+{% endif %}
+{% if quality and quality.ok %}
+<section class="card" id="quality">
+  <h2>Footage check</h2>
+  <p>{{ personalise(quality.summary, pl) }}</p>
+  <table class="strokes">
+    {% for k, v in quality.categories.items() %}<tr><td>{{ k }}</td><td><span class="verdict-tag {{ 'improved' if v == 'good' else 'worse' if v == 'not judgeable' else '' }}">{{ v }}</span></td></tr>{% endfor %}
+  </table>
+  {% if quality.tips %}<h3>Next time</h3><ul>{% for t in quality.tips %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+  <p class="muted small">Measured from the video, no AI used. <a href="/camera">Camera set-up guide</a></p>
+</section>
+{% endif %}
+{% if m.status in ('measured', 'analysed', 'reported') and m.kind != 'training' %}
+<section class="card" id="score">
+  <h2>Score and opponent</h2>
+  {% if games_error %}<p class="warn" id="games-err" role="alert">{{ games_error }}</p>{% endif %}
+  <form method="post" action="/matches/{{ m.id }}/info" class="scoreform">
+    <label>Games (your score first) <input type="text" name="games" placeholder="11-8, 9-11, 11-6"
+      value="{{ info.games|map('join', '-')|join(', ') }}"{% if games_error %} aria-invalid="true" aria-describedby="games-err"{% endif %}></label>
+    <label>Opponent <input type="text" name="opponent" maxlength="80" value="{{ info.opponent }}"></label>
+    <fieldset><legend class="muted">Opponent style</legend>
+      {% for t in opp_tags %}<label class="check"><input type="checkbox" name="tags" value="{{ t }}"{% if t in info.tags %} checked{% endif %}> {{ t }}</label>{% endfor %}
+    </fieldset>
+    <label>Notes <span class="muted small">(sent to your AI with the report; the opponent's name is not)</span> <textarea name="notes" rows="2" maxlength="1000">{{ info.notes }}</textarea></label>
+    <button>Save</button>
+  </form>
+  <p><a href="/matches/{{ m.id }}/rallies">Mark rallies won / lost</a> <span class="muted small">(gives points won and lost and how rallies ended)</span></p>
+</section>
+{% endif %}
+{% set vc = vision_card(m) %}{% include "_vision_match.html" %}
+{% if m.status == 'awaiting_selection' and not gallery %}
+<section class="card">
+  <h2>No players found</h2>
+  <p class="muted">Nobody was detected in this video. Check that players are in frame and not too small (whole body at least ~1/8 of the picture height).</p>
+</section>
+{% endif %}
+{% if m.status == 'awaiting_selection' and gallery %}
+<section class="card">
+  <h2>Which one is {{ pl.who or 'you' }}?</h2>
+  <p class="muted">The tracker may split you into several pictures. Choose <b>Me</b> on every picture of you and <b>Not me</b> on other people so they are never mixed up with you.
+    <b>Opponent</b> (optional) also gets you their stroke counts and typical serve (counts only, never a verdict on their technique).
+    Leave <b>Not sure</b> where you can't tell.</p>
+  <form method="post" action="/matches/{{ m.id }}/select">
+    {% from "_pick.html" import pickcards %}{{ pickcards(m, gallery, 'gallery', true) }}
+    <button class="primary">Continue</button>
+  </form>
+</section>
+{% endif %}
+{% if m.status == 'awaiting_confirm' and similar is not none %}
+<section class="card">
+  <h2>Are these also {{ pl.who or 'you' }}?</h2>
+  <form method="post" action="/matches/{{ m.id }}/confirm">
+  {% if tables %}
+  <details class="tables" open>
+    <summary>Is this the table you play at?</summary>
+    <p class="muted small">The yellow outline is where we think your table is{{ ' in each camera position' if tables|length > 1 }}.
+    Serves, bounces and following you at both ends rely on it. If it's wrong, choose <b>Fix it</b> and drag the
+    four yellow corners onto the corners of your table's playing surface.</p>
+    {% for s in tables %}
+    <fieldset class="tablebox" data-w="{{ s.W }}" data-h="{{ s.H }}" data-k="{{ s.k }}">
+      <legend>Camera position {{ loop.index }} <span class="muted small">around {{ '%d:%02d'|format(s.t // 60, s.t % 60) }}</span></legend>
+      <div class="tablepic">
+        <img src="/matches/{{ m.id }}/table-still/{{ s.k }}.jpg" alt="The video at {{ '%d:%02d'|format(s.t // 60, s.t % 60) }} with the table outline" loading="lazy">
+        <svg viewBox="0 0 {{ s.W }} {{ s.H }}" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="{% for p in s.polygon %}{{ p[0] }},{{ p[1] }} {% endfor %}" data-corners="{% for p in s.corners %}{{ p[0] }},{{ p[1] }} {% endfor %}"></polygon>
+          {% for p in s.corners %}<circle class="corner" cx="{{ p[0] }}" cy="{{ p[1] }}" r="{{ (s.W / 45)|round }}"></circle>{% endfor %}
+        </svg>
+      </div>
+      <div class="seg">
+        <label><input type="radio" name="table_{{ s.k }}" value="ok"{% if s.answer != 'none' %} checked{% endif %}>Looks right</label>
+        <label><input type="radio" name="table_{{ s.k }}" value="edit">Fix it</label>
+        <label><input type="radio" name="table_{{ s.k }}" value="none"{% if s.answer == 'none' %} checked{% endif %}>No table in view</label>
+      </div>
+      <input type="hidden" name="corners_{{ s.k }}" value="{% for p in s.corners %}{{ p[0] }},{{ p[1] }} {% endfor %}">
+    </fieldset>
+    {% endfor %}
+  </details>
+  {% endif %}
+  {% if chosen %}
+  <details class="chosen"{% if chosen | selectattr('mixed') | list %} open{% endif %}>
+    <summary>Your choices so far ({{ chosen | length }}) - change any that are wrong</summary>
+    <p class="muted small">Each picture strip is one tracked person at the start, middle and end. If a strip shows someone
+    else in any picture, choose <b>Not sure</b> (or <b>Not me</b> if none of it is you).</p>
+    {% from "_pick.html" import pickcards %}{{ pickcards(m, chosen, 'gallery') }}
+  </details>
+  {% endif %}
+  {% if similar %}
+  <p class="muted">These pictures look similar to you. Each one shows the same tracked person at the start, middle and end of when they were seen. Choose <b>Me</b> only if all three are you and <b>Not me</b> for anyone else (they will never be mixed up with you).</p>
+    {% from "_pick.html" import pickcards %}{{ pickcards(m, similar, 'cand') }}
+  {% else %}
+  <p class="muted">Nobody else looks like you.</p>
+  {% endif %}
+    <button class="primary">Start the analysis</button>
+  </form>
+</section>
+{% endif %}
+{% include "_usage.html" %}
+
+<section class="card danger" id="delete">
+  <h2>Delete this match</h2>
+  <p class="muted small">Removes the uploaded video copy, all analysis, clips, the report, chats, corrections, coach shares and
+  feedback, and this match's progress entry. It cannot be undone. Your original file on this computer is not touched.</p>
+  {% if m.video_deleted %}<p class="muted small">The uploaded video was already deleted by your retention setting.</p>{% endif %}
+  <form method="post" action="/matches/{{ m.id }}/delete" class="inline">
+    <label for="del">Type <b>delete</b> to confirm</label>
+    <input id="del" type="text" name="confirm" autocomplete="off" autocapitalize="none" spellcheck="false"{% if del_msg %} aria-invalid="true" aria-describedby="del-err"{% endif %}>
+    <button class="danger-btn">Delete match</button>
+  </form>
+  {% if del_msg %}<p id="del-err" class="warn" role="alert">{{ del_msg }}</p>{% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  // table outline: drag the four corners (feature plan 3.3); moving one selects "Fix it"
+  document.querySelectorAll('.tablebox').forEach(box => {
+    const svg = box.querySelector('svg'), poly = svg.querySelector('polygon'), cs = [...svg.querySelectorAll('.corner')];
+    const out = box.querySelector('input[name^="corners_"]'), k = box.dataset.k;
+    if (cs.length !== 4) return;
+    box.classList.add('editable');
+    const sync = () => {
+      const pts = cs.map(c => c.getAttribute('cx') + ',' + c.getAttribute('cy'));
+      poly.setAttribute('points', pts.join(' ')); out.value = pts.join(' ');
+    };
+    let drag = null;
+    const at = e => {
+      const r = svg.getBoundingClientRect();
+      return [Math.max(0, Math.min(+box.dataset.w, (e.clientX - r.left) / r.width * box.dataset.w)),
+              Math.max(0, Math.min(+box.dataset.h, (e.clientY - r.top) / r.height * box.dataset.h))];
+    };
+    // corners stay thumb-sized (>= 36 px across on screen) however small the picture is shown
+    const size = () => { const w = svg.getBoundingClientRect().width || 1;
+      cs.forEach(c => c.setAttribute('r', Math.max(+box.dataset.w / 45, 18 * box.dataset.w / w).toFixed(1))); };
+    size(); window.addEventListener('resize', size); box.querySelector('img').addEventListener('load', size);
+    const fixing = () => box.classList.toggle('fixing', !!box.querySelector(`input[name="table_${k}"][value="edit"]:checked`));
+    box.querySelectorAll(`input[name="table_${k}"]`).forEach(r => r.addEventListener('change', () => { fixing(); if (box.classList.contains('fixing')) sync(); }));
+    fixing();
+    cs.forEach(c => c.addEventListener('pointerdown', e => {
+      const fix = box.querySelector(`input[name="table_${k}"][value="edit"]`); if (fix && !fix.checked) { fix.checked = true; fixing(); sync(); }
+      drag = c; c.setPointerCapture(e.pointerId); e.preventDefault(); }));
+    svg.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const [x, y] = at(e); drag.setAttribute('cx', x.toFixed(1)); drag.setAttribute('cy', y.toFixed(1)); sync();
+      const fix = box.querySelector(`input[name="table_${k}"][value="edit"]`); if (fix && !fix.checked) fix.checked = true;
+    });
+    const stop = () => { drag = null; };
+    svg.addEventListener('pointerup', stop); svg.addEventListener('pointercancel', stop);
+  });
+})();
+</script>
+<script>
+(function(){
+  // poll while any step is queued or running; reload when the match status changes,
+  // unless the user has started typing in a form (then offer a refresh button instead)
+  let last='{{ m.status }}', dirty=false;
+  const seen={};{% for j in jobs %}seen[{{ j.step|tojson }}]={{ j.status|tojson }};{% endfor %}
+  document.querySelectorAll('form').forEach(f=>f.addEventListener('input',()=>{dirty=true}));
+  const live=document.getElementById('live');
+  const busy=j=>j.status==='queued'||j.status==='running';
+  const timer=setInterval(async()=>{
+    try{const r=await fetch('/api/matches/{{ m.id }}/status');if(!r.ok)return;const s=await r.json();
+      if(s.status!==last){
+        if(dirty){document.getElementById('changed').classList.remove('hidden');
+          live.textContent='Status changed to '+s.status.replace(/_/g,' ')+'. Refresh when your changes are saved.';clearInterval(timer)}
+        else location.reload();
+        return}
+      const changed=s.jobs.filter(j=>seen[j.step]!==j.status);
+      s.jobs.forEach(j=>{seen[j.step]=j.status});
+      const esc=t=>String(t).replace(/[<>&"]/g,'');
+      if(changed.length)live.textContent=changed.map(j=>`${j.label}: ${j.state}`).join(', ');
+      document.getElementById('steps').innerHTML=s.jobs.map(j=>`<li data-status="${esc(j.status)}"><b>${esc(j.label)}</b> <span class="muted">${esc(j.state)}${j.detail?' · '+esc(j.detail):''}</span></li>`).join('');
+      if(!s.jobs.some(busy)){clearInterval(timer);
+        // extra steps (ball tracking, opponent) finish without changing the match status: show their results
+        if(changed.length&&!dirty)location.reload()}
+    }catch(e){}
+  },3000);
+})();
+</script>
+{% endblock %}

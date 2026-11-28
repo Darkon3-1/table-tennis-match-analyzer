@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Your matches · Match Analyzer{% endblock %}
+{% macro paddle() %}<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="currentColor" opacity=".55"/><rect x="29" y="29" width="7" height="16" rx="3" transform="rotate(-45 32.5 37)" fill="currentColor"/><circle cx="38" cy="10" r="6" fill="#ff7a1a"/></svg>{% endmacro %}
+{% block body %}
+<section class="card upload">
+  <div class="pitch">
+    <p class="eyebrow" id="up-eyebrow">New match</p>
+    <h1 id="up-h">Upload a match</h1>
+    <p class="muted">Film from your racket-arm side, level with your end of the table, whole body in frame, 60 fps if you can.
+      <span id="up-tr" class="hidden">For a training session, film one drill: the reps of that stroke are counted.</span></p>
+    <p><a href="/camera">Camera set-up guide →</a></p>
+  </div>
+  <div class="drop">
+    <form id="up">
+      <label for="file">Video</label>
+      <input type="file" id="file" accept="video/*" required>
+      <fieldset class="seg kindseg"><legend>This is a…</legend>
+        <label><input type="radio" name="kind" value="match" checked> Match</label>
+        <label><input type="radio" name="kind" value="training"> Training session</label></fieldset>
+      <div id="drillbox" class="drillbox hidden"><label for="drill">Drill focus</label>
+        <select id="drill">{% for k, v in DRILLS %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
+        <span class="muted small">Reps of this stroke are counted, and the report shows consistency and improvement over the session instead of a score.</span></div>
+      <label for="player">Who's playing</label>
+      <div class="pickrow"><select id="player" required>{% for p in players %}<option value="{{ p.id }}" data-ball="{{ player_ball(p) }}"{% if p.is_self %} selected{% endif %}>{{ p.name }}{{ ' (you)' if p.is_self }}</option>{% endfor %}</select>
+        <a class="small" href="/players#add">Add a player</a></div>
+      <label for="ball">Ball colour <span class="muted">(for ball tracking)</span></label>
+      <select id="ball">{% for c in BALL_COLOURS %}<option value="{{ c }}">{{ {'auto': 'Find out (auto)', 'orange': 'Orange', 'white': 'White'}[c] }}</option>{% endfor %}</select>
+      <label for="title">Title <span class="muted">(optional)</span></label>
+      <input type="text" id="title" maxlength="120" placeholder="e.g. League vs. Sam">
+      <label class="check"><input type="checkbox" id="dry"> Dry run (not counted in progress history)</label>
+      <button class="primary" id="go">Upload and analyse</button>
+    </form>
+    <div id="bar" class="bar hidden" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>
+    <p id="msg" class="muted small" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<h2 class="section" id="list">{{ pf.name ~ "'s matches" if pf and not pf.is_self else 'Your matches' }}</h2>
+{% if players|length > 1 %}<nav class="pswitch" aria-label="Show the matches of">
+  <a href="/#list"{% if not pf %} aria-current="page"{% endif %}>All</a>
+  {% for p in players %}<a href="/?player={{ p.id }}#list"{% if pf and p.id == pf.id %} aria-current="page"{% endif %}>{{ p.name }}</a>{% endfor %}
+</nav>{% endif %}
+{% if matches %}
+<ul class="matches" role="list" style="list-style:none;padding:0;margin:0">
+  {% for m in matches %}
+  <li class="mcard">
+    <span class="thumb">
+      <span class="ph">{{ paddle() }}</span>
+      {% if m.thumb is not none %}<img src="/matches/{{ m.id }}/still?t={{ m.thumb }}&amp;plain=1" alt="" loading="lazy" onerror="this.remove()">{% endif %}
+      <span class="tag s-{{ m.status if not m.status.startswith('failed') else 'failed' }}">{{ m.status|replace('_', ' ') }}</span>
+    </span>
+    <div class="body">
+      <h3><a href="/matches/{{ m.id }}{{ ('/training' if m.status in ('measured', 'analysed', 'reported') else '') if m.kind == 'training' else ('/report' if m.status == 'reported') }}">{{ m.title }}</a></h3>
+      <div class="meta">
+        {% if players|length > 1 %}<span class="who">{{ m.player_name }}</span>{% endif %}
+        <span>{{ m.date }}</span>
+        {% if m.games %}<span class="score">{% set gw = namespace(w=0, l=0) %}{% for a, b in m.games %}{% if a > b %}{% set gw.w = gw.w + 1 %}{% else %}{% set gw.l = gw.l + 1 %}{% endif %}{% endfor %}<span class="{{ 'w' if gw.w > gw.l else 'l' }}">{{ 'Won' if gw.w > gw.l else 'Lost' }} {{ gw.w }}–{{ gw.l }}</span></span>{% endif %}
+        {% if m.strokes %}<span>{{ m.strokes }} strokes</span>{% endif %}
+        {% if m.dry_run %}<span class="tag dry">dry run</span>{% endif %}
+        {% if m.kind == 'training' %}<span class="tag train">Training · {{ drill_short(m.drill) }}</span>{% endif %}
+      </div>
+      {% if m.top %}<div class="issue-line"><b>#1</b> {{ m.top }}{% if m.n_issues > 1 %} <span class="muted">+{{ m.n_issues - 1 }} more</span>{% endif %}</div>
+      {% elif m.status == 'reported' and m.watch %}<div class="issue-line"><span class="muted">Nothing recurring yet ·</span> {{ m.watch }} thing{{ 's' if m.watch != 1 }} to watch</div>
+      {% elif m.status == 'reported' %}<div class="issue-line muted">No issues found</div>{% endif %}
+    </div>
+    <details class="cardmenu noprint"><summary aria-label="More for {{ m.title }}">⋯</summary>
+      <div class="menu">
+        <a href="/matches/{{ m.id }}">Match page</a>
+        {% if m.status in ('measured', 'analysed', 'reported') %}<a href="/compare?b={{ m.id }}">Compare with another match</a>
+        <a href="/compare/strokes?a={{ m.id }}">Compare strokes</a>
+        <a href="/matches/{{ m.id }}/strokes">Measurements and clips</a>{% endif %}
+      </div></details>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="card empty">{{ paddle() }}<p>{% if pf %}No matches for {{ pf.name }} yet. Choose {{ pf.name }} under “Who's playing” when you upload.{% else %}No matches yet. Upload your first one above.{% endif %}</p></div>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{{ asset('upload.js') }}"></script>{% endblock %}

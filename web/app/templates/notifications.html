@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Notifications · Match Analyzer{% endblock %}
+{% block body %}
+<section class="card">
+  <div class="row notes-head">
+    <h1>Notifications</h1>
+    {% if unread %}<form method="post" action="/notifications/read-all"><button>Mark all read</button></form>{% endif %}
+  </div>
+  <p class="muted">Finished reports, steps that failed, matches waiting for you, and {% if u.role == 'coach' %}matches your players share with you{% else %}what your coach did{% endif %}. Newest first.</p>
+  {% if rows %}
+  <ul class="notes" id="notes">
+    {% for n in rows %}
+    <li class="note k-{{ n.kind }}{% if not n.read %} unread{% endif %}" id="n{{ n.id }}">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="note-body">
+        {% if n.url %}<a href="/notifications/{{ n.id }}/open">{{ n.text }}</a>{% else %}<span>{{ n.text }}</span>{% endif %}
+        <span class="muted small">{% if not n.read %}<b class="new">New</b> · {% endif %}{{ n.ago }}</span>
+      </div>
+      {% if not n.read %}<form method="post" action="/notifications/{{ n.id }}/read" class="note-read"><button class="link">Mark read</button></form>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
+    <p>No notifications yet. You'll see one here when a report is ready, a step fails or a match needs you.</p></div>
+  {% endif %}
+</section>
+
+<div class="grid2">
+<section class="card" id="browser">
+  <h2>Browser notifications</h2>
+  <p class="muted">A desktop or phone notification while the app is open in a tab (it checks every 30 seconds).</p>
+  <p id="bn-state" class="small" role="status"></p>
+  <p><button type="button" class="primary" id="bn-on">Turn on browser notifications</button>
+     <button type="button" id="bn-off" class="hidden">Turn off</button></p>
+  <noscript><p class="muted small">Needs JavaScript.</p></noscript>
+</section>
+
+<section class="card" id="email">
+  <h2>Email</h2>
+  {% if flash == 'email_on' %}<p class="tag s-reported" role="status">Emails are on</p>
+  {% elif flash == 'email_off' %}<p class="tag" role="status">Emails are off</p>
+  {% elif flash == 'test' %}<p class="tag s-reported" role="status">Test email sent to {{ u.email }}</p>{% endif %}
+  <form method="post" action="/notifications/email" class="emailform">
+    <input type="hidden" name="on" value="{{ 0 if email_on else 1 }}">
+    <p>An email for each notification, to <b>{{ u.email }}</b>: <span class="tag{{ ' s-reported' if email_on }}">{{ 'on' if email_on else 'off' }}</span></p>
+    <button{% if not smtp %} disabled aria-describedby="smtp-note"{% endif %}>{{ 'Stop emailing me' if email_on else 'Email me' }}</button>
+  </form>
+  {% if smtp %}
+    {% if email_on %}<form method="post" action="/notifications/email/test"><button class="link">Send a test email</button></form>{% endif %}
+  {% else %}
+  <p class="muted small" id="smtp-note">Email isn't set up on this computer: add <code>TT_SMTP_HOST</code>, <code>TT_SMTP_PORT</code>,
+  <code>TT_SMTP_USER</code>, <code>TT_SMTP_PASSWORD</code> and <code>TT_SMTP_FROM</code> to <code>web\.env</code> and restart the app (see SETUP.md).</p>
+  {% endif %}
+</section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  const st=document.getElementById('bn-state'), on=document.getElementById('bn-on'), off=document.getElementById('bn-off');
+  const KEY='tt-notify-browser';
+  const get=()=>{try{return localStorage.getItem(KEY)==='1'}catch(e){return false}};
+  const put=v=>{try{localStorage.setItem(KEY,v?'1':'0')}catch(e){}};
+  function show(){
+    if(!('Notification' in window)){st.textContent='This browser does not support notifications.';on.disabled=true;return}
+    if(!window.isSecureContext){st.textContent='Browsers only allow notifications on a secure address: open the app at http://127.0.0.1:8765 on this computer or at its Tailscale https:// address.';on.disabled=true;return}
+    const p=Notification.permission, enabled=get()&&p==='granted';
+    on.classList.toggle('hidden',enabled); off.classList.toggle('hidden',!enabled);
+    st.textContent=enabled?'On for this browser.':p==='denied'?'Blocked: allow notifications for this site in the browser settings (the lock icon next to the address), then press the button again.':'Off for this browser.';
+  }
+  on.addEventListener('click',async()=>{
+    try{const p=await Notification.requestPermission();
+      if(p==='granted'){put(true);new Notification('Match Analyzer',{body:'Browser notifications are on.',tag:'tt-test'})}}catch(e){}
+    show();
+  });
+  off.addEventListener('click',()=>{put(false);show()});
+  show();
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>{% block title %}Match Analyzer{% endblock %}</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='13' cy='13' r='10' fill='%233b82f6'/%3E%3Crect x='19' y='19' width='5' height='11' rx='2' transform='rotate(-45 21.5 24.5)' fill='%23c9d6ee'/%3E%3Ccircle cx='25' cy='7' r='4.5' fill='%23ff7a1a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ asset('style.css') }}">
+</head>
+<body>
+{% macro logo() %}<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="#3b82f6"/><circle cx="13" cy="13" r="10" fill="none" stroke="#8ab8ff" stroke-opacity=".5" stroke-width="1.2"/><rect x="19" y="19" width="5" height="11" rx="2" transform="rotate(-45 21.5 24.5)" fill="#c9d6ee"/><circle cx="25" cy="7" r="4.5" fill="#ff7a1a"/><circle cx="23.6" cy="5.6" r="1.4" fill="#ffd1ad"/></svg>{% endmacro %}
+{% macro navlink(href, label) %}{% set path = request.url.path if request is defined and request else '' %}<a href="{{ href }}"{% if path == href or path.startswith(href ~ '/') %} aria-current="page"{% endif %}>{{ label }}</a>{% endmacro %}
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/">{{ logo() }}<span>Match <b>Analyzer</b></span></a>
+  {% set path = request.url.path if request is defined and request else '' %}
+  {% if u %}<nav aria-label="Main"><a href="/"{% if path == '/' or path.startswith('/matches/') %} aria-current="page"{% endif %}>Matches</a> {{ navlink('/progress', 'Progress') }} {{ navlink('/plan', 'Plan') }} {{ navlink('/camera', 'Camera') }} {{ navlink('/players', 'Players') }} {{ navlink('/settings/ai', 'AI') }}
+  {% if u.role == "coach" %}{{ navlink('/coach', 'Shared with me') }}{% endif %}
+  {% if u.role == "admin" %}{{ navlink('/admin', 'People') }}{% endif %}</nav>
+  {% set nn = unread_count(u.id) if unread_count is defined else 0 %}<a class="bell" id="bell" data-uid="{{ u.id }}" href="/notifications" aria-label="Notifications{{ ', %d unread'|format(nn) if nn }}"{% if path == '/notifications' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="count{{ ' hidden' if not nn }}">{{ ('99+' if nn > 99 else nn) if nn else '' }}</span></a>
+  <form method="post" action="/logout"><button class="link">Sign out</button></form>{% endif %}
+</header>
+{% if u %}<script src="{{ asset('notify.js') }}" defer></script>{% endif %}
+<main id="main" tabindex="-1">{% block body %}{% endblock %}</main>
+{% block scripts %}{% endblock %}
+</body>
+</html>

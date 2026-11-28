@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Players · Match Analyzer{% endblock %}
+{% block body %}
+<section class="card">
+  <h1>Players</h1>
+  <p class="muted">Everyone whose matches you upload from this account, for example your child: they don't need a login of
+  their own. Each player has their own profile, focus list, practice plan and progress. You choose who is playing when you
+  upload a match.</p>
+  {% if saved %}<p class="tag s-reported" role="status">Saved.</p>{% endif %}
+  {% if error %}<p class="warn" role="alert">{{ error }}</p>{% endif %}
+  <ul class="plist" role="list">
+    {% for p in players %}
+    <li class="pcard">
+      <span class="avatar{{ ' self' if p.is_self }}" aria-hidden="true">{{ (p.name or '?')[:1]|upper }}</span>
+      <div class="pbody">
+        <h2><a href="/players/{{ p.id }}">{{ p.name }}</a>{% if p.is_self %} <span class="tag">you</span>{% endif %}</h2>
+        <p class="muted small">{{ levels.get(p.level or 'intermediate', p.level) }} · {{ (p.handedness or 'right')|capitalize }}-handed
+          {{ p.grip or 'shakehand' }}{% if p.age_group == 'junior' %} · junior{% endif %}{% if p.height_cm %} · {{ p.height_cm }} cm{% endif %}</p>
+        <p class="links small">{% if p.n_matches %}<a href="/?player={{ p.id }}">{{ p.n_matches }} match{{ 'es' if p.n_matches != 1 }}</a>{% else %}<span class="muted">No matches yet</span>{% endif %}
+          <a href="/progress?player={{ p.id }}">Progress</a> <a href="/plan?player={{ p.id }}">Plan</a></p>
+      </div>
+      <a class="button" href="/players/{{ p.id }}" aria-label="Edit {{ p.name }}">Edit</a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="card" id="add">
+  <h2>Add a player</h2>
+  <form method="post" action="/players/add" class="inline">
+    <label for="pname" class="sr-only">Player's name</label>
+    <input id="pname" type="text" name="name" maxlength="60" required placeholder="Name, e.g. Emma" autocomplete="off">
+    <button class="primary">Add player</button>
+  </form>
+  <p class="muted small">Next you fill in their hand, grip, level, age group and height: the analysis uses these for their
+  matches. Coach sharing, the AI connection and usage stay with your account.</p>
+</section>
+
+<section class="card" id="retention">
+  <h2>Video retention</h2>
+  <form method="post" action="/players/retention" class="scoreform">
+    <label>Delete uploaded videos after
+      <span><input type="number" name="keep_days" min="1" max="3650" value="{{ keep_days or '' }}" style="width:6em"> days</span></label>
+    <button>Save</button>
+  </form>
+  <p class="muted small">For every player's matches on this account. Leave empty to keep them. Only the uploaded copy is
+  deleted, once the match is analysed; the report, measurements and clips already watched stay. New clips can't be cut
+  from a deleted video.</p>
+</section>
+{% endblock %}
